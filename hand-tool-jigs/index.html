@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Hand tool jigs lesson</title>
+<meta name="claude:search" content="Interactive lesson on hand tool woodworking jigs, worked from Graham Blackburn's Jigs and Fixtures for the Hand Tool Woodworker. Learners move sliders and watch isometric drawings of a V-block, winding sticks, a compound miter box, a miter shooting board, a boring guide, diagonal strips and a chisel bevel block respond. Chalk-line blue page with short quizzes and live worked steps.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,500&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191a);--ink:light-dark(#1b2326,#e9ecea);--soft:light-dark(#525d60,#a9b2b1);--field:light-dark(#1b56a0,#163f78);--mark:light-dark(#1b5fb8,#7db4f5);--grey:light-dark(#e6eae8,#20262a);--line:light-dark(#aab3b1,#4a5457);--deep:light-dark(#1b2326,#0a0d0e);--good:light-dark(#a34a00,#ffb066)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}h2{font-size:clamp(32px,4.4vw,46px);font-weight:700}h3{font-size:21px;font-weight:600;margin-bottom:10px}
+p{margin:0 0 12px;max-width:66ch}.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--good);outline-offset:2px}a{color:inherit;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+
+.iso{--anatomy-paper:var(--bg);--anatomy-face:light-dark(#fff,#262d30);--anatomy-top:light-dark(#fff,#323a3d);--anatomy-shade-0:light-dark(#d5dad8,#1a1f21);--anatomy-shade-1:light-dark(#e0e4e2,#1f2527);--anatomy-shade-2:light-dark(#eaedeb,#252b2e);--anatomy-shade-3:light-dark(#f4f6f5,#2b3235);--anatomy-hi:light-dark(#1b2326,#dfe4e2);--anatomy-mid:light-dark(#7d8887,#87918f);--anatomy-lo:light-dark(#a9b2b0,#5c6668);--anatomy-faint:light-dark(#d3d9d7,#3a4346);--anatomy-lit:var(--mark);--anatomy-lit-top:light-dark(#dbe8fa,#2f5f9c);--anatomy-lit-shade:light-dark(#a9c8ef,#23486f);--anatomy-halo:light-dark(#7f8a88,#050707);--anatomy-halo-opacity:light-dark(.3,.8);--anatomy-dot:light-dark(#1b2326,#e9ecea);--anatomy-weight:.75px;--anatomy-mono:Barlow,sans-serif}
+.iso-halo{opacity:.3}.iso-face-text{letter-spacing:0}
+.iso .force{fill:var(--mark)}.iso .ideal{fill:light-dark(#8db6e8,#2f5f9c)}.iso-line.mark{stroke:var(--mark);stroke-width:1.8}.iso-line.mark.wide{stroke-width:2.8}.iso-line.limit{stroke:var(--mark);stroke-width:1.1}.iso .void{fill:light-dark(#3b4346,#07090a)}
+</style></head><body>
+<style>
+.hero{background:var(--field);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:24px;padding-top:36px;padding-bottom:36px}
+h1{font-size:clamp(38px,5vw,60px);font-weight:700;margin-bottom:18px}.hero p{font-size:19px;max-width:38ch}
+.hero .go{display:inline-block;background:#fff;color:#163f78;font-weight:600;padding:11px 20px;text-decoration:none;margin-top:6px}
+.hero .iso{--anatomy-paper:var(--field);--anatomy-top:light-dark(#4a80c6,#2f61a3);--anatomy-shade-0:light-dark(#123f79,#0b2547);--anatomy-shade-1:light-dark(#164889,#0f2f59);--anatomy-shade-2:light-dark(#235fab,#1a4a89);--anatomy-shade-3:light-dark(#326fbb,#235598);--anatomy-hi:#fff;--anatomy-mid:#ffffff8c;--anatomy-lo:#ffffff5c;--anatomy-faint:#ffffff30;--anatomy-lit:#fff;--anatomy-lit-top:#fff;--anatomy-lit-shade:#c9dbf3;--anatomy-dot:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}nav .wrap{display:flex;gap:4px 22px;overflow-x:auto}nav a{flex:none;padding:12px 0;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:28px}nav .wrap{gap:18px}nav{font-size:16px}}
+</style>
+<div class="hero"><div class="wrap"><div><h1>Seven jigs that make hand tools accurate</h1><p>Each one is a shop-made aid from Graham Blackburn’s <cite>Jigs &amp; Fixtures for the Hand Tool Woodworker</cite>. Set it wrong on purpose and see what the wood does.</p><a class="go" href="#vblock">Start at the bench</a></div><div id="hero-fig" class="iso"></div></div></div>
+<nav aria-label="Lesson parts"><div class="wrap"><a href="#vblock">V-block</a><a href="#winding">Winding sticks</a><a href="#hopper">Miter box</a><a href="#miter">Shooting board</a><a href="#boring">Boring guide</a><a href="#rack">Diagonal strips</a><a href="#bevel">Bevel block</a></div></nav>
+<style>
+.prob{padding:64px 0 60px}.prob:nth-child(even){background:var(--grey)}.prob:nth-child(even) .iso{--anatomy-paper:var(--grey)}
+header{margin-bottom:22px}.ref{color:var(--soft);margin:8px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px}
+fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:12px;max-width:60ch}.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:44px;padding:9px 14px;border:1.5px solid var(--line);background:var(--bg)}.opts button:hover{border-color:var(--ink)}
+.opts .right{border-color:var(--good);box-shadow:inset 0 0 0 1.5px var(--good);font-weight:600}.opts .wrong{border-color:var(--line);text-decoration:line-through;color:var(--soft)}.say{margin:12px 0 0}.say:empty{display:none}
+.bench{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(290px,1fr);gap:12px 40px;align-items:center;margin-top:30px}
+figure{margin:0}figcaption{color:var(--soft);font-size:15px;max-width:70ch;margin-top:4px}.fig svg{max-height:600px}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:0 12px;margin-bottom:10px}.ctl output{font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{grid-column:1/-1;width:100%;height:36px;margin:0;background:none;appearance:none;-webkit-appearance:none}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:linear-gradient(90deg,var(--mark) var(--p),var(--line) var(--p))}input[type=range]::-moz-range-track{height:6px;background:linear-gradient(90deg,var(--mark) var(--p),var(--line) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:28px;margin-top:-11px;background:var(--ink);border:0;border-radius:2px}input[type=range]::-moz-range-thumb{width:16px;height:28px;background:var(--ink);border:0;border-radius:2px}
+.seg{grid-column:1/-1;display:flex;margin:6px 0 4px}.seg button{flex:1;min-height:44px;padding:6px 8px;border:1.5px solid var(--ink);background:none;margin-left:-1.5px;line-height:1.2}.seg button:first-child{margin-left:0}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:14px 0 14px}th{text-align:left;font-weight:400}thead th{color:var(--soft);font-size:15px}td,thead th:nth-child(n+2){text-align:right;padding-left:10px;white-space:nowrap}tbody tr{border-top:1px solid var(--line)}tbody th,td{padding-top:7px;padding-bottom:7px;line-height:1.25}
+.v{font-weight:600}.v[data-dir=up]::before{content:"↑ ";color:var(--mark)}.v[data-dir=down]::before{content:"↓ ";color:var(--mark)}.b{color:var(--soft)}
+.reset{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:none}.reset:hover{background:var(--ink);color:var(--bg)}
+.limit-note{font-size:15px;color:var(--soft)}
+.cause{margin:22px 0 34px}.verdict{font:600 clamp(20px,2.1vw,25px)/1.3 "Barlow Semi Condensed",Barlow,sans-serif;max-width:56ch;margin-bottom:6px;min-height:2.6em}.delta{color:var(--soft);max-width:none;min-height:1.6em}
+.learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 44px}.learn.noplot{grid-template-columns:1fr 1fr}.eq{font-size:22px;font-weight:500;margin:4px 0 14px}
+.eq span{display:block;font-size:18px;white-space:nowrap}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}dd{margin:0}.work{margin:0;padding-left:20px;font-variant-numeric:tabular-nums}.work li{margin-bottom:8px}
+.plot svg{display:block;width:100%;max-width:460px;overflow:visible}.plot text{font-size:14px;fill:var(--soft)}.plot .grid{stroke:var(--line);stroke-width:.8;opacity:.6}.ln{fill:none;stroke:var(--line);stroke-width:2}.ln.on{stroke:var(--mark);stroke-width:3}.plot .nm.on{fill:var(--ink);font-weight:600}.pt{fill:var(--mark);stroke:var(--bg);stroke-width:2}
+.small,.warn{font-size:16px;max-width:92ch}.small{margin-top:26px;color:var(--soft)}.small b{font-weight:600;color:var(--ink)}
+.checkrow{margin-top:34px;align-items:start}.recap{align-self:center}.recap p{font:600 24px/1.25 "Barlow Semi Condensed",Barlow,sans-serif}.recap a{display:inline-block;padding:10px 0}
+@media(max-width:960px){.learn,.learn.noplot{grid-template-columns:1fr 1fr}.bench{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){body{font-size:16px}.prob{padding:44px 0}.two,.learn,.learn.noplot{grid-template-columns:minmax(0,1fr)}.fig{margin:0 -12px}}
+</style>
+<main id="sections"></main>
+<style>.end{background:var(--deep);color:#fff;padding:48px 0}.end ul{columns:2 320px;padding-left:20px;margin:14px 0 24px}.end li{margin-bottom:6px}.end p{color:#c3cbc9}</style>
+<footer class="end"><div class="wrap"><h2>Still to build from this book</h2><ul id="left"></ul><p>This lesson is for learning. The explanations, drawings and calculations were made for it. The book has many more jigs, with dimensioned drawings for building them.</p></div></footer>
+<script type="module">
+/* Figure kit: Anatomy, MIT License.
+MIT License
+
+Copyright (c) 2026 Ryan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+const k = (() => {
+const AZIMUTH = 45;
+const ELEVATION = 30;
+const SHADES = 4;
+const RADIANS = Math.PI / 180;
+const UNIT = Math.sqrt(1.6);
+function cameraOf({ scale, azimuth = AZIMUTH, elevation = ELEVATION }) {
+    const a = azimuth * RADIANS;
+    const e = elevation * RADIANS;
+    return { sinA: Math.sin(a), cosA: Math.cos(a), sinE: Math.sin(e), cosE: Math.cos(e), k: scale * UNIT };
+}
+function iso([x, y, z], projection) {
+    const { origin } = projection;
+    const { sinA, cosA, sinE, cosE, k } = cameraOf(projection);
+    return [origin[0] + (x * sinA - y * cosA) * k, origin[1] + ((x * cosA + y * sinA) * sinE - z * cosE) * k];
+}
+function towardViewer(projection) {
+    const { sinA, cosA } = cameraOf(projection);
+    return [cosA, sinA];
+}
+function depthOf([x, y, z], projection) {
+    const { sinA, cosA, sinE, cosE } = cameraOf(projection);
+    return (x * cosA + y * sinA) * cosE + z * sinE;
+}
+const tenth = (value) => {
+    const text = (Math.round(value * 10) / 10).toFixed(1).replace(/\.0$/, "");
+    return text === "-0" ? "0" : text;
+};
+function pathOf(points, closed = false) {
+    if (!points.length)
+        return "";
+    return points.map(([x, y], at) => `${at ? "L" : "M"}${tenth(x)} ${tenth(y)}`).join("") + (closed ? "Z" : "");
+}
+const joinPaths = (paths) => paths.filter(Boolean).join("");
+function roundedPlan({ x, y, w, d, r }, steps = 8) {
+    const radius = Math.max(0, Math.min(r, w / 2, d / 2));
+    const corners = [
+        [x + w - radius, y + radius, -90],
+        [x + w - radius, y + d - radius, 0],
+        [x + radius, y + d - radius, 90],
+        [x + radius, y + radius, 180],
+    ];
+    const out = [];
+    for (const [cx, cy, start] of corners) {
+        const count = radius > 0 ? steps : 0;
+        for (let step = 0; step <= count; step++) {
+            const angle = (start + (count ? (90 * step) / count : 45)) * RADIANS;
+            out.push([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]);
+        }
+    }
+    return out;
+}
+function signedArea(points) {
+    let area = 0;
+    for (let index = 0; index < points.length; index++) {
+        const [ax, ay] = points[index];
+        const [bx, by] = points[(index + 1) % points.length];
+        area += ax * by - bx * ay;
+    }
+    return area / 2;
+}
+const oriented = (points) => (signedArea(points) < 0 ? [...points].reverse() : points);
+function convexHull(points) {
+    const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (sorted.length < 3)
+        return sorted;
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lower = [];
+    for (const point of sorted) {
+        while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], point) <= 0)
+            lower.pop();
+        lower.push(point);
+    }
+    const upper = [];
+    for (let index = sorted.length - 1; index >= 0; index--) {
+        const point = sorted[index];
+        while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], point) <= 0)
+            upper.pop();
+        upper.push(point);
+    }
+    return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+function runsOf(flags, want) {
+    const count = flags.length;
+    const runs = [];
+    const start = flags.findIndex((flag, index) => flag !== flags[(index + count - 1) % count]);
+    if (start < 0)
+        return flags[0] === want ? [Array.from({ length: count + 1 }, (_, index) => index % count)] : [];
+    let run = null;
+    for (let step = 0; step < count; step++) {
+        const index = (start + step) % count;
+        if (flags[index] === want) {
+            if (!run)
+                run = [index];
+            run.push((index + 1) % count);
+        }
+        else if (run) {
+            runs.push(run);
+            run = null;
+        }
+    }
+    if (run)
+        runs.push(run);
+    return runs;
+}
+function extrude(ring, z, height, projection, options = {}) {
+    const convex = options.convex ?? true;
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const { sinA, cosA } = cameraOf(projection);
+    const normals = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const length = Math.hypot(dx, dy) || 1;
+        return (counter ? [dy / length, -dx / length] : [-dy / length, dx / length]);
+    });
+    const facing = normals.map(([nx, ny]) => nx * vx + ny * vy > 1e-9);
+    const top = ring.map(([x, y]) => iso([x, y, z + height], projection));
+    const bottom = ring.map(([x, y]) => iso([x, y, z], projection));
+    const outline = [];
+    const crease = [];
+    for (const run of runsOf(facing, false))
+        outline.push(pathOf(run.map((index) => top[index])));
+    for (const run of runsOf(facing, true)) {
+        crease.push(pathOf(run.map((index) => top[index])));
+        if (height > 0)
+            outline.push(pathOf(run.map((index) => bottom[index])));
+    }
+    if (height > 0) {
+        for (let index = 0; index < count; index++) {
+            if (facing[(index + count - 1) % count] !== facing[index])
+                outline.push(pathOf([top[index], bottom[index]]));
+        }
+    }
+    let fill;
+    if (convex) {
+        fill = pathOf(convexHull([...top, ...bottom]), true);
+    }
+    else {
+        const parts = [pathOf(oriented(top), true), pathOf(oriented(bottom), true)];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const next = (index + 1) % count;
+            parts.push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+        fill = parts.join("");
+    }
+    const buckets = Array.from({ length: SHADES }, () => []);
+    if (height > 0) {
+        const [lx, ly] = [-sinA, cosA];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const [nx, ny] = normals[index];
+            const lit = (nx * lx + ny * ly + 1) / 2;
+            const shade = Math.min(SHADES - 1, Math.max(0, Math.floor(lit * SHADES)));
+            const next = (index + 1) % count;
+            buckets[shade].push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+    }
+    let bevel;
+    if (options.bevel && options.bevel > 0) {
+        const by = options.bevel;
+        const inset = ring.map(([x, y], index) => {
+            const [ax, ay] = normals[(index + count - 1) % count];
+            const [bx, by2] = normals[index];
+            const mx = ax + bx;
+            const my = ay + by2;
+            const length = Math.hypot(mx, my) || 1;
+            return [x - (mx / length) * by, y - (my / length) * by];
+        });
+        const insetTop = inset.map(([x, y]) => iso([x, y, z + height], projection));
+        bevel = runsOf(facing, true)
+            .map((run) => pathOf([top[run[0]], ...run.slice(1, -1).map((index) => insetTop[index]), top[run[run.length - 1]]]))
+            .join("");
+    }
+    return {
+        fill,
+        outline: outline.join(""),
+        crease: crease.join(""),
+        top: pathOf(oriented(top), true),
+        shades: buckets.map((paths) => paths.join("")),
+        bevel,
+    };
+}
+const ringOf = (plan, steps = 8) => roundedPlan(plan, steps);
+function slabOf(plan, z, height, projection, steps = 8, bevel = 0) {
+    return extrude(ringOf(plan, steps), z, height, projection, { convex: true, bevel });
+}
+function circleRing(cx, cy, radius, steps = 40) {
+    return Array.from({ length: steps }, (_, step) => {
+        const angle = (step / steps) * Math.PI * 2;
+        return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+    });
+}
+function cylinder(cx, cy, radius, z, height, projection, steps = 32, bevel = 0) {
+    return extrude(circleRing(cx, cy, radius, steps), z, height, projection, { convex: true, bevel });
+}
+const insetPlan = ({ x, y, w, d, r }, by) => ({ x: x + by, y: y + by, w: w - by * 2, d: d - by * 2, r: Math.max(0, r - by) });
+function onTop(points, z, projection, closed = false) {
+    return pathOf(points.map(([x, y]) => iso([x, y, z], projection)), closed);
+}
+const planOutline = (plan, z, projection, steps = 8) => onTop(ringOf(plan, steps), z, projection, true);
+const lineOnTop = (from, to, z, projection) => onTop([from, to], z, projection);
+const segment = (from, to, projection) => pathOf([iso(from, projection), iso(to, projection)]);
+const rise = (at, from, to, projection) => segment([at[0], at[1], from], [at[0], at[1], to], projection);
+const ring = (cx, cy, radius, z, projection, steps = 40) => onTop(circleRing(cx, cy, radius, steps), z, projection, true);
+const pointsAt = (points, projection) => points.map((point) => iso(point, projection));
+function dotGrid(x, y, columns, rows, gap, z, projection) {
+    const dots = [];
+    for (let row = 0; row < rows; row++) {
+        for (let column = 0; column < columns; column++)
+            dots.push(iso([x + column * gap, y + row * gap, z], projection));
+    }
+    return dots;
+}
+function corners({ x, y, w, d }, inset = 0) {
+    return [
+        [x + inset, y + inset],
+        [x + w - inset, y + inset],
+        [x + inset, y + d - inset],
+        [x + w - inset, y + d - inset],
+    ];
+}
+function boxCorners({ x, y, w, d }, z0, z1) {
+    const out = [];
+    for (const px of [x, x + w])
+        for (const py of [y, y + d])
+            for (const z of [z0, z1])
+                out.push([px, py, z]);
+    return out;
+}
+function knurl(cx, cy, radius, z0, z1, count, projection, inset = 0.4) {
+    const [vx, vy] = towardViewer(projection);
+    const lines = [];
+    for (let index = 0; index < count; index++) {
+        const angle = (index / count) * Math.PI * 2;
+        const nx = Math.cos(angle);
+        const ny = Math.sin(angle);
+        if (nx * vx + ny * vy < 0.15)
+            continue;
+        lines.push(segment([cx + radius * nx, cy + radius * ny, z0 + inset], [cx + radius * nx, cy + radius * ny, z1 - inset], projection));
+    }
+    return lines.join("");
+}
+function sideArc(cx, cy, radius, z, projection, steps = 24) {
+    const [vx, vy] = towardViewer(projection);
+    const facing = Math.atan2(vy, vx);
+    const points = [];
+    for (let step = 0; step <= steps; step++) {
+        const angle = facing - Math.PI / 2 + (step / steps) * Math.PI;
+        points.push(iso([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle), z], projection));
+    }
+    return pathOf(points);
+}
+function ringSeam(ring, z, projection) {
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const facing = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const [nx, ny] = counter ? [dy, -dx] : [-dy, dx];
+        return nx * vx + ny * vy > 1e-9;
+    });
+    return runsOf(facing, true).map((run) => pathOf(run.map((index) => iso([ring[index][0], ring[index][1], z], projection)))).join("");
+}
+const sideSeam = (plan, z, projection, steps = 8) => ringSeam(ringOf(plan, steps), z, projection);
+function sideRing(center, radius, axis, projection, steps = 20) {
+    const [px, py, pz] = center;
+    const points = [];
+    for (let step = 0; step < steps; step++) {
+        const angle = (step / steps) * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        points.push(iso(axis === "x" ? [px, py + u, pz + v] : [px + u, py, pz + v], projection));
+    }
+    return pathOf(points, true);
+}
+function coil(from, to, center, radius, turns, axis, projection, perTurn = 16) {
+    const count = Math.max(1, Math.round(turns * perTurn));
+    const back = [];
+    const front = [];
+    let run = [];
+    let near = null;
+    for (let index = 0; index <= count; index++) {
+        const share = index / count;
+        const angle = share * turns * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        const along = from + (to - from) * share;
+        const point = axis === "x" ? [along, center[0] + u, center[1] + v] : [center[0] + u, along, center[1] + v];
+        const normal = axis === "x" ? [0, Math.cos(angle), Math.sin(angle)] : [Math.cos(angle), 0, Math.sin(angle)];
+        const facing = depthOf(normal, projection) > 0;
+        const flat = iso(point, projection);
+        if (near === null)
+            near = facing;
+        if (facing !== near) {
+            run.push(flat);
+            (near ? front : back).push(pathOf(run));
+            run = [flat];
+            near = facing;
+            continue;
+        }
+        run.push(flat);
+    }
+    if (run.length > 1)
+        (near ? front : back).push(pathOf(run));
+    return { back: back.join(""), front: front.join("") };
+}
+function topTicks(from, to, step, every, edge, z, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, edge] : [edge, at];
+        const b = axis === "x" ? [at, edge + length] : [edge + length, at];
+        (big ? major : minor).push(lineOnTop(a, b, z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function sideTicks(from, to, step, every, face, top, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, face, top] : [face, at, top];
+        const b = axis === "x" ? [at, face, top - length] : [face, at, top - length];
+        (big ? major : minor).push(segment(a, b, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function radialTicks(cx, cy, radius, count, every, z, lengths, projection, from = 0, span = Math.PI * 2) {
+    const minor = [];
+    const major = [];
+    const closed = Math.abs(span - Math.PI * 2) < 1e-9;
+    const steps = closed ? count : count + 1;
+    for (let index = 0; index < steps; index++) {
+        const angle = from + (index / count) * span;
+        const big = index % every === 0;
+        const inner = radius - (big ? lengths[1] : lengths[0]);
+        const sx = Math.sin(angle);
+        const sy = -Math.cos(angle);
+        (big ? major : minor).push(lineOnTop([cx + sx * inner, cy + sy * inner], [cx + sx * radius, cy + sy * radius], z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+const haloOf = (plan, z, height, projection) => slabOf(plan, z, height, projection).fill;
+function axisVector(projection, [dx, dy, dz]) {
+    const origin = iso([0, 0, 0], projection);
+    const moved = iso([dx, dy, dz], projection);
+    return [moved[0] - origin[0], moved[1] - origin[1]];
+}
+const fine = (value) => Math.round(value * 100) / 100;
+function translateAlong(projection, by) {
+    const [x, y] = axisVector(projection, by);
+    return `translate(${fine(x)} ${fine(y)})`;
+}
+const thousandth = (value) => Math.round(value * 1000) / 1000;
+function axesAt(at, z, projection) {
+    const origin = iso([at[0], at[1], z], projection);
+    const along = (point) => {
+        const [px, py] = iso(point, projection);
+        return [px - origin[0], py - origin[1]];
+    };
+    return { origin, x: along([at[0] + 1, at[1], z]), y: along([at[0], at[1] + 1, z]), z: along([at[0], at[1], z + 1]) };
+}
+const matrixOf = (u, v, origin) => `matrix(${thousandth(u[0])} ${thousandth(u[1])} ${thousandth(v[0])} ${thousandth(v[1])} ${thousandth(origin[0])} ${thousandth(origin[1])})`;
+function holdStill(element, [dx, dy]) {
+    const text = dx || dy ? `translate(${-dx} ${-dy})` : "";
+    element.querySelectorAll("[data-hold]").forEach((node) => (text ? node.setAttribute("transform", text) : node.removeAttribute("transform")));
+}
+function topMatrix(at, z, projection, along = "x") {
+    const { origin, x, y } = axesAt(at, z, projection);
+    return along === "x" ? matrixOf(x, y, origin) : matrixOf([-y[0], -y[1]], x, origin);
+}
+function sideMatrix(at, z, projection, face) {
+    const { origin, x, y, z: up } = axesAt(at, z, projection);
+    const down = [-up[0], -up[1]];
+    return face === "left" ? matrixOf(x, down, origin) : matrixOf([-y[0], -y[1]], down, origin);
+}
+function screenRise(height, projection) {
+    const { cosE, k } = cameraOf(projection);
+    return height * cosE * k;
+}
+function fitProjection(points, width, height, { pad = 24, headroom = 0, azimuth = AZIMUTH, elevation = ELEVATION } = {}) {
+    const unit = { origin: [0, 0], scale: 1, azimuth, elevation };
+    const flat = points.map((point) => iso(point, unit));
+    const xs = flat.map(([x]) => x);
+    const ys = flat.map(([, y]) => y);
+    const left = Math.min(...xs);
+    const right = Math.max(...xs);
+    const up = Math.min(...ys);
+    const down = Math.max(...ys);
+    const scale = Math.min((width - pad * 2) / (right - left), (height - pad * 2 - headroom) / (down - up));
+    return {
+        origin: [width / 2 - ((left + right) / 2) * scale, headroom + (height - headroom) / 2 - ((up + down) / 2) * scale],
+        scale,
+        azimuth,
+        elevation,
+    };
+}
+const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const attrs = (pairs) => Object.entries(pairs)
+    .filter(([, value]) => value !== undefined && value !== false)
+    .map(([key, value]) => ` ${key}="${escape(String(value))}"`)
+    .join("");
+function solidSvg(paths, { tone = "hi", crease = "faint", halo = false, lit = false, flat = false, className, inner = "" } = {}) {
+    const parts = [];
+    if (halo)
+        parts.push(`<path class="iso-halo" d="${paths.fill}"/>`);
+    parts.push(`<path class="iso-fill" d="${paths.fill}"/>`);
+    if (!flat) {
+        paths.shades.forEach((d, shade) => {
+            if (d)
+                parts.push(`<path class="iso-shade" data-shade="${shade}" d="${d}"/>`);
+        });
+        parts.push(`<path class="iso-top" d="${paths.top}"/>`);
+    }
+    if (crease !== "none" && paths.crease)
+        parts.push(`<path class="iso-line iso-crease" data-tone="${crease}" d="${paths.crease}"/>`);
+    if (crease !== "none" && paths.bevel)
+        parts.push(`<path class="iso-line iso-bevel" data-tone="${crease}" d="${paths.bevel}"/>`);
+    if (inner)
+        parts.push(inner);
+    parts.push(`<path class="iso-line iso-edge" data-tone="${tone}" d="${paths.outline}"/>`);
+    return `<g${attrs({ class: className ? `iso-solid ${className}` : "iso-solid", "data-lit": lit ? "" : undefined, "data-seamless": paths.seamless ? "" : undefined })}>${parts.join("")}</g>`;
+}
+function lineSvg(d, { tone = "lo", dotted = false, dashed = false, flow = false, className, free } = {}) {
+    if (!d)
+        return "";
+    return `<path${attrs({
+        class: className ? `iso-line ${className}` : "iso-line",
+        "data-tone": tone,
+        "data-free": free === true ? "" : free || undefined,
+        "data-dotted": dotted ? "" : undefined,
+        "data-dashed": dashed ? "" : undefined,
+        "data-flow": flow ? "" : undefined,
+        d,
+    })}/>`;
+}
+function dotsSvg(points, { size = 0.5, tone = "mid", pulse = false } = {}) {
+    const dots = points
+        .map(([x, y, alpha], index) => `<circle cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"${alpha !== undefined && alpha < 1 ? ` fill-opacity="${Math.max(0, alpha).toFixed(2)}"` : ""}${pulse ? ` data-pulse="" style="--pulse-at:${(index * 137) % 1600}ms"` : ""}/>`)
+        .join("");
+    return `<g class="iso-dots" data-tone="${tone}">${dots}</g>`;
+}
+function fadedSvg(list, style = {}) {
+    const groups = new Map();
+    for (const entry of list) {
+        const [d, alpha] = Array.isArray(entry) ? entry : [entry.d, entry.alpha];
+        if (!d || !(alpha > 0.02))
+            continue;
+        const level = Math.min(1, Math.round(alpha * 20) / 20);
+        groups.set(level, (groups.get(level) ?? "") + d);
+    }
+    return [...groups].map(([alpha, d]) => (alpha >= 1 ? lineSvg(d, style) : `<g opacity="${alpha.toFixed(2)}">${lineSvg(d, style)}</g>`)).join("");
+}
+function fadeLineSvg(points, { fade = [0, 0], tone = "lo", className, stops = 6 } = {}) {
+    if (points.length < 2)
+        return "";
+    const ease = (t) => t * t * (3 - 2 * t);
+    const hashOf = (text) => {
+        let hash = 2166136261;
+        for (let index = 0; index < text.length; index++)
+            hash = Math.imul(hash ^ text.charCodeAt(index), 16777619);
+        return (hash >>> 0).toString(36);
+    };
+    const lengths = [0];
+    for (let index = 1; index < points.length; index++)
+        lengths.push(lengths[index - 1] + Math.hypot(points[index][0] - points[index - 1][0], points[index][1] - points[index - 1][1]));
+    const at = (length) => {
+        let index = 1;
+        while (index < points.length - 1 && lengths[index] < length)
+            index++;
+        const span = lengths[index] - lengths[index - 1] || 1;
+        const t = Math.max(0, Math.min(1, (length - lengths[index - 1]) / span));
+        return [points[index - 1][0] + (points[index][0] - points[index - 1][0]) * t, points[index - 1][1] + (points[index][1] - points[index - 1][1]) * t];
+    };
+    const pieceOf = (from, to) => [at(from), ...points.filter((_, index) => lengths[index] > from + 1e-6 && lengths[index] < to - 1e-6), at(to)];
+    const total = lengths[lengths.length - 1];
+    if (total < 1e-6)
+        return "";
+    let [start, end] = Array.isArray(fade) ? fade : [fade, fade];
+    if (start + end > total) {
+        const share = total / (start + end);
+        start *= share;
+        end *= share;
+    }
+    const paint = `var(--anatomy-${tone})`;
+    const ramp = (piece, rising) => {
+        const d = pathOf(piece);
+        const [x1, y1] = piece[0];
+        const [x2, y2] = piece[piece.length - 1];
+        const id = `iso-fade-${hashOf(`${d}|${tone}|${rising}`)}`;
+        const marks = Array.from({ length: stops + 1 }, (_, index) => {
+            const t = index / stops;
+            const alpha = ease(rising ? t : 1 - t);
+            return `<stop offset="${t.toFixed(3)}" stop-opacity="${alpha.toFixed(3)}" style="stop-color:${paint}"/>`;
+        }).join("");
+        const gradient = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${tenth(x1)}" y1="${tenth(y1)}" x2="${tenth(x2)}" y2="${tenth(y2)}">${marks}</linearGradient>`;
+        return `<defs>${gradient}</defs><path${attrs({ class: className ? `iso-line ${className}` : "iso-line", "data-tone": tone, "data-free": rising ? "start" : "end", d, style: `stroke:url(#${id})` })}/>`;
+    };
+    const parts = [];
+    if (start > 0.05)
+        parts.push(ramp(pieceOf(0, start), true));
+    if (total - end - start > 0.05)
+        parts.push(lineSvg(pathOf(pieceOf(start, total - end)), { tone, className }));
+    if (end > 0.05)
+        parts.push(ramp(pieceOf(total - end, total), false));
+    return `<g class="iso-fade">${parts.join("")}</g>`;
+}
+function wireSvg(from, to, { via = [], tone = "lo", dotted = false, dashed = false, flow = false, ends = "both", size = 1.2 } = {}) {
+    const d = pathOf([from, ...via, to]);
+    const end = ([x, y]) => `<circle class="iso-wire-end" cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"/>`;
+    return `<g class="iso-wire" data-tone="${tone}">${lineSvg(d, { tone, dotted, dashed, flow })}${ends === "both" || ends === "from" ? end(from) : ""}${ends === "both" || ends === "to" ? end(to) : ""}</g>`;
+}
+function faceTextSvg(transform, text, { size = 3, tone = "mid", anchor = "start" } = {}) {
+    return `<text class="iso-face-text" data-tone="${tone}" transform="${transform}" font-size="${size}" text-anchor="${anchor}">${escape(text)}</text>`;
+}
+function groupSvg(children, extra = {}) {
+    return `<g${attrs(extra)}>${Array.isArray(children) ? children.join("") : children}</g>`;
+}
+function figureSvg({ width, height, label, body, standalone = false, className }) {
+    const style = standalone ? `<style>${ISO_CSS}</style>` : "";
+    return `<svg${attrs({
+        xmlns: "http://www.w3.org/2000/svg",
+        class: `iso-svg${standalone ? " iso" : ""}${className ? ` ${className}` : ""}`,
+        "data-theme": standalone || undefined,
+        viewBox: `0 0 ${width} ${height}`,
+        role: "img",
+        "aria-label": label,
+    })}>${style}${Array.isArray(body) ? body.join("") : body}</svg>`;
+}
+function swatchSvg(mark) {
+    if (mark === "raised" || mark === "flat" || mark === "lit") {
+        const body = mark === "flat" ? "M2 6.5 8 3.5 14 6.5 8 9.5Z" : "M2 4.5 8 1.5 14 4.5 14 6 8 9 2 6Z";
+        const crease = mark === "flat" ? "" : `<path class="iso-swatch-crease" d="M2 4.5 8 7.5 14 4.5"/>`;
+        return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="${body}"/>${crease}</svg>`;
+    }
+    return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>`;
+}
+function plateHtml({ fig, title, hint, readout = "", keys = [], caption, body }) {
+    const corner = (name, text, extra = "") => `<span class="iso-plate-corner" data-corner="${name}"${extra}>${escape(text)}</span>`;
+    const legend = keys.length || caption
+        ? `<figcaption class="iso-legend">${keys.length ? `<span class="iso-keys">${keys.map((key) => `<span class="iso-key">${swatchSvg(key.mark)}${escape(key.label)}</span>`).join("")}</span>` : ""}${caption ? `<span class="iso-caption">${escape(caption)}</span>` : ""}</figcaption>`
+        : "";
+    return `<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true">${corner("fig", fig)}${title ? corner("title", title) : ""}${hint ? corner("hint", hint) : ""}${corner("readout", readout, " data-readout")}</div>${body}</div>${legend}</figure>`;
+}
+function pageHtml({ title, theme = "dark", body, script = "", width = 650 }) {
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)}</title><style>${ISO_CSS}${PAGE_CSS.replace("__WIDTH__", String(width))}</style></head><body class="iso" data-theme="${theme}"><main class="iso-page">${body}</main>${script ? `<script type="module">${script.replace(/<\/(script)/gi, "<\\/$1")}<\/script>` : ""}</body></html>`;
+}
+const PAGE_CSS = `
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.iso-page{width:min(__WIDTH__px,100% - 32px);margin:64px auto 96px}
+`;
+
+return { AZIMUTH, ELEVATION, SHADES, cameraOf, iso, towardViewer, depthOf, pathOf, joinPaths, roundedPlan, extrude, ringOf, slabOf, circleRing, cylinder, insetPlan, onTop, planOutline, lineOnTop, segment, rise, ring, pointsAt, dotGrid, corners, boxCorners, knurl, sideArc, ringSeam, sideSeam, sideRing, coil, topTicks, sideTicks, radialTicks, haloOf, axisVector, translateAlong, holdStill, topMatrix, sideMatrix, screenRise, fitProjection, solidSvg, lineSvg, dotsSvg, fadedSvg, fadeLineSvg, wireSvg, faceTextSvg, groupSvg, figureSvg, plateHtml, pageHtml };
+})();
+const G = (() => {
+const { cameraOf, iso, pathOf } = k;
+
+
+const TAU = Math.PI * 2;
+const LIGHT_UP = 1.2;
+const BANDS = [0, 0.2, 0.42, 0.62];
+
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const add3 = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const mul3 = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+const len3 = (a) => Math.hypot(a[0], a[1], a[2]);
+const unit3 = (a) => {
+  const length = len3(a) || 1;
+  return [a[0] / length, a[1] / length, a[2] / length];
+};
+const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const lerp3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+
+function viewOf(P) {
+  const { sinA, cosA, sinE, cosE } = cameraOf(P);
+  return [cosA * cosE, sinA * cosE, sinE];
+}
+
+function lightOf(P) {
+  const { sinA, cosA } = cameraOf(P);
+  return unit3([-sinA, cosA, LIGHT_UP]);
+}
+
+const scaleOf = (P) => cameraOf(P).k;
+
+function bandOf(score) {
+  let tone = 0;
+  while (tone < BANDS.length && score >= BANDS[tone]) tone++;
+  return tone;
+}
+
+const toneOf = (normal, P) => bandOf(dot3(unit3(normal), lightOf(P)));
+
+function frameAlong(o, a) {
+  const axis = unit3(a);
+  const helper = Math.abs(axis[2]) > 0.9 ? [1, 0, 0] : [0, 0, 1];
+  const u = unit3(cross3(helper, axis));
+  const v = cross3(axis, u);
+  return { o, a: axis, u, v };
+}
+
+const frameOf = (o, a, u, v) => ({ o, a, u, v });
+
+function pointOf(F, s, r, angle) {
+  const c = Math.cos(angle);
+  const n = Math.sin(angle);
+  return [
+    F.o[0] + F.a[0] * s + r * (c * F.u[0] + n * F.v[0]),
+    F.o[1] + F.a[1] * s + r * (c * F.u[1] + n * F.v[1]),
+    F.o[2] + F.a[2] * s + r * (c * F.u[2] + n * F.v[2]),
+  ];
+}
+
+const radialOf = (F, angle) => {
+  const c = Math.cos(angle);
+  const n = Math.sin(angle);
+  return [c * F.u[0] + n * F.v[0], c * F.u[1] + n * F.v[1], c * F.u[2] + n * F.v[2]];
+};
+
+const tangentOf = (F, angle) => {
+  const c = Math.cos(angle);
+  const n = Math.sin(angle);
+  return [-n * F.u[0] + c * F.v[0], -n * F.u[1] + c * F.v[1], -n * F.u[2] + c * F.v[2]];
+};
+
+const angleToward = (F, direction) => Math.atan2(dot3(direction, F.v), dot3(direction, F.u));
+
+function hullTagged(points) {
+  const sorted = [...points].sort((a, b) => a.p[0] - b.p[0] || a.p[1] - b.p[1]);
+  if (sorted.length < 3) return sorted;
+  const cross = (o, a, b) => (a.p[0] - o.p[0]) * (b.p[1] - o.p[1]) - (a.p[1] - o.p[1]) * (b.p[0] - o.p[0]);
+  const lower = [];
+  for (const point of sorted) {
+    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], point) <= 1e-9) lower.pop();
+    lower.push(point);
+  }
+  const upper = [];
+  for (let index = sorted.length - 1; index >= 0; index--) {
+    const point = sorted[index];
+    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], point) <= 1e-9) upper.pop();
+    upper.push(point);
+  }
+  return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+
+const hullOf = (points) => hullTagged(points.map((p) => ({ p }))).map(({ p }) => p);
+
+function runsOf(flags) {
+  const count = flags.length;
+  const start = flags.findIndex((flag, index) => flag !== flags[(index + count - 1) % count]);
+  if (start < 0) return flags[0] ? [Array.from({ length: count + 1 }, (_, index) => index % count)] : [];
+  const runs = [];
+  let run = null;
+  for (let step = 0; step < count; step++) {
+    const index = (start + step) % count;
+    if (flags[index]) {
+      if (!run) run = [index];
+      run.push((index + 1) % count);
+    } else if (run) {
+      runs.push(run);
+      run = null;
+    }
+  }
+  if (run) runs.push(run);
+  return runs;
+}
+
+function groupsOf(keys) {
+  const count = keys.length;
+  const out = [];
+  const start = keys.findIndex((key, index) => key !== keys[(index + count - 1) % count]);
+  if (start < 0) {
+    if (keys[0] !== null) out.push({ key: keys[0], run: Array.from({ length: count + 1 }, (_, index) => index % count) });
+    return out;
+  }
+  let current = null;
+  for (let step = 0; step < count; step++) {
+    const index = (start + step) % count;
+    const key = keys[index];
+    if (current && current.key === key) {
+      current.run.push((index + 1) % count);
+      continue;
+    }
+    if (current && current.key !== null) out.push(current);
+    current = { key, run: [index, (index + 1) % count] };
+  }
+  if (current && current.key !== null) out.push(current);
+  return out;
+}
+
+const stepsFor = (radius, least = 16, most = 112, scale = 0) => Math.max(least, Math.min(most, scale ? Math.ceil((TAU * radius * scale) / 3) : Math.round((radius * 1.3) / 4) * 4));
+
+function chains(edges) {
+  const out = [];
+  let current = null;
+  for (const [a, b, keep] of edges) {
+    if (!keep) {
+      if (current) out.push(current);
+      current = null;
+      continue;
+    }
+    if (!current) current = [a];
+    current.push(b);
+  }
+  if (current) out.push(current);
+  if (out.length > 1 && edges[0][2] && edges[edges.length - 1][2]) {
+    const last = out.pop();
+    out[0] = [...last, ...out[0].slice(1)];
+  }
+  return out;
+}
+
+function labelledArcs(nr, na, view, light, gr = nr, ga = na) {
+  const cuts = [];
+  if (Math.abs(gr) > 1e-9) {
+    const visibleCut = -(ga * view.a) / (gr * view.flat);
+    if (visibleCut > -1 && visibleCut < 1) {
+      const d = Math.acos(visibleCut);
+      cuts.push(view.phi - d, view.phi + d);
+    }
+  }
+  if (Math.abs(nr) > 1e-9) {
+    for (const threshold of BANDS) {
+      const c = (threshold - na * light.a) / (nr * light.flat);
+      if (c > -1 && c < 1) {
+        const d = Math.acos(c);
+        cuts.push(light.phi - d, light.phi + d);
+      }
+    }
+  }
+  const wrap = (angle) => ((angle % TAU) + TAU) % TAU;
+  const sorted = [...new Set(cuts.map((angle) => Math.round(wrap(angle) * 1e9) / 1e9))].sort((a, b) => a - b);
+  const label = (angle) => {
+    const facing = gr * view.flat * Math.cos(angle - view.phi) + ga * view.a;
+    if (facing <= 1e-9) return -1;
+    return bandOf(nr * light.flat * Math.cos(angle - light.phi) + na * light.a);
+  };
+  if (!sorted.length) {
+    const tone = label(0);
+    return tone < 0 ? [] : [{ tone, from: 0, to: TAU, full: true }];
+  }
+  const arcs = sorted.map((from, index) => {
+    const to = index + 1 < sorted.length ? sorted[index + 1] : sorted[0] + TAU;
+    return { tone: label((from + to) / 2), from, to };
+  });
+  const merged = [];
+  for (const arc of arcs) {
+    const last = merged[merged.length - 1];
+    if (last && last.tone === arc.tone && Math.abs(last.to - arc.from) < 1e-9) last.to = arc.to;
+    else merged.push({ ...arc });
+  }
+  if (merged.length > 1 && merged[0].tone === merged[merged.length - 1].tone && Math.abs(merged[merged.length - 1].to - TAU - merged[0].from) < 1e-9) {
+    const last = merged.pop();
+    merged[0].from = last.from - TAU;
+  }
+  return merged.filter((arc) => arc.tone >= 0);
+}
+
+function hermiteSlopes(run) {
+  const n = run.length - 1;
+  const h = Array.from({ length: n }, (_, j) => run[j + 1][0] - run[j][0]);
+  const delta = h.map((value, j) => (run[j + 1][1] - run[j][1]) / value);
+  const d = new Array(n + 1).fill(0);
+  const end = (h0, h1, d0, d1) => {
+    let value = ((2 * h0 + h1) * d0 - h0 * d1) / (h0 + h1);
+    if (Math.sign(value) !== Math.sign(d0)) value = 0;
+    else if (Math.sign(d0) !== Math.sign(d1) && Math.abs(value) > Math.abs(3 * d0)) value = 3 * d0;
+    return value;
+  };
+  if (n === 1) d[0] = d[1] = delta[0];
+  else {
+    d[0] = end(h[0], h[1], delta[0], delta[1]);
+    d[n] = end(h[n - 1], h[n - 2], delta[n - 1], delta[n - 2]);
+  }
+  for (let k = 1; k < n; k++) {
+    if (delta[k - 1] * delta[k] <= 0) continue;
+    const w1 = 2 * h[k] + h[k - 1];
+    const w2 = h[k] + 2 * h[k - 1];
+    d[k] = (w1 + w2) / (w1 / delta[k - 1] + w2 / delta[k]);
+  }
+  return d;
+}
+
+function curveRuns(meridian) {
+  const m = meridian.length;
+  const segments = new Array(m - 1).fill(null);
+  let start = 0;
+  while (start < m - 1) {
+    let end = start + 1;
+    while (end < m - 1 && meridian[end][2] && Math.abs(meridian[end + 1][0] - meridian[end][0]) > 1e-9 && Math.abs(meridian[end][0] - meridian[end - 1][0]) > 1e-9) end++;
+    const run = meridian.slice(start, end + 1);
+    const n = run.length - 1;
+    if (n >= 2 && run.every((point, j) => j === 0 || Math.abs(point[0] - run[j - 1][0]) > 1e-9)) {
+      const d = hermiteSlopes(run);
+      for (let j = 0; j < n; j++) {
+        const [s0, r0] = run[j];
+        const [s1, r1] = run[j + 1];
+        const hj = s1 - s0;
+        const d0 = d[j];
+        const d1 = d[j + 1];
+        const radius = (s) => {
+          const t = (s - s0) / hj;
+          return (2 * t ** 3 - 3 * t ** 2 + 1) * r0 + (t ** 3 - 2 * t ** 2 + t) * hj * d0 + (-2 * t ** 3 + 3 * t ** 2) * r1 + (t ** 3 - t ** 2) * hj * d1;
+        };
+        const slope = (s) => {
+          const t = (s - s0) / hj;
+          return ((6 * t ** 2 - 6 * t) * r0 + (6 * t - 6 * t ** 2) * r1) / hj + (3 * t ** 2 - 4 * t + 1) * d0 + (3 * t ** 2 - 2 * t) * d1;
+        };
+        segments[start + j] = { radius, slope };
+      }
+    }
+    start = end;
+  }
+  return segments;
+}
+
+function curved(meridian, P, segments, { error = 0.2, depth = 6 } = {}) {
+  const k = scaleOf(P);
+  const out = [meridian[0]];
+  for (let i = 0; i < meridian.length - 1; i++) {
+    const curve = segments[i];
+    const [s0] = meridian[i];
+    const [s1] = meridian[i + 1];
+    if (curve) {
+      const split = (a, b, level) => {
+        const mid = (a + b) / 2;
+        const chord = (curve.radius(a) + curve.radius(b)) / 2;
+        if (level < depth && Math.abs(curve.radius(mid) - chord) * k > error) {
+          split(a, mid, level + 1);
+          out.push([mid, curve.radius(mid), 1]);
+          split(mid, b, level + 1);
+        }
+      };
+      split(s0, s1, 0);
+    }
+    out.push(meridian[i + 1]);
+  }
+  return out;
+}
+
+function smoothRows(meridian, F, P, { rows = 6, slope = null, radius = null, steps = 48, error = 0.35, depth: deepest = 8, fineness = 0.1 } = {}) {
+  const V = viewOf(P);
+  const L = lightOf(P);
+  const view = { a: dot3(F.a, V), flat: Math.hypot(dot3(F.u, V), dot3(F.v, V)), phi: Math.atan2(dot3(F.v, V), dot3(F.u, V)) };
+  const light = { a: dot3(F.a, L), flat: Math.hypot(dot3(F.u, L), dot3(F.v, L)), phi: Math.atan2(dot3(F.v, L), dot3(F.u, L)) };
+  const m = meridian.length;
+  const faces = [];
+  for (let i = 0; i < m - 1; i++) {
+    const ds = meridian[i + 1][0] - meridian[i][0];
+    const dr = meridian[i + 1][1] - meridian[i][1];
+    const length = Math.hypot(ds, dr) || 1;
+    faces.push([ds / length, -dr / length]);
+  }
+  const splines = slope ? null : curveRuns(meridian);
+  const vertexNormal = (k, own) => {
+    if (k <= 0 || k >= m - 1 || !meridian[k][2]) return own;
+    const a = faces[k - 1];
+    const b = faces[k];
+    const x = a[0] + b[0];
+    const y = a[1] + b[1];
+    const length = Math.hypot(x, y) || 1;
+    return [x / length, y / length];
+  };
+  const normalAt = (i, u) => {
+    const [s0] = meridian[i];
+    const [s1] = meridian[i + 1];
+    const s = s0 + (s1 - s0) * u;
+    const sign = Math.sign(s1 - s0) || 1;
+    const g = slope ? slope(s) : splines[i] ? splines[i].slope(s) : null;
+    if (g !== null) {
+      const length = Math.hypot(1, g);
+      return [sign / length, (-sign * g) / length];
+    }
+    const a = vertexNormal(i, faces[i]);
+    const b = vertexNormal(i + 1, faces[i]);
+    const x = a[0] + (b[0] - a[0]) * u;
+    const y = a[1] + (b[1] - a[1]) * u;
+    const length = Math.hypot(x, y) || 1;
+    return [x / length, y / length];
+  };
+  const pointAt = (i, u, angle) => {
+    const [s0, r0] = meridian[i];
+    const [s1, r1] = meridian[i + 1];
+    const s = s0 + (s1 - s0) * u;
+    return iso(pointOf(F, s, radius ? radius(s) : splines && splines[i] ? splines[i].radius(s) : r0 + (r1 - r0) * u, angle), P);
+  };
+  const buckets = [[], [], [], [], []];
+  const fine = TAU / Math.max(24, Math.min(192, steps * 1.5));
+  const arcPoints = (i, u, from, to) => {
+    const count = Math.max(1, Math.ceil((to - from) / fine));
+    return Array.from({ length: count + 1 }, (_, index) => pointAt(i, u, from + ((to - from) * index) / count));
+  };
+  const centreOf = (arc, reference) => {
+    let mid = (arc.from + arc.to) / 2 - reference;
+    mid = ((mid % TAU) + TAU) % TAU;
+    return mid;
+  };
+  const levelOf = (i, u) => {
+    const [nr, na] = normalAt(i, u);
+    const groups = new Map();
+    for (const arc of labelledArcs(nr, na, view, light, faces[i][0], faces[i][1])) {
+      if (!groups.has(arc.tone)) groups.set(arc.tone, []);
+      groups.get(arc.tone).push(arc);
+    }
+    for (const list of groups.values()) list.sort((x, y) => centreOf(x, light.phi) - centreOf(y, light.phi));
+    return { i, u, groups };
+  };
+  const same = (x, y) => {
+    if (x.groups.size !== y.groups.size) return false;
+    for (const [tone, list] of x.groups) if ((y.groups.get(tone) ?? []).length !== list.length) return false;
+    return true;
+  };
+  const align = (reference, arc) => {
+    const out = { ...arc };
+    const centre = (reference.from + reference.to) / 2;
+    while ((out.from + out.to) / 2 - centre > Math.PI) {
+      out.from -= TAU;
+      out.to -= TAU;
+    }
+    while (centre - (out.from + out.to) / 2 > Math.PI) {
+      out.from += TAU;
+      out.to += TAU;
+    }
+    return out;
+  };
+  const strayOf = (i, a, mid, b) => {
+    let worst = 0;
+    for (const [tone, list] of mid.groups) {
+      list.forEach((arc, index) => {
+        const lo = align(arc, a.groups.get(tone)[index]);
+        const hi = align(arc, b.groups.get(tone)[index]);
+        for (const key of ["from", "to"]) {
+          const p = pointAt(i, mid.u, arc[key]);
+          const p0 = pointAt(i, a.u, lo[key]);
+          const p1 = pointAt(i, b.u, hi[key]);
+          worst = Math.max(worst, Math.hypot(p[0] - (p0[0] + p1[0]) / 2, p[1] - (p0[1] + p1[1]) / 2));
+        }
+      });
+    }
+    return worst;
+  };
+  const sheet = (tone, levels) => {
+    levels[0].groups.get(tone).forEach((arc, index) => {
+      const chain = [arc];
+      for (let k = 1; k < levels.length; k++) chain.push(align(chain[k - 1], levels[k].groups.get(tone)[index]));
+      const last = levels.length - 1;
+      const points = [...arcPoints(levels[0].i, levels[0].u, chain[0].from, chain[0].to)];
+      for (let k = 1; k < last; k++) points.push(pointAt(levels[k].i, levels[k].u, chain[k].to));
+      points.push(...arcPoints(levels[last].i, levels[last].u, chain[last].from, chain[last].to).reverse());
+      for (let k = last - 1; k >= 1; k--) points.push(pointAt(levels[k].i, levels[k].u, chain[k].from));
+      buckets[tone].push(pathOf(oriented(points), true));
+    });
+  };
+  const overlap = (x, y) => Math.min(x.to, y.to) - Math.max(x.from, y.from);
+  const strip = (tone, a, b) => {
+    const below = a.groups.get(tone) ?? [];
+    const above = (b.groups.get(tone) ?? []).map((arc) => ({ arc, used: false }));
+    const quad = (lo, hi) => {
+      const points = [...arcPoints(a.i, a.u, lo.from, lo.to), ...arcPoints(b.i, b.u, hi.from, hi.to).reverse()];
+      buckets[tone].push(pathOf(oriented(points), true));
+    };
+    for (const arc of below) {
+      let best = null;
+      let score = -Infinity;
+      for (const entry of above) {
+        if (entry.used) continue;
+        const aligned = align(arc, entry.arc);
+        const value = overlap(arc, aligned);
+        if (value > score) (score = value), (best = entry);
+      }
+      if (best && score > -0.05) {
+        best.used = true;
+        quad(arc, align(arc, best.arc));
+      } else {
+        const centre = (arc.from + arc.to) / 2;
+        quad(arc, { from: centre, to: centre });
+      }
+    }
+    for (const entry of above) {
+      if (entry.used) continue;
+      const centre = (entry.arc.from + entry.arc.to) / 2;
+      quad({ from: centre, to: centre }, entry.arc);
+    }
+  };
+  const k = scaleOf(P);
+  let run = [];
+  const flush = () => {
+    const tones = [...new Set(run.flatMap((level) => [...level.groups.keys()]))].sort((x, y) => x - y);
+    for (const tone of tones) {
+      const countOf = (level) => (level.groups.get(tone) ?? []).length;
+      let start = 0;
+      for (let at = 1; at <= run.length; at++) {
+        if (at < run.length && countOf(run[at - 1]) === countOf(run[at])) continue;
+        if (at - 1 > start && countOf(run[start])) sheet(tone, run.slice(start, at));
+        if (at < run.length) strip(tone, run[at - 1], run[at]);
+        start = at;
+      }
+    }
+    run = [];
+  };
+  for (let i = 0; i < m - 1; i++) {
+    const ds = meridian[i + 1][0] - meridian[i][0];
+    if (Math.abs(ds) < 1e-9) {
+      flush();
+      continue;
+    }
+    const count = Math.max(1, rows);
+    const reach = (Math.hypot(ds, meridian[i + 1][1] - meridian[i][1]) * k) / count;
+    const limit = Math.max(1, Math.min(deepest, Math.ceil(Math.log2(Math.max(2, reach / fineness)))));
+    const coarse = Array.from({ length: count + 1 }, (_, index) => levelOf(i, index / count));
+    run.push(coarse[0]);
+    const refine = (a, b, depth) => {
+      const mid = levelOf(i, (a.u + b.u) / 2);
+      const split = depth < limit && (!same(a, b) || !same(a, mid) || (depth < 6 && strayOf(i, a, mid, b) > error));
+      if (!split) {
+        run.push(b);
+        return;
+      }
+      refine(a, mid, depth + 1);
+      refine(mid, b, depth + 1);
+    };
+    for (let index = 1; index <= count; index++) refine(coarse[index - 1], coarse[index], 0);
+  }
+  flush();
+  return buckets;
+}
+
+function sideOf(meridian) {
+  const m = meridian.length;
+  let first = 0;
+  let last = m - 1;
+  if (meridian[0][1] <= 1e-9) first = 1;
+  if (meridian[m - 1][1] <= 1e-9) last = m - 2;
+  const side = meridian.slice(first, last + 1);
+  for (let index = 1; index < side.length; index++) if (side[index][0] - side[index - 1][0] <= 1e-9) return null;
+  return side.length >= 3 ? side : null;
+}
+
+function surfaceOf(side, F, P, rims, { samples = 96, slope = null } = {}) {
+  const V = viewOf(P);
+  const aV = dot3(F.a, V);
+  const facing = Math.atan2(dot3(F.v, V), dot3(F.u, V));
+  const [left, right] = silhouettePoints(side, F, P, { samples, slope });
+  if (left.length <= samples || right.length <= samples) return null;
+  const s0 = side[0][0];
+  const s1 = side[side.length - 1][0];
+  const angleOf = (point) => angleToward(F, sub3(point, add3(F.o, mul3(F.a, dot3(sub3(point, F.o), F.a)))));
+  const wrap = (angle) => ((angle % TAU) + TAU) % TAU;
+  const arc = (s, r, from, to, through) => {
+    let sweep = wrap(to - from);
+    if (wrap(through - from) > sweep) sweep -= TAU;
+    const count = Math.max(4, Math.ceil(Math.abs(sweep) / (TAU / 96)), Math.ceil((Math.abs(sweep) * r * scaleOf(P)) / 1.5));
+    return Array.from({ length: count + 1 }, (_, index) => iso(pointOf(F, s, r, from + (sweep * index) / count), P));
+  };
+  const r0 = side[0][1];
+  const r1 = side[side.length - 1][1];
+  const bottom = -aV > 0 ? facing + Math.PI : facing;
+  const top = aV > 0 ? facing + Math.PI : facing;
+  const L = left.map((point) => iso(point, P));
+  const R = right.map((point) => iso(point, P));
+  const topArc = arc(s1, r1, angleOf(left[left.length - 1]), angleOf(right[right.length - 1]), top);
+  const bottomArc = arc(s0, r0, angleOf(right[0]), angleOf(left[0]), bottom);
+  const keepFirst = rims === "all" || rims === "first" || rims === "ends";
+  const keepLast = rims === "all" || rims === "last" || rims === "ends";
+  const fill = pathOf([...L, ...topArc, ...[...R].reverse(), ...bottomArc], true);
+  const outline = [pathOf(L), pathOf(R), keepLast ? pathOf(topArc) : "", keepFirst ? pathOf(bottomArc) : ""].join("");
+  const hull = hullOf([...arc(s0, r0, 0, TAU - 1e-6, Math.PI), ...arc(s1, r1, 0, TAU - 1e-6, Math.PI), ...L, ...R]);
+  let gap = 0;
+  for (const p of [...L, ...R]) {
+    let best = Infinity;
+    for (let index = 0; index < hull.length; index++) {
+      const a = hull[index];
+      const b = hull[(index + 1) % hull.length];
+      const dx = b[0] - a[0];
+      const dy = b[1] - a[1];
+      const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+      best = Math.min(best, Math.hypot(p[0] - a[0] - dx * t, p[1] - a[1] - dy * t));
+    }
+    gap = Math.max(gap, best);
+  }
+  return { fill, outline, gap };
+}
+
+const softOf = (meridian) => meridian.some((point) => Boolean(point[2]));
+
+function lathe(meridian, F, P, { steps = stepsFor(Math.max(...meridian.map(([, r]) => r)), 32, 160, scaleOf(P)), fill = "auto", hole = null, bevel = 0, rims = "all", smooth: asked = "auto", waist = 0.5 } = {}) {
+  const smooth = asked === "auto" ? softOf(meridian) : asked;
+  const V = viewOf(P);
+  const L = lightOf(P);
+  const aV = dot3(F.a, V);
+  const uV = dot3(F.u, V);
+  const vV = dot3(F.v, V);
+  const aL = dot3(F.a, L);
+  const uL = dot3(F.u, L);
+  const vL = dot3(F.v, L);
+  const n = steps;
+  const m = meridian.length;
+  const rings = meridian.map(([s, r]) => Array.from({ length: n }, (_, j) => iso(pointOf(F, s, r, (j / n) * TAU), P)));
+  const midC = [];
+  const midS = [];
+  for (let j = 0; j < n; j++) {
+    const t = ((j + 0.5) / n) * TAU;
+    midC.push(Math.cos(t));
+    midS.push(Math.sin(t));
+  }
+  const seen = [];
+  const tones = [];
+  for (let i = 0; i < m - 1; i++) {
+    const ds = meridian[i + 1][0] - meridian[i][0];
+    const dr = meridian[i + 1][1] - meridian[i][1];
+    const length = Math.hypot(ds, dr);
+    const row = [];
+    const toneRow = [];
+    for (let j = 0; j < n; j++) {
+      if (length < 1e-9) {
+        row.push(false);
+        toneRow.push(0);
+        continue;
+      }
+      const facing = ds * (midC[j] * uV + midS[j] * vV) - dr * aV;
+      const lit = (ds * (midC[j] * uL + midS[j] * vL) - dr * aL) / length;
+      row.push(facing > 1e-6 * length);
+      toneRow.push(bandOf(lit));
+    }
+    seen.push(row);
+    tones.push(toneRow);
+  }
+  const buckets = [[], [], [], [], []];
+  const all = [];
+  const smoothed = smooth ? smoothRows(meridian, F, P, { steps, ...(smooth === true ? {} : smooth) }) : null;
+  if (smoothed) smoothed.forEach((list, tone) => list.forEach((d) => (buckets[tone].push(d), all.push(d))));
+  for (let i = 0; i < m - 1; i++) {
+    if (smoothed && Math.abs(meridian[i + 1][0] - meridian[i][0]) > 1e-9) continue;
+    const keys = seen[i].map((visible, j) => (visible ? tones[i][j] : null));
+    for (const { key, run } of groupsOf(keys)) {
+      const a = run.map((j) => rings[i][j]);
+      const b = run.map((j) => rings[i + 1][j]).reverse();
+      const d = pathOf(oriented([...a, ...b]), true);
+      buckets[key].push(d);
+      all.push(d);
+    }
+  }
+  const phi = Math.atan2(vV, uV);
+  const flatV = Math.hypot(uV, vV);
+  const rangeOf = (i) => {
+    const ds = meridian[i + 1][0] - meridian[i][0];
+    const dr = meridian[i + 1][1] - meridian[i][1];
+    if (Math.hypot(ds, dr) < 1e-9) return null;
+    if (Math.abs(ds) < 1e-9 || flatV < 1e-9) return -dr * aV > 1e-9 ? [-1, 1] : null;
+    const c = (dr * aV) / (ds * flatV);
+    return ds > 0 ? [Math.max(-1, c), 1] : [-1, Math.min(1, c)];
+  };
+  const arcsOf = (ranges) => {
+    if (ranges.some((range) => !range)) return [];
+    const lo = Math.max(...ranges.map(([x]) => x));
+    const hi = Math.min(...ranges.map(([, x]) => x));
+    if (lo >= hi - 1e-9) return [];
+    const near = Math.acos(Math.min(1, hi));
+    const far = Math.acos(Math.max(-1, lo));
+    if (hi >= 1 && lo <= -1) return [[phi, phi + TAU]];
+    if (hi >= 1) return [[phi - far, phi + far]];
+    if (lo <= -1) return [[phi + near, phi + TAU - near]];
+    return [[phi + near, phi + far], [phi - far, phi - near]];
+  };
+  const along = (s, r, [from, to]) => {
+    const count = Math.max(2, Math.ceil(((to - from) * Math.max(r, 1e-6) * scaleOf(P)) / 1.5));
+    return Array.from({ length: count + 1 }, (_, j) => iso(pointOf(F, s, r, from + ((to - from) * j) / count), P));
+  };
+  const creases = [];
+  for (let i = 1; i < m - 1; i++) {
+    if (meridian[i][2] || meridian[i][1] <= 1e-9) continue;
+    for (const arc of arcsOf([rangeOf(i - 1), rangeOf(i)])) creases.push(pathOf(along(meridian[i][0], meridian[i][1], arc)));
+  }
+  let bevelPath = "";
+  if (bevel > 0 && m > 2) {
+    const ends = [];
+    if (meridian[0][1] <= 1e-9) ends.push([0, 1, 1]);
+    if (meridian[m - 1][1] <= 1e-9) ends.push([m - 2, m - 2, m - 3]);
+    for (const [cap, rim, side] of ends) {
+      const [s, r] = meridian[rim];
+      for (const arc of arcsOf([rangeOf(cap), rangeOf(side)])) {
+        const inset = along(s, Math.max(0, r - bevel), arc);
+        const edge = along(s, r, arc);
+        bevelPath += pathOf([edge[0], ...inset.slice(1, -1), edge[edge.length - 1]]);
+      }
+    }
+  }
+  const { fill: fillPath, outline } = outlineOf(meridian, F, P, { steps: n, fill, hole, rims, smooth, waist, all });
+  return {
+    fill: fillPath,
+    outline,
+    crease: creases.join(""),
+    top: buckets[4].join(""),
+    shades: buckets.slice(0, 4).map((list) => list.join("")),
+    bevel: bevelPath || undefined,
+    seamless: Boolean(smoothed),
+  };
+}
+
+function shapeOf(meridian, P, smooth) {
+  if (smooth && smooth.radius) {
+    const segments = meridian.slice(0, -1).map(([s0], index) => (Math.abs(meridian[index + 1][0] - s0) > 1e-9 ? { radius: smooth.radius, slope: smooth.slope } : null));
+    return curved(meridian, P, segments);
+  }
+  const curves = smooth && !smooth.slope ? curveRuns(meridian) : null;
+  return curves && curves.some(Boolean) ? curved(meridian, P, curves) : meridian;
+}
+
+function outlineOf(meridian, F, P, { steps = stepsFor(Math.max(...meridian.map(([, r]) => r)), 32, 160, scaleOf(P)), fill = "auto", hole = null, rims = "all", smooth: asked = "auto", waist = 0.5, all = null } = {}) {
+  const smooth = asked === "auto" ? softOf(meridian) : asked;
+  const n = steps;
+  let fillPath;
+  let outline;
+  const shape = shapeOf(meridian, P, smooth);
+  const side = fill === "auto" || fill === "surface" ? sideOf(shape) : null;
+  const surface = side && !hole ? surfaceOf(side, F, P, rims, { slope: smooth && smooth.slope ? smooth.slope : null }) : null;
+  if (surface && (fill === "surface" || surface.gap > waist)) {
+    fillPath = surface.fill;
+    outline = surface.outline;
+  } else if (fill === "hull" || fill === "auto" || fill === "surface") {
+    const most = Math.max(...shape.map(([, r]) => r));
+    const around = Math.min(320, Math.max(n, Math.ceil((TAU * most * scaleOf(P)) / 1.5)));
+    const tagged = [];
+    shape.forEach(([s, r], index) => {
+      for (let j = 0; j < around; j++) tagged.push({ p: iso(pointOf(F, s, r, (j / around) * TAU), P), ring: index });
+    });
+    const hull = hullTagged(tagged);
+    const holePath = hole ? pathOf(Array.from({ length: around }, (_, j) => iso(pointOf(F, hole[0], hole[1], (j / around) * TAU), P)), true) : "";
+    fillPath = pathOf(hull.map(({ p }) => p), true) + holePath;
+    if (rims === "all") {
+      outline = pathOf(hull.map(({ p }) => p), true) + holePath;
+    } else {
+      const keepFirst = rims === "first" || rims === "ends";
+      const keepLast = rims === "last" || rims === "ends";
+      const edges = hull.map((a, index) => {
+        const b = hull[(index + 1) % hull.length];
+        const same = a.ring === b.ring;
+        const keep = !same || (a.ring !== 0 && a.ring !== shape.length - 1) || (keepFirst && a.ring === 0) || (keepLast && a.ring === shape.length - 1);
+        return [a.p, b.p, keep];
+      });
+      outline = chains(edges).map((points) => pathOf(points)).join("") + holePath;
+    }
+  } else {
+    fillPath = all ? all.join("") : (({ shades, top }) => [...shades, top].join(""))(lathe(meridian, F, P, { steps: n, fill: "auto", hole, rims, smooth, waist }));
+    outline = "";
+  }
+  return { fill: fillPath, outline };
+}
+
+const signedArea = (points) => points.reduce((sum, [x, y], index) => {
+  const [nx, ny] = points[(index + 1) % points.length];
+  return sum + x * ny - nx * y;
+}, 0);
+
+const oriented = (points) => (signedArea(points) < 0 ? [...points].reverse() : points);
+
+const saddleStart = (R, a, angle) => Math.sqrt(Math.max(0, R * R - a * a * Math.cos(angle) ** 2));
+
+function saddleOf(F, a, start, s1, P, { steps = stepsFor(a, 24) } = {}) {
+  const V = viewOf(P);
+  const L = lightOf(P);
+  const n = steps;
+  const angle = (j) => (j / n) * TAU;
+  const from = typeof start === "function" ? start : (t) => saddleStart(start, a, t);
+  const low = Array.from({ length: n }, (_, j) => iso(pointOf(F, from(angle(j)), a, angle(j)), P));
+  const high = Array.from({ length: n }, (_, j) => iso(pointOf(F, s1, a, angle(j)), P));
+  const seen = [];
+  const tones = [];
+  for (let j = 0; j < n; j++) {
+    const normal = radialOf(F, angle(j + 0.5));
+    seen.push(dot3(normal, V) > 1e-6);
+    tones.push(bandOf(dot3(normal, L)));
+  }
+  const buckets = [[], [], [], [], []];
+  const fills = [];
+  const keys = seen.map((visible, j) => (visible ? tones[j] : null));
+  for (const { key, run } of groupsOf(keys)) {
+    const d = pathOf(oriented([...run.map((j) => low[j]), ...run.map((j) => high[j]).reverse()]), true);
+    buckets[key].push(d);
+    fills.push(d);
+  }
+  const capSeen = dot3(F.a, V) > 1e-6;
+  if (capSeen) {
+    const d = pathOf(oriented(high), true);
+    buckets[bandOf(dot3(F.a, L))].push(d);
+    fills.push(d);
+  }
+  const front = runsOf(seen);
+  const back = runsOf(seen.map((visible) => !visible));
+  const edges = [];
+  for (const run of front) {
+    edges.push(pathOf(run.map((j) => low[j])));
+    edges.push(pathOf([low[run[0]], high[run[0]]]), pathOf([low[run[run.length - 1]], high[run[run.length - 1]]]));
+  }
+  for (const run of capSeen ? back : front) edges.push(pathOf(run.map((j) => high[j])));
+  return {
+    fill: fills.join(""),
+    outline: edges.join(""),
+    crease: capSeen ? front.map((run) => pathOf(run.map((j) => high[j]))).join("") : "",
+    top: buckets[4].join(""),
+    shades: buckets.slice(0, 4).map((list) => list.join("")),
+    seamless: true,
+  };
+}
+
+function prismOf(F, polygon, s0, s1, P) {
+  const V = viewOf(P);
+  const L = lightOf(P);
+  const ring = oriented(polygon.map(([x, y]) => [x, y]));
+  const n = ring.length;
+  const at = (s, [x, y]) => [F.o[0] + F.a[0] * s + F.u[0] * x + F.v[0] * y, F.o[1] + F.a[1] * s + F.u[1] * x + F.v[1] * y, F.o[2] + F.a[2] * s + F.u[2] * x + F.v[2] * y];
+  const low = ring.map((point) => iso(at(s0, point), P));
+  const high = ring.map((point) => iso(at(s1, point), P));
+  const buckets = [[], [], [], [], []];
+  const seen = [];
+  for (let j = 0; j < n; j++) {
+    const [x0, y0] = ring[j];
+    const [x1, y1] = ring[(j + 1) % n];
+    const normal = unit3(add3(mul3(F.u, y1 - y0), mul3(F.v, -(x1 - x0))));
+    const visible = dot3(normal, V) > 1e-6;
+    seen.push(visible);
+    if (visible) buckets[bandOf(dot3(normal, L))].push(pathOf([low[j], low[(j + 1) % n], high[(j + 1) % n], high[j]], true));
+  }
+  const ends = [[s0, low, mul3(F.a, -1)], [s1, high, F.a]];
+  const capSeen = ends.map(([, , normal]) => dot3(normal, V) > 1e-6);
+  ends.forEach(([, points, normal], index) => capSeen[index] && buckets[bandOf(dot3(normal, L))].push(pathOf(points, true)));
+  const hull = hullOf([...low, ...high]);
+  const creases = [];
+  for (let j = 0; j < n; j++) {
+    const prev = (j - 1 + n) % n;
+    const a = [ring[j][0] - ring[prev][0], ring[j][1] - ring[prev][1]];
+    const b = [ring[(j + 1) % n][0] - ring[j][0], ring[(j + 1) % n][1] - ring[j][1]];
+    const sharp = (a[0] * b[0] + a[1] * b[1]) / (Math.hypot(a[0], a[1]) * Math.hypot(b[0], b[1]) || 1) < Math.cos(0.35);
+    if (sharp && seen[j] && seen[prev]) creases.push(pathOf([low[j], high[j]]));
+    ends.forEach(([, points], index) => capSeen[index] && seen[j] && creases.push(pathOf([points[j], points[(j + 1) % n]])));
+  }
+  return { fill: pathOf(hull, true), outline: pathOf(hull, true), crease: creases.join(""), top: buckets[4].join(""), shades: buckets.slice(0, 4).map((list) => list.join("")) };
+}
+
+function stadium(r0, r1, offset, steps = 32) {
+  const circle = (cx, r) => Array.from({ length: steps }, (_, index) => [cx + r * Math.cos((index / steps) * TAU), r * Math.sin((index / steps) * TAU)]);
+  return hullOf([...circle(0, r0), ...circle(offset, r1)]);
+}
+
+function sphereOf(centre, r, P, { steps = 48 } = {}) {
+  const V = viewOf(P);
+  const L = lightOf(P);
+  const F = frameAlong(centre, V);
+  const flat = (p) => iso(p, P);
+  const rim = Array.from({ length: steps }, (_, index) => pointOf(F, 0, r, (index / steps) * TAU));
+  const outline = pathOf(rim.map(flat), true);
+  const capOf = (threshold) => {
+    const points = rim.filter((p) => dot3(sub3(p, centre), L) / r >= threshold).map(flat);
+    const c = dot3(L, V);
+    const LF = frameAlong(add3(centre, mul3(L, r * threshold)), L);
+    const radius = r * Math.sqrt(Math.max(0, 1 - threshold * threshold));
+    for (let index = 0; index < steps; index++) {
+      const p = pointOf(LF, 0, radius, (index / steps) * TAU);
+      if (dot3(sub3(p, centre), V) >= -1e-9) points.push(flat(p));
+    }
+    if (c > threshold) points.push(flat(add3(centre, mul3(V, r))));
+    return points.length > 2 ? pathOf(hullOf(points), true) : "";
+  };
+  const shades = [outline, capOf(BANDS[1]), capOf(BANDS[2]), capOf(BANDS[3])];
+  return { fill: outline, outline, crease: "", top: "", shades, seamless: true };
+}
+
+const disc = (s0, s1, r, F, P, options = {}) =>
+  lathe(
+    [
+      [s0, 0],
+      [s0, r],
+      [s1, r],
+      [s1, 0],
+    ],
+    F,
+    P,
+    { steps: stepsFor(r, 32, 160, scaleOf(P)), ...options },
+  );
+
+const ringBand = (s0, s1, rIn, rOut, F, P, options = {}) =>
+  lathe(
+    [
+      [s0, rIn],
+      [s0, rOut],
+      [s1, rOut],
+      [s1, rIn],
+    ],
+    F,
+    P,
+    { steps: stepsFor(rOut, 32, 160, scaleOf(P)), hole: null, ...options },
+  );
+
+function solidOf(profile, F, P, options = {}) {
+  const first = profile[0];
+  const last = profile[profile.length - 1];
+  const meridian = [[first[0], 0], ...profile, [last[0], 0]];
+  const most = Math.max(...profile.map(([, r]) => r));
+  return lathe(meridian, F, P, { steps: stepsFor(most, 32, 160, scaleOf(P)), ...options });
+}
+
+function bandOfProfile(profile, F, P, options = {}) {
+  const most = Math.max(...profile.map(([, r]) => r));
+  return lathe(profile, F, P, { steps: stepsFor(most, 32, 160, scaleOf(P)), ...options });
+}
+
+function silhouettePoints(profile, F, P, { samples = 72, slope: given = null, radius = null } = {}) {
+  const V = viewOf(P);
+  const aV = dot3(F.a, V);
+  const uV = dot3(F.u, V);
+  const vV = dot3(F.v, V);
+  const facing = Math.atan2(vV, uV);
+  const flat = Math.hypot(uV, vV) || 1e-9;
+  const s0 = profile[0][0];
+  const s1 = profile[profile.length - 1][0];
+  const radiusAt = radius ?? ((s) => {
+    let index = 1;
+    while (index < profile.length - 1 && profile[index][0] < s) index++;
+    const [sa, ra] = profile[index - 1];
+    const [sb, rb] = profile[index];
+    return ra + ((rb - ra) * (s - sa)) / (sb - sa || 1);
+  });
+  const side = (sign) => {
+    const points = [];
+    for (let step = 0; step <= samples; step++) {
+      const s = s0 + ((s1 - s0) * step) / samples;
+      const h = (s1 - s0) / samples / 2 || 0.01;
+      const slope = given ? given(s) : (radiusAt(Math.min(s1, s + h)) - radiusAt(Math.max(s0, s - h))) / (Math.min(s1, s + h) - Math.max(s0, s - h) || 1);
+      const c = (slope * aV) / flat;
+      if (Math.abs(c) > 1) continue;
+      points.push(pointOf(F, s, radiusAt(s), facing + sign * Math.acos(c)));
+    }
+    return points;
+  };
+  return [side(1), side(-1)];
+}
+
+const silhouetteOf = (profile, F, P, options = {}) =>
+  silhouettePoints(profile, F, P, options)
+    .map((points) => pathOf(points.map((point) => iso(point, P))))
+    .join("");
+
+function profileCurve(profile, { slope = null, radius = null } = {}) {
+  for (let index = 1; index < profile.length; index++) if (profile[index][0] - profile[index - 1][0] <= 1e-9) throw new Error(`profileCurve: s must rise along the profile (point ${index} at s = ${profile[index][0]})`);
+  const segments = curveRuns(profile);
+  const s0 = profile[0][0];
+  const s1 = profile[profile.length - 1][0];
+  const find = (s) => {
+    let lo = 0;
+    let hi = profile.length - 2;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if (profile[mid][0] <= s) lo = mid;
+      else hi = mid - 1;
+    }
+    return lo;
+  };
+  const linear = (index, s) => {
+    const [sa, ra] = profile[index];
+    const [sb, rb] = profile[index + 1];
+    return [ra + ((rb - ra) * (s - sa)) / (sb - sa), (rb - ra) / (sb - sa)];
+  };
+  const radiusAt = radius ?? ((s) => {
+    const at = Math.max(s0, Math.min(s1, s));
+    const index = find(at);
+    return segments[index] ? segments[index].radius(at) : linear(index, at)[0];
+  });
+  const slopeAt = slope ?? ((s) => {
+    const at = Math.max(s0, Math.min(s1, s));
+    const index = find(at);
+    return segments[index] ? segments[index].slope(at) : linear(index, at)[1];
+  });
+  return { s0, s1, radius: radiusAt, slope: slopeAt, analytic: Boolean(slope && radius) };
+}
+
+function bandsOf(profile, cuts, F, P, { slope = null, radius = null, steps, rows = 6, rims = "none", fill = "auto", samples = 72 } = {}) {
+  const curve = profileCurve(profile, { slope, radius });
+  const { s0, s1 } = curve;
+  const stops = [s0, ...[...new Set(cuts)].filter((s) => s > s0 + 1e-6 && s < s1 - 1e-6).sort((a, b) => a - b), s1];
+  const most = Math.max(...profile.map(([, r]) => r), ...stops.map((s) => curve.radius(s)));
+  const n = steps ?? stepsFor(most, 32, 160, scaleOf(P));
+  const knot = (s, soft) => (soft ? [s, curve.radius(s), 1] : [s, curve.radius(s)]);
+  const meridianOf = (a, b) => [knot(a), ...profile.filter(([s]) => s > a + 1e-9 && s < b - 1e-9).map(([s, , soft]) => knot(s, soft)), knot(b)];
+  const shading = { slope: curve.slope, radius: curve.radius, rows };
+  const bands = stops.slice(0, -1).map((a, index) => {
+    const b = stops[index + 1];
+    const meridian = meridianOf(a, b);
+    const paths = lathe(meridian, F, P, { steps: n, rims, fill, smooth: shading });
+    const seam = index < stops.length - 2 ? arcOf(F, b, curve.radius(b), P, { slope: curve.slope(b) }) : "";
+    return { s0: a, s1: b, profile: meridian, paths: { ...paths, outline: "" }, outline: paths.outline, seam };
+  });
+  const sidesOf = (from = s0, to = s1, { ends = false, count = samples } = {}) => {
+    const span = [Math.max(s0, from), Math.min(s1, to)];
+    const dense = Array.from({ length: count + 1 }, (_, index) => knot(span[0] + ((span[1] - span[0]) * index) / count, true));
+    const points = silhouettePoints(dense, F, P, { samples: count, slope: curve.slope, radius: curve.radius });
+    const rim = (s) => arcOf(F, s, curve.radius(s), P, { slope: curve.slope(s) });
+    const rimsAt = ends === true ? span : ends === "first" ? [span[0]] : ends === "last" ? [span[1]] : [];
+    return { d: points.map((list) => pathOf(list.map((point) => iso(point, P)))).join("") + rimsAt.map(rim).join(""), points };
+  };
+  return { bands, sidesOf, radius: curve.radius, slope: curve.slope, steps: n, s0, s1 };
+}
+
+function arcOf(F, s, r, P, { slope = 0, steps = 0, least = 0.02, inward = false, from = 0, to = TAU, trim = 0.3 } = {}) {
+  const V = viewOf(P);
+  const aV = dot3(F.a, V);
+  const uV = dot3(F.u, V);
+  const vV = dot3(F.v, V);
+  const flat = Math.hypot(uV, vV);
+  const phi = Math.atan2(vV, uV);
+  const norm = Math.hypot(1, slope);
+  const full = Math.abs(to - from - TAU) < 1e-9;
+  let visible;
+  if (flat < 1e-9) visible = (inward ? slope * aV / norm > least : -slope * aV / norm > least) ? [[phi, phi + TAU]] : [];
+  else if (inward) {
+    const c = (slope * aV - least * norm) / flat;
+    visible = c <= -1 ? [] : c >= 1 ? [[phi, phi + TAU]] : [[phi + Math.acos(c), phi + TAU - Math.acos(c)]];
+  } else {
+    const c = (least * norm + slope * aV) / flat;
+    visible = c >= 1 ? [] : c <= -1 ? [[phi, phi + TAU]] : [[phi - Math.acos(c), phi + Math.acos(c)]];
+  }
+  const at = (t) => iso(pointOf(F, s, r, t), P);
+  const speed = (t) => {
+    const a = at(t - 1e-3);
+    const b = at(t + 1e-3);
+    return Math.hypot(b[0] - a[0], b[1] - a[1]) / 2e-3;
+  };
+  const count = (span) => Math.max(2, Math.ceil(((steps || stepsFor(r, 24, 112)) * span) / TAU), Math.ceil((span * r * scaleOf(P)) / 1.5));
+  const out = [];
+  for (const [a, b] of visible) {
+    if (b - a >= TAU - 1e-9 && full) {
+      const n = count(TAU);
+      out.push(pathOf(Array.from({ length: n }, (_, j) => at(from + (j / n) * TAU)), true));
+      continue;
+    }
+    const pieces = full ? [[a, b, true, true]] : [];
+    if (!full)
+      for (let turn = -2; turn <= 2; turn++) {
+        const lo = Math.max(a + turn * TAU, from);
+        const hi = Math.min(b + turn * TAU, to);
+        if (hi - lo > 1e-6) pieces.push([lo, hi, lo > from + 1e-9, hi < to - 1e-9]);
+      }
+    for (const [lo, hi, limb0, limb1] of pieces) {
+      const span = hi - lo;
+      const cut0 = limb0 && trim > 0 ? Math.min(span * 0.25, trim / (speed(lo) || 1)) : 0;
+      const cut1 = limb1 && trim > 0 ? Math.min(span * 0.25, trim / (speed(hi) || 1)) : 0;
+      const t0 = lo + cut0;
+      const t1 = hi - cut1;
+      const n = count(t1 - t0);
+      out.push(pathOf(Array.from({ length: n + 1 }, (_, j) => at(t0 + ((t1 - t0) * j) / n))));
+    }
+  }
+  return out.join("");
+}
+
+function circleOf(F, s, r, P, steps = 0) {
+  const count = steps || stepsFor(r, 24, 112);
+  return pathOf(
+    Array.from({ length: count }, (_, j) => iso(pointOf(F, s, r, (j / count) * TAU), P)),
+    true,
+  );
+}
+
+function spokesOf(F, s, r0, r1, count, P, { phase = 0, sweep = 0, from = 0, to = TAU } = {}) {
+  const lines = [];
+  for (let index = 0; index < count; index++) {
+    const t = phase + from + (index / count) * (to - from);
+    lines.push(pathOf([iso(pointOf(F, s, r0, t), P), iso(pointOf(F, s, r1, t + sweep), P)]));
+  }
+  return lines.join("");
+}
+
+const fadeOf = (value, [lo, hi]) => {
+  const t = Math.max(0, Math.min(1, (value - lo) / (hi - lo || 1e-9)));
+  return t * t * (3 - 2 * t);
+};
+
+function ribsOf(F, s0, s1, r, count, P, { phase = 0, twist = 0, least = 0.12, r1 = r, fade = null, seams = false } = {}) {
+  const V = viewOf(P);
+  const lines = [];
+  const slope = (r1 - r) / (s1 - s0 || 1);
+  for (let index = 0; index < count; index++) {
+    const t = phase + (index / count) * TAU;
+    const radial = radialOf(F, t + twist / 2);
+    const normal = unit3([radial[0] - slope * F.a[0], radial[1] - slope * F.a[1], radial[2] - slope * F.a[2]]);
+    const facing = dot3(normal, V);
+    const d = pathOf([iso(pointOf(F, s0, r, t), P), iso(pointOf(F, s1, r1, t + twist), P)]);
+    if (fade) {
+      const alpha = fadeOf(facing, fade);
+      if (alpha > 0.02) lines.push({ d, alpha });
+      continue;
+    }
+    if (facing < least) continue;
+    lines.push(d);
+  }
+  const ends = seams ? [seams === "last" ? "" : arcOf(F, s0, r, P, { slope }), seams === "first" ? "" : arcOf(F, s1, r1, P, { slope })].filter(Boolean) : [];
+  if (fade) return [...lines, ...ends.map((d) => ({ d, alpha: 1 }))];
+  return [...lines, ...ends].join("");
+}
+
+function rodOut(F, from, to, r, P, { stroke = 0, ...options } = {}) {
+  const pad = 0.35 / scaleOf(P);
+  const ring = (s) => Array.from({ length: 48 }, (_, index) => iso(pointOf(F, s, r + pad, (index / 48) * TAU), P));
+  return {
+    paths: disc(from - stroke, to, r, F, P, options),
+    clip: pathOf(hullOf([...ring(from), ...ring(to + stroke)]), true),
+    from,
+    to,
+    stroke,
+    reach: to + stroke,
+  };
+}
+
+function dotsOf(F, s, r, count, P, { phase = 0, slope = 0, least = 0.08, all = false, fade = null } = {}) {
+  const V = viewOf(P);
+  const out = [];
+  for (let index = 0; index < count; index++) {
+    const t = phase + (index / count) * TAU;
+    let alpha = 1;
+    if (!all) {
+      const radial = radialOf(F, t);
+      const normal = unit3([radial[0] - slope * F.a[0], radial[1] - slope * F.a[1], radial[2] - slope * F.a[2]]);
+      const facing = dot3(normal, V);
+      if (fade) alpha = fadeOf(facing, fade);
+      else if (facing < least) continue;
+      if (alpha <= 0.02) continue;
+    }
+    const [x, y] = iso(pointOf(F, s, r, t), P);
+    out.push(alpha < 1 ? [x, y, alpha] : [x, y]);
+  }
+  return out;
+}
+
+function facingOf(F, angle, P, slope = 0) {
+  const radial = radialOf(F, angle);
+  return dot3(unit3([radial[0] - slope * F.a[0], radial[1] - slope * F.a[1], radial[2] - slope * F.a[2]]), viewOf(P));
+}
+
+function fillet(points, radius, perArc = 7, { P = null, tube = 0, margin = 1.3 } = {}) {
+  if (points.length < 3) return points.map((p) => [...p]);
+  const V = P && tube ? viewOf(P) : null;
+  const out = [[...points[0]]];
+  for (let index = 1; index < points.length - 1; index++) {
+    const prev = points[index - 1];
+    const here = points[index];
+    const next = points[index + 1];
+    const into = unit3(sub3(here, prev));
+    const outOf = unit3(sub3(next, here));
+    const cosTurn = Math.max(-1, Math.min(1, dot3(into, outOf)));
+    const turn = Math.acos(cosTurn);
+    if (turn < 1e-3) {
+      out.push([...here]);
+      continue;
+    }
+    const room = Math.min(len3(sub3(here, prev)), len3(sub3(next, here))) * 0.48;
+    const facing = V ? Math.abs(dot3(unit3(cross3(into, outOf)), V)) : 1;
+    const bend = V ? Math.max(radius, (margin * tube) / (0.7 * Math.max(0.05, facing) ** 2)) : radius;
+    const cut = Math.min(bend * Math.tan(turn / 2), room);
+    const a = sub3(here, mul3(into, cut));
+    const b = add3(here, mul3(outOf, cut));
+    const count = Math.max(2, Math.ceil((perArc * turn) / (Math.PI / 2)));
+    for (let step = 0; step <= count; step++) {
+      const t = step / count;
+      const p0 = lerp3(a, here, t);
+      const p1 = lerp3(here, b, t);
+      out.push(lerp3(p0, p1, t));
+    }
+  }
+  out.push([...points[points.length - 1]]);
+  return out;
+}
+
+function resample(points, spacing) {
+  const lengths = [0];
+  for (let index = 1; index < points.length; index++) lengths.push(lengths[index - 1] + len3(sub3(points[index], points[index - 1])));
+  const total = lengths[lengths.length - 1];
+  const count = Math.max(1, Math.round(total / spacing));
+  const out = [];
+  let segment = 1;
+  for (let step = 0; step <= count; step++) {
+    const at = (total * step) / count;
+    while (segment < points.length - 1 && lengths[segment] < at) segment++;
+    const a = points[segment - 1];
+    const b = points[segment];
+    const span = lengths[segment] - lengths[segment - 1] || 1;
+    out.push(lerp3(a, b, Math.min(1, Math.max(0, (at - lengths[segment - 1]) / span))));
+  }
+  return out;
+}
+
+function pathLength(points) {
+  let total = 0;
+  for (let index = 1; index < points.length; index++) total += len3(sub3(points[index], points[index - 1]));
+  return total;
+}
+
+function cut(points, from, to) {
+  const out = [];
+  let walked = 0;
+  for (let index = 1; index < points.length; index++) {
+    const a = points[index - 1];
+    const b = points[index];
+    const length = len3(sub3(b, a));
+    const start = walked;
+    const end = walked + length;
+    if (end >= from && start <= to) {
+      const t0 = Math.max(0, (from - start) / (length || 1));
+      const t1 = Math.min(1, (to - start) / (length || 1));
+      if (!out.length) out.push(lerp3(a, b, t0));
+      out.push(lerp3(a, b, t1));
+    }
+    walked = end;
+  }
+  return out;
+}
+
+const pointAlong = (points, at) => {
+  const piece = cut(points, at, at + 0.01);
+  return piece[0] ?? points[points.length - 1];
+};
+
+function tangentAlong(points, at) {
+  const total = pathLength(points);
+  const a = pointAlong(points, Math.max(0, at - 0.6));
+  const b = pointAlong(points, Math.min(total, at + 0.6));
+  return unit3(sub3(b, a));
+}
+
+function spiral(F, s, r0, r1, a0, a1, steps = 28) {
+  const out = [];
+  for (let index = 0; index <= steps; index++) {
+    const t = index / steps;
+    out.push(pointOf(F, s, r0 + (r1 - r0) * t, a0 + (a1 - a0) * t));
+  }
+  return out;
+}
+
+function arcPoints(F, s, r, a0, a1, steps = 24) {
+  return Array.from({ length: steps + 1 }, (_, index) => pointOf(F, s, r, a0 + ((a1 - a0) * index) / steps));
+}
+
+return { dot3, add3, sub3, mul3, len3, unit3, cross3, lerp3, viewOf, lightOf, scaleOf, bandOf, toneOf, frameAlong, frameOf, pointOf, radialOf, tangentOf, angleToward, hullOf, runsOf, stepsFor, curveRuns, softOf, lathe, outlineOf, saddleStart, saddleOf, prismOf, stadium, sphereOf, disc, ringBand, solidOf, bandOfProfile, silhouettePoints, silhouetteOf, profileCurve, bandsOf, arcOf, circleOf, spokesOf, fadeOf, ribsOf, rodOut, dotsOf, facingOf, fillet, resample, pathLength, cut, pointAlong, tangentAlong, spiral, arcPoints };
+})();
+const Model = (() => {
+/* Pure models. Inches, pounds, degrees. Inputs in, all outputs out. */
+const rad = Math.PI / 180;
+/* A board end pushed into a V. a is the full angle of the V, F the push along the board, mu the friction. */
+function vblock({ a, t, F, mu }) {
+  const h = (a / 2) * rad, s = Math.sin(h), c = Math.cos(h);
+  const N = F / (2 * (s + mu * c)), raw = 2 * N * (mu * c - s);
+  return { N, split: N * (c - mu * s), hold: Math.max(0, raw), holds: raw > 0, need: Math.tan(h), stop: t / (2 * Math.tan(h)) };
+}
+/* Two sticks of length L across a board W wide whose far corner is g out of flat. */
+function winding({ L, W, g }) {
+  const angle = Math.asin(g / W);
+  return { gap: L * Math.sin(angle), times: L / W, angle: angle / rad, plane: g };
+}
+/* A box of n equal sides, each leaning t degrees from upright. The board lies flat in the miter box. */
+function hopper({ t, n }) {
+  const f = Math.tan(Math.PI / n), across = Math.atan(f * Math.sin(t * rad)) / rad, down = Math.atan(f * Math.cos(t * rad)) / rad;
+  return { across, down, top: 90 - across, side: 90 - down };
+}
+/* Miters for a square frame. e is the error of the stop, w the width of the molding. */
+function miter({ e, w, turned }) {
+  const s1 = 45 + e, s2 = turned ? 45 - e : 45 + e, face = w / Math.sin(s1 * rad);
+  const sum = s1 + s2, off = sum - 90, other = w / Math.sin(s2 * rad);
+  return { s1, s2, sum, off, gap: Math.min(face, other) * 2 * Math.sin((Math.abs(off) / 2) * rad), step: Math.abs(face - other), total: 4 * Math.abs(off) };
+}
+/* Holes bored by indexing a pin in the last hole. e is the guide's error per move, in 64ths of an inch. */
+const SPACE = 2;
+function bore({ e, h, two }) {
+  const moves = h - 1, off = (moves * e) / 64;
+  return { moves, at: moves * SPACE + off, off, rock: two ? off : 0 };
+}
+/* A frame of true lengths W and H leaning d inches out of square. */
+function rack({ W, H, d }) {
+  const lean = Math.asin(d / H), long = Math.sqrt(W * W + H * H + 2 * W * H * Math.sin(lean)), short = Math.sqrt(W * W + H * H - 2 * W * H * Math.sin(lean));
+  return { long, short, diff: long - short, corner: 90 - Math.abs(lean) / rad, point: Math.atan(Math.min(W, H) / Math.max(W, H)) / rad };
+}
+function bevel({ b, T }) {
+  return { len: T / Math.sin(b * rad), times: 1 / Math.sin(b * rad), behind: Math.min(T, Math.tan(b * rad) / 32) };
+}
+
+return { vblock, winding, hopper, miter, SPACE, bore, rack, bevel };
+})();
+const Figs = (() => {
+const M = Model;
+/* Isometric figures. Each takes the current state and returns SVG markup. Uses the anatomy kit (k) and lathe (G). */
+
+
+
+
+const S = k.solidSvg, L = k.lineSvg, D = k.dotsSvg, RAD = Math.PI / 180;
+const range = (n) => Array.from({ length: n }, (_, i) => i);
+const mix = (a, b, t) => a + (b - a) * t;
+const poly = (pts, P, close = true) => pts.map((p, i) => { const [a, b] = k.iso(p, P); return (i ? "L" : "M") + a.toFixed(1) + " " + b.toFixed(1); }).join("") + (close ? "Z" : "");
+const tag = (d, cls) => `<path class="${cls}" d="${d}"/>`;
+const mark = (pts, P, cls = "mark") => tag(poly(pts, P, false), "iso-line " + cls);
+const box = (x, y, z, w, d, h, P, o = {}) => S(k.slabOf({ x, y, w, d, r: o.r ?? 0.6 }, z, h, P, 3, o.bevel ?? 0), o);
+const pin = (a, b, r, P, o = {}) => { const F = G.frameAlong(a, G.sub3(b, a)); return S(G.disc(0, G.len3(G.sub3(b, a)), r, F, P), o); };
+const cyl = (x, y, r, z, h, P, o = {}) => S(k.cylinder(x, y, r, z, h, P, o.steps ?? 28, o.bevel ?? 0), o);
+const floor = (ring, z, h, P, o = {}) => S(k.extrude(ring, z, h, P, { convex: o.convex ?? true }), o);
+const screw = (x, y, z, P, r = 2) => L(k.ring(x, y, r, z, P, 16), { tone: "lo" }) + D(k.pointsAt([[x, y, z]], P), { size: 0.7, tone: "mid" });
+const plate = (b, z, P, r = 6) => `<path class="iso-halo" d="${k.haloOf(b, z - 8, 8, P)}"/>` + k.corners(b, 14).map(([x, y]) => cyl(x, y, 5, z - 13, 5, P, { tone: "lo" })).join("") +
+  S(k.slabOf(b, z - 8, 8, P, 6, 1.2), { tone: "mid", inner: L(k.sideSeam(b, z - 4, P, 6), { tone: "faint" }) }) + L(k.planOutline(k.insetPlan(b, 5), z, P), { tone: "faint" }) + k.corners(b, 10).map(([x, y]) => screw(x, y, z, P)).join("");
+const boards = (b, z, n, P) => L(range(n - 1).map((i) => k.lineOnTop([b.x + 5, b.y + 5 + ((b.d - 10) * (i + 1)) / n], [b.x + b.w - 5, b.y + 5 + ((b.d - 10) * (i + 1)) / n], z, P)).join(""), { tone: "faint" });
+const svg = (w, h, label, body) => k.figureSvg({ width: w, height: h, label, body: body.join("") });
+const depth = (p, P) => G.dot3(p, G.viewOf(P));
+const mid3 = (pts) => pts.reduce((a, p) => [a[0] + p[0] / pts.length, a[1] + p[1] / pts.length, a[2] + p[2] / pts.length], [0, 0, 0]);
+
+/* Any convex solid from its faces. skin(i) may name a class for a face. */
+function solid(faces, P, o = {}) {
+  const V = G.viewOf(P), c = mid3(faces.flat());
+  let body = "", edge = "";
+  faces.forEach((f, i) => {
+    let n = G.cross3(G.sub3(f[1], f[0]), G.sub3(f[2], f[0]));
+    if (G.dot3(n, G.sub3(mid3(f), c)) < 0) n = G.mul3(n, -1);
+    if (G.dot3(n, V) <= 1e-6) return;
+    const t = G.toneOf(n, P), d = poly(f, P), own = o.skin && o.skin(i);
+    body += own ? tag(d, own) : tag(d, t > 3 ? "iso-top" : `iso-shade" data-shade="${t}`);
+    edge += d;
+  });
+  return `<g class="iso-solid" data-seamless${o.lit ? " data-lit" : ""}>${body}${o.inner || ""}<path class="iso-line iso-edge" data-tone="${o.tone || "hi"}" d="${edge}"/></g>`;
+}
+/* Eight corners: four round the bottom, four above them. */
+const hexa = (q, P, o) => solid([[q[0], q[1], q[2], q[3]], [q[4], q[5], q[6], q[7]], ...range(4).map((i) => [q[i], q[(i + 1) % 4], q[4 + ((i + 1) % 4)], q[4 + i]])], P, o);
+/* A side profile (convex) pushed from y0 to y1 through a mapping m(x, y, z). */
+const slice = (m, prof, y0, y1, P, o) => { const a = prof.map(([x, z]) => m(x, y0, z)), b = prof.map(([x, z]) => m(x, y1, z)); return solid([a, b, ...prof.map((_, i) => { const j = (i + 1) % prof.length; return [a[i], a[j], b[j], b[i]]; })], P, o); };
+const clipped = (id, d, body) => `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">${body}</g>`;
+
+/* A bench plane in inches: x toward the toe, y across, z up from the sole. m maps it into the drawing. */
+function planeTool(m, P, u) {
+  const parts = [], add = (c, s) => parts.push([depth(m(...c), P), s]);
+  const rect = (x0, x1, y0, y1, z0, z1, o) => slice(m, [[x0, z0], [x1, z0], [x1, z1], [x0, z1]], y0, y1, P, o);
+  add([4.7, 1, 0], rect(0, 9.5, 0, 2.2, 0, 0.3, { tone: "hi" }));
+  const cheek = [[1.4, 0.3], [8.2, 0.3], [6.6, 1.2], [5.6, 1.55], [3.6, 1.55], [2.4, 1]];
+  add([5, 0.06, 0.8], slice(m, cheek, 0, 0.14, P, { tone: "hi" })); add([5, 2.14, 0.8], slice(m, cheek, 2.06, 2.2, P, { tone: "hi" }));
+  add([4.6, 1.1, 1.1], slice(m, [[5.4, 0.3], [5.95, 0.3], [3.25, 3.2], [2.8, 3.1]], 0.25, 1.95, P, { tone: "hi" }));
+  add([3.9, 1.1, 0.9], slice(m, [[3, 0.3], [5.3, 0.3], [3.5, 2], [3, 2]], 0.5, 1.7, P, { tone: "mid" }));
+  add([4.6, 1.1, 2.1], pin(m(4.6, 1.1, 1.75), m(4.85, 1.1, 2), 0.32 * u, P, { tone: "hi" }));
+  add([1.5, 1.1, 1.6], slice(m, [[0.7, 0.3], [2.3, 0.3], [2.05, 1.4], [2.35, 3], [1.3, 3.25], [0.8, 1.5]], 0.75, 1.45, P, { tone: "hi" }));
+  add([7.9, 1.1, 0.9], pin(m(7.9, 1.1, 0.3), m(7.9, 1.1, 1.15), 0.34 * u, P, { tone: "hi" }));
+  add([7.9, 1.1, 1.6], S(G.sphereOf(m(7.9, 1.1, 1.55), 0.62 * u, P), { tone: "hi" }));
+  return parts.sort((a, b) => a[0] - b[0]).map((q) => q[1]).join("");
+}
+
+/* 1. V-block ------------------------------------------------------------------- */
+const P1 = k.fitProjection([[-16, -56, -20], [262, -56, -20], [-16, 56, -20], [262, 56, -20], [6, 34, -44], [244, 46, -44]], 760, 490, { pad: 12, azimuth: 52, elevation: 47 });
+function vFig({ a, t, F, mu }) {
+  const P = P1, u = 9, m = M.vblock({ a, t, F, mu }), out = [], th = Math.tan((a / 2) * RAD), deep = 6.5 * u, X = 108, ax = X - deep, my = deep * th, hy = (t * u) / 2;
+  /* bench: top, apron, legs, dog holes */
+  for (const [x, y] of [[6, -44], [228, -44], [6, 34], [228, 34]]) out.push(box(x, y, -44, 16, 12, 30, P, { tone: "mid" }));
+  out.push(box(-6, 32, -32, 258, 5, 18, P, { tone: "mid" }));
+  const top = { x: -16, y: -52, w: 278, d: 104, r: 1.5 };
+  out.push(S(k.slabOf(top, -14, 14, P, 3, 1), { tone: "hi", inner: L(k.sideSeam(top, -7, P, 3), { tone: "faint" }) }), L([-26, 0, 26].map((y) => k.lineOnTop([-16, y], [262, y], 0, P)).join(""), { tone: "faint" }));
+  for (const x of [132, 160, 188, 216, 244]) out.push(tag(k.planOutline({ x, y: 40, w: 7, d: 6, r: 0.4 }, 0, P, 2), "void"));
+  /* the block */
+  const ring = [[0, -27], [X, -27], [X, -my], [ax, 0], [X, my], [X, 27], [0, 27]], block = floor(ring, 0, 6.75, P, { tone: "hi", convex: false, lit: false }) + [[16, -15], [16, 15]].map(([x, y]) => screw(x, y, 6.75, P, 2.4)).join("");
+  out.push(block);
+  /* squeeze shown on both faces of the V, behind the board first */
+  const x0 = ax + (m.stop * u), wide = Math.min(9, 1.5 + m.N / 9), band = (s) => { const q = [[x0 - 1.5, s * (x0 - 1.5 - ax) * th], [Math.min(X, x0 + 15), s * (Math.min(X, x0 + 15) - ax) * th]]; return tag(poly([[q[0][0], q[0][1], 6.75], [q[1][0], q[1][1], 6.75], [q[1][0], q[1][1] + s * wide, 6.75], [q[0][0], q[0][1] + s * wide, 6.75]], P), "force"); };
+  out.push(band(-1));
+  const id = (x, y, z) => [x, y, z], end = 252;
+  out.push(slice(id, [[x0, 0.2], [end, 0.2], [end, 24], [x0, 24]], -hy, hy, P, { tone: "hi", inner: L(k.segment([x0, hy, 8], [end, hy, 7.5], P) + k.segment([x0, hy, 17], [end, hy, 16.5], P), { tone: "faint" }) }));
+  const arm = k.extrude([[ax, 0], [X, my], [X, 27], [ax, 27]], 0, 6.75, P);
+  out.push(clipped("armc", arm.fill, block)); out.push(band(1));
+  /* plane on the top edge, and a shaving */
+  const pm = (x, y, z) => [214 - x * u, (y - 1.1) * u, 24 + z * u];
+  out.push(planeTool(pm, P, u));
+  return svg(760, 490, `A board on edge pushed into a ${a.toFixed(0)} degree V-block on a bench while a plane runs along its top edge.`, out);
+}
+
+/* 2. Winding sticks ------------------------------------------------------------- */
+const P2 = k.fitProjection([[-120, 175, -28], [120, 175, -28], [-90, -175, -10], [90, -175, 30], [-126, 130, 34], [126, 130, 34], [-120, -128, 64], [120, -128, 64]], 760, 470, { pad: 12, azimuth: 79, elevation: 19 });
+const LIFT = 4;
+function windFig({ L: len, W, g }) {
+  const P = P2, u = 8, out = [], ex = LIFT, hw = (W * u) / 2, half = 144, thk = 9, z0 = 6, tw = Math.atan((g * ex) / W), ang = (y) => tw * ((half - y) / (2 * half));
+  const b = { x: -82, y: -170, w: 164, d: 340, r: 5 };
+  out.push(plate(b, -16, P), L(range(9).map((i) => k.lineOnTop([-77, -170 + (i + 1) * 34], [77, -170 + (i + 1) * 34], -16, P)).join(""), { tone: "faint" }));
+  const at = (x, y, z) => { const q = ang(y), c = Math.cos(q), s = Math.sin(q); return [x * c - (z - z0) * s, y, z0 + x * s + (z - z0) * c]; };
+  const bearer = (y) => box(-10, y - 6, -16, 20, 12, 22, P, { tone: "mid" }) + D([[-6, 0], [6, 0]].map(([x]) => k.iso([x, y + 6, -4], P)), { size: 0.8 });
+  out.push(bearer(-128), bearer(0), bearer(128));
+  /* the board */
+  const N = 16, ys = range(N + 1).map((i) => mix(-half, half, i / N)), V = G.viewOf(P);
+  let body = "";
+  for (let i = 0; i < N; i++) { const A = ys[i], B = ys[i + 1];
+    for (const [p, q, r, s, out3] of [[[hw, A, z0], [hw, B, z0], [hw, B, z0 + thk], [hw, A, z0 + thk], [1, 0, 0]], [[-hw, A, z0 + thk], [hw, A, z0 + thk], [hw, B, z0 + thk], [-hw, B, z0 + thk], [0, 0, 1]]]) { const f = [p, q, r, s].map((v) => at(...v)); let n = G.cross3(G.sub3(f[1], f[0]), G.sub3(f[2], f[0])); if (G.dot3(n, out3) < 0) n = G.mul3(n, -1); if (G.dot3(n, V) > 0) { const t = G.toneOf(n, P); body += tag(poly(f, P), t > 3 ? "iso-top" : `iso-shade" data-shade="${t}`); } } }
+  const edge = (x, z) => poly(ys.map((y) => at(x, y, z)), P, false), face = [[-hw, half, z0], [hw, half, z0], [hw, half, z0 + thk], [-hw, half, z0 + thk]].map((v) => at(...v));
+  body += tag(poly(face, P), 'iso-shade" data-shade="2');
+  if (g > 0.004) { const pts = ys.filter((_, i) => i <= 12).map((y) => at(hw * (0.12 + 0.88 * ((y + half) / (1.5 * half))), y, z0 + thk)); body += `<g style="opacity:${Math.min(1, 0.35 + g * 1.6).toFixed(2)}">` + tag(poly([at(hw, -half, z0 + thk), ...pts, at(hw, 0.5 * half, z0 + thk)], P), "ideal") + "</g>"; }
+  out.push(`<g class="iso-solid" data-seamless>${body}${L([-0.55, -0.15, 0.3, 0.7].map((f) => edge(hw * f, z0 + thk)).join(""), { tone: "faint" })}<path class="iso-line iso-edge" data-tone="hi" d="${edge(hw, z0 + thk)}${edge(-hw, z0 + thk)}${edge(hw, z0)}${poly(face, P)}${poly([at(-hw, -half, z0 + thk), at(hw, -half, z0 + thk)], P, false)}"/></g>`);
+  /* sticks */
+  const sl = (len * u) / 2, prof = [[0, 0], [5, 0], [5, 17], [3, 20], [0, 20]];
+  const stick = (y, q, o) => { const c = Math.cos(q), s = Math.sin(q), z = z0 + thk, mm = (x, yy, zz) => [x * c - zz * s, y + yy, z + x * s + zz * c]; const ends = [-sl, sl].map((x) => prof.map(([a, h]) => mm(x, a, h)));
+    const F = G.frameOf(mm(sl - 9, 5, 9), [0, 1, 0], [c, 0, s], [-s, 0, c]);
+    return solid([...ends, ...prof.map((_, i) => { const j = (i + 1) % prof.length; return [ends[0][i], ends[0][j], ends[1][j], ends[1][i]]; })], P, o) + tag(G.circleOf(F, 0, 2.4, P), "void"); };
+  const yj = -128, yg = 118, qj = ang(yj), topJ = z0 + thk + 20;
+  out.push(stick(yj, qj, { tone: "hi", lit: true }));
+  /* level sight line across the jack, and the gap at each tip */
+  const c = Math.cos(qj), s = Math.sin(qj), tip = (sg) => [sg * sl * c - 20 * s, yj + 3, z0 + thk + sg * sl * s + 20 * c], lv = topJ;
+  if (g > 0.004) { out.push(mark([[tip(-1)[0], yj + 5, lv], [tip(1)[0], yj + 5, lv]], P, "limit")); for (const sg of [-1, 1]) { const q = tip(sg); out.push(mark([[q[0], yj + 5, lv], [q[0], yj + 5, q[2]]], P, "mark wide")); } }
+  out.push(stick(yg, 0, { tone: "hi" }));
+  return svg(760, 470, `A board with two winding sticks standing on it, seen from its near end. The far stick is tilted by the board's twist.`, out);
+}
+
+/* 3. Compound miter box ----------------------------------------------------------- */
+const P3 = k.fitProjection([[-20, 76, -20], [300, 76, -20], [-20, -76, -20], [300, -76, -20], [0, -30, 62], [228, 0, 70]], 900, 470, { pad: 10, azimuth: 63, elevation: 31 });
+function hopFig({ t, n }) {
+  const P = P3, u = 8, m = M.hopper({ t, n }), out = [], b = { x: -20, y: -78, w: 326, d: 156, r: 6 };
+  out.push(plate(b, -8, P), boards(b, -8, 7, P));
+  const id = (x, y, z) => [x, y, z], X0 = -4, X1 = 104, yb = -22, yf = 22, top = 48, cx = 56;
+  const kx = (y, z) => cx - (y - yf) * Math.tan(m.across * RAD) * 1 - (top - z) * Math.tan(m.down * RAD);
+  const slot = (y, w = 1.3) => poly([[kx(y, top) - w, y, top], [kx(y, top) + w, y, top], [kx(y, 6) + w, y, 6], [kx(y, 6) - w, y, 6]], P);
+  const notch = (y0, y1, w = 1.3) => poly([[kx(y0, top) - w, y0, top], [kx(y0, top) + w, y0, top], [kx(y1, top) + w, y1, top], [kx(y1, top) - w, y1, top]], P);
+  out.push(box(X0, yb - 6, -8, X1 - X0, yf - yb + 12, 6, P, { tone: "mid" }));
+  out.push(box(X0, yb - 6, -2, X1 - X0, 6, top + 2, P, { tone: "hi", r: 0.3, inner: "" }), tag(slot(yb), "force"), tag(notch(yb - 6, yb), "force"));
+  /* the board being cut: the finished part runs out of the open end */
+  const z1 = 6, bw = 34, y0 = yb + 0.5, y1 = y0 + bw, c = (y, z) => kx(y, z) + 1.4, xe = 142;
+  out.push(hexa([[c(y0, -2), y0, -2], [xe, y0, -2], [xe, y1, -2], [c(y1, -2), y1, -2], [c(y0, z1 - 2), y0, z1 - 2], [xe, y0, z1 - 2], [xe, y1, z1 - 2], [c(y1, z1 - 2), y1, z1 - 2]], P, { tone: "hi", inner: L([0.3, 0.65].map((f) => k.segment([c(mix(y0, y1, f), z1 - 2), mix(y0, y1, f), z1 - 2], [xe, mix(y0, y1, f), z1 - 2], P)).join(""), { tone: "faint" }) }));
+  out.push(mark([[c(y0, z1 - 2), y0, z1 - 2], [c(y1, z1 - 2), y1, z1 - 2]], P, "mark wide"));
+  out.push(box(X0, yf, -14, X1 - X0, 6, top + 14, P, { tone: "hi", r: 0.3 }), tag(slot(yf + 6), "force"), tag(notch(yf, yf + 6), "force"));
+  out.push(D([14, 38, 84, 97].map((x) => k.iso([x, yf + 6, -6], P)), { size: 1, tone: "hi" }));
+  /* strips that tie the two sides together */
+  for (const x of [X0 + 3, X1 - 9]) out.push(box(x, yb - 6, top, 6, yf - yb + 12, 3, P, { tone: "mid", r: 0.3 }), D([yb - 3, yf + 3].map((y) => k.iso([x + 3, y, top + 3], P)), { size: 0.8, tone: "hi" }));
+  /* the hopper */
+  const q = t * RAD, f = Math.tan(Math.PI / n), h = 46, th = 5, r0 = n === 4 ? 22 : n === 6 ? 24 : 26, ox = 228, oy = 0, z0 = -7.5, sc = Math.min(1.15, 66 / (r0 + h * Math.sin(q))), side = [];
+  const turn = 90;
+  for (const i of range(n)) { const w = (turn + (360 / n) * i) * RAD, e = [Math.cos(w), Math.sin(w)], lit = i === 0, slide = lit ? 12 : 0;
+    const at = (r, z, sg) => [ox + (e[0] * (r + slide) - e[1] * sg * r * f) * sc, oy + (e[1] * (r + slide) + e[0] * sg * r * f) * sc, z0 + z * sc];
+    const lift = th * Math.sin(q), pr = [[r0, 0], [r0 + h * Math.sin(q), h * Math.cos(q)], [r0 + h * Math.sin(q) - th * Math.cos(q), h * Math.cos(q) + lift], [r0 - th * Math.cos(q), lift]];
+    const A = pr.map(([r, z]) => at(r, z, -1)), B = pr.map(([r, z]) => at(r, z, 1));
+    side.push([depth(mid3([...A, ...B]), P), solid([A, B, ...range(4).map((j) => [A[j], A[(j + 1) % 4], B[(j + 1) % 4], B[j]])], P, { tone: "hi", skin: lit ? (j) => (j < 2 ? "force" : null) : null })]); }
+  side.sort((a, c2) => a[0] - c2[0]).forEach((s) => out.push(s[1]));
+  return svg(900, 470, `A miter box with slanted saw slots and, beside it, a ${n}-sided hopper leaning ${t.toFixed(0)} degrees. One side is pulled out to show its cut ends.`, out);
+}
+
+/* 4. Miter shooting board ------------------------------------------------------------ */
+const P4 = k.fitProjection([[-22, 192, -8], [152, 192, -8], [-22, -66, -8], [152, -66, -8], [60, -80, 20]], 760, 520, { pad: 10, azimuth: 60, elevation: 37 });
+const P4h = k.fitProjection([[0, 24, -8], [122, 24, -8], [0, -36, 8], [122, -36, 8], [100, -48, 16]], 900, 470, { pad: 14, azimuth: 60, elevation: 30 });
+const OUT = 5;
+function shootFig({ e, w, turned }, hero = false) {
+  const P = hero ? P4h : P4, u = 5, out = [], b = { x: -24, y: -66, w: 178, d: 262, r: 6 }, s1 = (45 + e * OUT) * RAD, s2 = (45 + (turned ? -e : e) * OUT) * RAD;
+  if (!hero) out.push(plate(b, -8, P), boards(b, -8, 11, P));
+  const bed = (z, y, d, h, o) => { const pl = { x: 0, y, w: 122, d, r: 0.6 }; return S(k.slabOf(pl, z, h, P, 3, 0.7), o); };
+  for (const x of [8, 104]) out.push(box(x, -34, -8, 9, 56, 4, P, { tone: "mid" }));
+  out.push(bed(-4, -36, 60, 6, { tone: "hi" }), L(k.lineOnTop([0, 12], [122, 12], 2, P), { tone: "faint" }));
+  out.push(bed(2, -36, 36, 6, { tone: "hi" }), L([-24, -12].map((y) => k.lineOnTop([0, y], [122, y], 8, P)).join(""), { tone: "faint" }));
+  /* the stop: two faces meeting at the edge the plane runs along */
+  const cx = 50, back = 30, sr = [[cx, 0], [cx - back / Math.tan(s2), -back], [cx + back / Math.tan(s1), -back]];
+  const c = Math.cos(s1), s = Math.sin(s1), W = Math.min(w, 4) * u, len = hero ? 70 : 62;
+  out.push(floor(sr, 8, 6, P, { tone: "hi" }), screw(cx - 9, -23, 14, P), screw(cx + 9, -23, 14, P), screw(cx, -14, 14, P));
+  /* molding against the right face, its end on the line of the plane */
+  const a0 = [cx + 0.4, 0], a1 = [cx + 0.4 + len * c, -len * s], e1 = [cx + 0.4 + W / s, 0], a2 = [a1[0] + W * s, a1[1] + W * c];
+  const strip = (f0, f1, z, h, o) => { const p = (A, B, q) => [mix(A[0], B[0], q), mix(A[1], B[1], q)]; return floor([p(a0, e1, f0), p(a0, e1, f1), p(a1, a2, f1), p(a1, a2, f0)], z, h, P, o); };
+  out.push(strip(0, 1, 8, 4, { tone: "hi", lit: true }), strip(0, 0.62, 12, 2.4, { tone: "hi", lit: true }), strip(0, 0.3, 14.4, 2, { tone: "hi", lit: true }));
+  /* the plane on its side, sole against the bed's edge */
+  const pm = (x, y, z) => [(hero ? 106 : 104) - x * u * 0.98, 0.4 + z * u, 2 + y * u];
+  out.push(planeTool(pm, P, u));
+  if (hero) return svg(900, 470, "A plane on its side trimming the end of a mitered molding on a shooting board.", out);
+  /* the frame, held square */
+  const side = 112, fx = 10, fy = 62, fw = w * 7, n1 = 1 / Math.tan(s1), n2 = 1 / Math.tan(s2), v = s1 + s2 > Math.PI / 2 + 1e-6 ? fw * (1 - n1) : 0;
+  const C = [[0, 0], [side, 0], [side, side], [0, side]], dir = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+  const to = (i, p, q) => [fx + C[i][0] + dir[i][0] * p + dir[(i + 1) % 4][0] * q, fy + C[i][1] + dir[i][1] * p + dir[(i + 1) % 4][1] * q];
+  out.push(box(fx - 4, fy - 4, -8, side + 8, side + 8, 1.2, P, { tone: "lo", r: 1 }));
+  const gap = range(4).map((i) => { const j = (i + 3) % 4; /* end of piece j meets start of piece i */ return [to(j, side - v, 0), ...(v ? [to(i, 0, 0)] : []), to(i, v, 0), to(i, v + fw * n1, fw), to(j, side - v - fw * n2, fw)]; });
+  if (Math.abs(s1 + s2 - Math.PI / 2) > 1e-4) gap.forEach((g) => out.push(tag(poly(g.map(([x, y]) => [x, y, -6.8]), P), "force")));
+  [0, 3, 1, 2].forEach((i) => out.push(floor([to(i, v, 0), to(i, side - v, 0), to(i, side - v - fw * n2, fw), to(i, v + fw * n1, fw)], -6.8, 5, P, { tone: "hi", lit: i === 2 }), L(k.segment([...to(i, v + fw * n1 * 0.62, fw * 0.62), -1.8], [...to(i, side - v - fw * n2 * 0.62, fw * 0.62), -1.8], P), { tone: "lo" })));
+  return svg(760, 520, `A miter shooting board with a plane on its side, and in front of it a picture frame cut on that board. ${M.miter({ e, w, turned }).off ? "Every corner of the frame has a gap." : "The corners of the frame close."}`, out);
+}
+
+/* 5. Evenly spaced boring guide --------------------------------------------------------- */
+const P5 = k.fitProjection([[-20, 60, -8], [318, 60, -8], [-20, -62, -8], [318, -62, -8], [250, 0, 126], [100, 0, 90]], 900, 500, { pad: 10, azimuth: 68, elevation: 27 });
+function boreFig({ e, h, two }) {
+  const P = P5, out = [], u = 8, ex = 3, b = { x: -22, y: -62, w: 346, d: 126, r: 6 }, err = (i) => ((i * e) / 64) * ex, px = (i) => 14 + (i * M.SPACE + err(i)) * u * 0.92, y = 2, i = Math.round(h) - 1;
+  out.push(plate(b, -8, P), boards(b, -8, 6, P));
+  /* the side being bored, with its fence and a rule */
+  out.push(box(-6, -22, -8, 216, 46, 7, P, { tone: "hi", bevel: 0.6 }));
+  out.push(box(-6, -20, -1, 216, 7, 13, P, { tone: "mid" }));
+  const clamp = (x) => box(x, -25, -14 + 6, 6, 4, 22, P, { tone: "hi" }) + box(x, -25, 14, 6, 13, 4, P, { tone: "hi" }) + cyl(x + 3, -16, 1.6, 11.8, 9, P, { tone: "hi" }) + pin([x - 3, -16, 20], [x + 9, -16, 20], 0.9, P, { tone: "hi" });
+  const rule = { x: -2, y: 16, w: 208, d: 7, r: 0.4 };
+  out.push(S(k.slabOf(rule, -1, 0.8, P, 2), { tone: "lo" }), L(range(12).map((q) => k.lineOnTop([14 + q * M.SPACE * u * 0.92, 16], [14 + q * M.SPACE * u * 0.92, 23], -0.2, P)).join(""), { tone: "hi" }), L(range(11).map((q) => k.lineOnTop([14 + (q + 0.5) * M.SPACE * u * 0.92, 16], [14 + (q + 0.5) * M.SPACE * u * 0.92, 19.5], -0.2, P)).join(""), { tone: "mid" }));
+  for (const q of range(i + 1)) { out.push(tag(k.ring(px(q), y, 2.6, -1, P, 24), "void")); const tx = 14 + q * M.SPACE * u * 0.92; if (Math.abs(px(q) - tx) > 0.05) out.push(mark([[tx, 14.4, -1], [px(q), 14.4, -1]], P, "mark wide")); }
+  out.push(clamp(2)); 
+  /* the guide on the hole before, bit in its other hole */
+  const g0 = px(i - 1), g1 = px(i), gx = g0 - 7;
+  out.push(box(gx, y - 9, -1, g1 - g0 + 14, 18, 8, P, { tone: "hi", bevel: 0.6, lit: true }), cyl(g0, y, 2.6, 7, 2.4, P, { tone: "hi" }), tag(k.ring(g1, y, 2.7, 7, P, 24), "void"));
+  /* brace and bit */
+  const zb = 7; out.push(cyl(g1, y, 2, zb, 26, P, { tone: "hi", inner: L(range(5).map((q) => k.sideArc(g1, y, 2, zb + 2 + q * 4, P)).join(""), { tone: "mid" }) }), cyl(g1, y, 3.6, zb + 26, 9, P, { tone: "hi", inner: L(k.knurl(g1, y, 3.6, zb + 26, zb + 35, 26, P), { tone: "lo" }) }));
+  const J = [[0, 35], [0, 40], [15, 44], [15, 62], [0, 66], [0, 74]].map(([x, z]) => [g1 + x, y, zb + z]);
+  for (let q = 0; q < 5; q++) out.push(pin(J[q], J[q + 1], q === 2 ? 3.4 : 1.7, P, { tone: "hi" }));
+  out.push(S(k.cylinder(g1, y, 8, zb + 74, 4, P, 36, 1), { tone: "hi" }));
+  out.push(clamp(198));
+  /* the cabinet: two sides, four rows of holes, one shelf */
+  const X0 = 236, X1 = 308, yb = -46, yf = 4, v = 4.2, zz = (q) => 4 + (q * M.SPACE + err(q) * 2) * v, zt = (q) => 4 + q * M.SPACE * v, H = 24 * v + 22;
+  const odd = (row, q) => (two && row === "near" ? zt(q) : zz(q));
+  out.push(box(X0, yb - 3, -8, X1 - X0 + 5, 3, H, P, { tone: "mid" }));
+  out.push(box(X0 - 5, yb - 3, -8, 5, yf - yb + 3, H, P, { tone: "hi" }));
+  const holes = (x, yy, row) => D(range(12).map((q) => k.iso([x, yy, odd(row, q)], P)), { size: 1, tone: "hi" });
+  out.push(holes(X0, yb + 8, "a"), holes(X0, yf - 9, "near"));
+  out.push(box(X0, yb, -8, X1 - X0, yf - yb, 5, P, { tone: "mid" }));
+  const pinAt = (x, yy, z) => pin([x, yy, z], [x + 6, yy, z], 1.1, P, { tone: "hi" });
+  const zs = zz(i), zl = odd("near", i); out.push(pinAt(X0, yb + 8, zs), pinAt(X1 - 6, yb + 8, zs), pinAt(X1 - 6, yf - 9, zs));
+  /* shelf rests on the three matching pins */
+  out.push(two && zs - zl > 0.3 ? tag(poly([[X0 + 1, yf - 9, zl + 1.1], [X0 + 5, yf - 9, zl + 1.1], [X0 + 5, yf - 9, zs + 1.2], [X0 + 1, yf - 9, zs + 1.2]], P), "force") : "");
+  out.push(pinAt(X0, yf - 9, zl));
+  out.push(S(k.slabOf({ x: X0 + 0.5, y: yb, w: X1 - X0 - 1, d: yf - yb - 1, r: 0.4 }, zs + 1.2, 3.6, P, 2), { tone: "hi" }));
+  if (two && zs - zl > 0.3) out.push(mark([[X0 + 3, yf - 1, zl + 1.2], [X0 + 3, yf - 1, zs + 1.2]], P, "mark wide"));
+  out.push(box(X1, yb - 3, -8, 5, yf - yb + 3, H, P, { tone: "hi" }));
+  out.push(box(X0 - 7, yb - 5, H - 8, X1 - X0 + 14, yf - yb + 7, 4, P, { tone: "hi", bevel: 0.6 }));
+  return svg(900, 500, `A boring guide indexing along a cabinet side to hole ${i + 1}, and the finished cabinet with a shelf on that row of pins.`, out);
+}
+
+/* 6. Diagonal strips in a frame ------------------------------------------------------------ */
+const P6 = k.fitProjection([[-36, -36, -8], [262, -36, -8], [-36, 196, -8], [262, 196, -8], [110, 80, 24]], 760, 490, { pad: 10, azimuth: 57, elevation: 42 });
+function rackFig({ W, H, d }) {
+  const P = P6, u = 6, ex = 3, out = [], b = { x: -34, y: -34, w: 292, d: 226, r: 6 }, w = W * u, h = H * u, sh = d * u * ex, rl = 15;
+  out.push(plate(b, -8, P), boards(b, -8, 9, P));
+  /* L-shaped stop at the closed corner */
+  out.push(floor([[-20, -20], [w + 10, -20], [w + 10, -3], [-3, -3], [-3, 26], [-20, 26]], -8, 12, P, { tone: "mid", convex: false }));
+  for (const [x, y] of [[-11, -11], [w * 0.5, -11], [w - 4, -11], [-11, 16]]) out.push(screw(x, y, 4, P));
+  const at = (x, y) => [x + (sh * y) / h, y], q = (x0, y0, x1, y1) => [at(x0, y0), at(x1, y0), at(x1, y1), at(x0, y1)];
+  const z = -8, t = 8, rails = [q(0, 0, w, rl), q(0, rl, rl, h - rl), q(w - rl, rl, w, h - rl), q(0, h - rl, w, h)];
+  /* wedge pairs on the two open sides */
+  const wedge = (x, y, along) => { const p = along === "x" ? [[x, y], [x + 34, y], [x + 34, y + 3], [x, y + 9]] : [[x, y], [x + 9, y], [x + 3, y + 34], [x, y + 34]], r = along === "x" ? [[x + 6, y + 9.4], [x + 40, y + 3.4], [x + 40, y + 12], [x + 6, y + 12]] : [[x + 9.4, y + 6], [x + 12, y + 6], [x + 12, y + 40], [x + 3.4, y + 40]]; return floor(p, z, 9, P, { tone: "hi" }) + floor(r, z, 9, P, { tone: "hi" }); };
+  rails.forEach((r, i) => out.push(floor(r, z, t, P, { tone: "hi" })));
+  out.push(D([[rl / 2, rl / 2], [w - rl / 2, rl / 2], [rl / 2, h - rl / 2], [w - rl / 2, h - rl / 2]].map(([x, y]) => k.iso([...at(x, y), 0], P)), { size: 1.2, tone: "hi" }));
+  /* the same pair of strips on both diagonals, points in the inner corners */
+  const c = [at(rl, rl), at(w - rl, rl), at(w - rl, h - rl), at(rl, h - rl)], strips = (A, B, z0, key) => {
+    const L0 = Math.hypot(B[0] - A[0], B[1] - A[1]), e1 = [(B[0] - A[0]) / L0, (B[1] - A[1]) / L0], n = [-e1[1], e1[0]], to = (s, v) => [A[0] + e1[0] * s + n[0] * v, A[1] + e1[1] * s + n[1] * v], hw = 3.4, tip = 9, mid = L0 / 2;
+    const one = (from, end, zz, sg) => floor(sg > 0 ? [to(from, 0), to(from + tip, -hw), to(end, -hw), to(end, hw), to(from + tip, hw)] : [to(end, -hw), to(from - tip, -hw), to(from, 0), to(from - tip, hw), to(end, hw)], zz, 3, P, { tone: "hi" });
+    return { L0, to, mid, hw, svg: one(0, mid + 24, z0, 1) + one(L0, mid - 24, z0 + 3, -1), key }; };
+  const s1 = strips(c[1], c[3], z, "a"), s2 = strips(c[0], c[2], z + 6, "b"), pen = (s, z0, off) => { const lo = s.mid + 16; return mark([[...s.to(lo, s.hw), z0 + 0.6], [...s.to(lo, s.hw), z0 + 3]], P, "mark wide") + mark([[...s.to(lo + off, s.hw), z0 + 3], [...s.to(lo + off, s.hw), z0 + 6], [...s.to(lo + off, -s.hw), z0 + 6]], P, "mark wide"); };
+  /* marks were made on the first diagonal; on the second they part by the difference */
+  const part = s2.L0 - s1.L0;
+  out.push(s1.svg, pen(s1, z, 0), s2.svg, pen(s2, z + 6, part));
+  const rx = at(w, h * 0.45)[0] + 0.6, by = h + 0.6;
+  out.push(wedge(rx, h * 0.45 - 17, "y"), wedge(at(w * 0.45, h)[0], by, "x"));
+  if (rx + 27 < 250) out.push(box(rx + 12.5, h * 0.45 - 24, z, 13, 52, 11, P, { tone: "mid" }), screw(rx + 19, h * 0.45 - 14, z + 11, P), screw(rx + 19, h * 0.45 + 18, z + 11, P));
+  out.push(box(at(w * 0.45, h)[0] - 6, by + 12.5, z, 54, 13, 11, P, { tone: "mid" }), screw(at(w * 0.45, h)[0] + 4, by + 19, z + 11, P), screw(at(w * 0.45, h)[0] + 38, by + 19, z + 11, P));
+  return svg(760, 490, `A frame lying on a plywood base with pointed strips across both diagonals. ${Math.abs(d) < 0.01 ? "The pencil marks line up." : "The pencil marks no longer line up on the second diagonal."}`, out);
+}
+
+/* 7. Bevel support block -------------------------------------------------------------------- */
+const P7 = k.fitProjection([[-24, -50, -8], [196, -50, -8], [-24, 116, -8], [196, 116, -8], [150, -50, 120]], 760, 510, { pad: 10, azimuth: 56, elevation: 28 });
+function bevFig({ b, T }) {
+  const P = P7, out = [], base = { x: -26, y: -50, w: 226, d: 168, r: 6 }, q = b * RAD, t = T * 80, len = t / Math.sin(q);
+  out.push(plate(base, -8, P), boards(base, -8, 7, P));
+  /* stone in its tray */
+  out.push(box(-8, 0, -8, 190, 78, 9, P, { tone: "mid", bevel: 0.6 }), box(-2, 6, 1, 178, 66, 19, P, { tone: "hi", inner: L(k.sideSeam({ x: -2, y: 6, w: 178, d: 66, r: 0.6 }, 11, P, 3), { tone: "mid" }) }));
+  const zs = 20, h = [Math.SQRT1_2, -Math.SQRT1_2], n = [Math.SQRT1_2, Math.SQRT1_2], half = 15, E = [46, 60];
+  const at = (s, v, z) => [E[0] + h[0] * s + n[0] * v, E[1] + h[1] * s + n[1] * v, zs + z];
+  /* scratches run at 45 degrees to the edge */
+  out.push(L([12, 30, 104, 122, 140].map((x) => k.lineOnTop([x, 72], [x + 34, 38], zs, P)).join(""), { tone: "faint", free: true }));
+  const body = 118, c = Math.cos(q), s = Math.sin(q), prof = [[0, 0], [len, 0], [len + (body - len * c) * c, (body - len * c) * s], [body * c, body * s]];
+  /* the support block sits under the blade, behind the bevel */
+  const x0 = len + 1, x1 = x0 + 40, sup = [[x0, 0], [x1, 0], [x1, 41 * Math.tan(q)], [x0, Math.tan(q)]];
+  out.push(slice(at, sup, -half - 3, half + 3, P, { tone: "hi", inner: "" }));
+  const near = (p) => poly(p.map(([a, z]) => at(a, half, z)), P);
+  out.push(slice(at, prof, -half, half, P, { tone: "hi", inner: tag(near([[0, 0], [len, 0], [len * c * c, len * c * s]]), "ideal") }));
+  out.push(mark([at(0, half, 0), at(len, half, 0)], P, "mark wide"), mark([at(0, -half, 0), at(0, half, 0)], P, "mark wide"));
+  /* tang, ferrule and handle, on the middle line of the blade */
+  const mv = (d) => { const o = t / 2; return at(d * c + o * s, 0, d * s - o * c); };
+  out.push(pin(mv(body), mv(body + 9), 4.5, P, { tone: "hi" }), pin(mv(body + 9), mv(body + 16), 7.5, P, { tone: "hi" }));
+  const F = G.frameAlong(mv(body + 16), G.sub3(mv(body + 17), mv(body + 16)));
+  out.push(S(G.solidOf([[0, 7], [8, 9.5, 1], [24, 8.6, 1], [44, 10, 1], [54, 8, 1], [58, 4, 1]], F, P), { tone: "hi" }));
+  return svg(760, 510, `A chisel held askew on a sharpening stone by a ${b.toFixed(0)} degree support block, its bevel flat on the stone.`, out);
+}
+
+return { vFig, windFig, hopFig, shootFig, boreFig, rackFig, bevFig };
+})();
+/* All interface text. To add a language, copy S and translate the values. */
+const f1 = (v) => v.toFixed(1), f2 = (v) => v.toFixed(2), f3 = (v) => v.toFixed(3);
+const S = {
+  title: "Hand tool jigs lesson",
+  h1: "Seven jigs that make hand tools accurate",
+  intro: "Each one is a shop-made aid from Graham Blackburn’s <cite>Jigs &amp; Fixtures for the Hand Tool Woodworker</cite>. Set it wrong on purpose and see what the wood does.",
+  start: "Start at the bench",
+  note: "This lesson is for learning. The explanations, drawings and calculations were made for it. The book has many more jigs, with dimensioned drawings for building them.",
+  nav: { vblock: "V-block", winding: "Winding sticks", hopper: "Miter box", miter: "Shooting board", boring: "Boring guide", rack: "Diagonal strips", bevel: "Bevel block" },
+  predict: "Before you touch the controls", check: "Check yourself", reset: "Back to the start", now: "Now", book: "Start", theory: "The rule behind it", worked: "With your numbers", controls: "Change it",
+  up: "Up", down: "Down", same: "Unchanged", atBook: "These are the starting settings.", vs: "Compared with the start.",
+  added: "Added for this lesson, not in the book:",
+  next: "Next:", end: "Still to build from this book",
+  P: {
+    vblock: {
+      h: "A notch that holds a board still", ref: "Chapter 1, V-block, page 18, figure 6", next: "a board that stays put can be checked for twist",
+      problem: "To plane the edge of a board, you stand it up and push its end into a V cut in a block fixed to the bench. The book’s drawing marks the V at 25° and says to go no wider than 30°. A wider V holds less, it says, and a narrower one may split the block.",
+      q: "You cut the V wider, at 40°, and plane with the same push. What happens to the grip on the board?",
+      a: [["It gets stronger, because the V is bigger", 0], ["It gets weaker and may let go", 1], ["It stays the same, because the push is the same", 0]],
+      why: "The V turns your push into a squeeze from both sides. A narrow V squeezes hard, and friction then keeps the board in. In a wide V the sloping faces push the board back out.",
+      hint: "Blue bands on the V show the squeeze. They get wider as it grows.",
+      ctl: { a: "Angle of the V", mu: "Friction, wood on wood", F: "Push from the plane", t: "Board thickness" }, sym: { a: "A", mu: "μ", F: "F", t: "" },
+      out: { hold: "Pull needed to free the board", N: "Squeeze on each side", split: "Force spreading the block" },
+      line: (m, s) => !m.holds ? `At ${s.a}° the faces push the board out harder than friction holds it. Stop pushing and it comes loose.` : m.hold < 0.1 * s.F ? `It only just holds. A slicker board or a wider V would let go.` : s.a < 20 ? `A strong grip, but the block takes ${m.split.toFixed(0)} pounds trying to split it.` : `The board stays wedged after you stop pushing. It takes about ${f1(m.hold)} pounds to pull it back out.`,
+      theory: "<p>Each face of the V leans half the full angle away from the board. Friction holds as long as it beats the slope of that face. So the limit depends on the wood and the angle, and not on how hard you push.</p>",
+      eq: "holds when <i>μ</i> &gt; tan(<i>A</i>/2)",
+      keys: [["A", "full angle of the V"], ["μ", "friction between board and block: higher grips better"], ["F", "push along the board"]],
+      add: "the friction and force figures. Dry wood on wood is often quoted at 0.25 to 0.5, and it varies with finish and moisture. The book gives only the angles. Its drawing is labeled 25°, but the V as drawn measures nearer 50°. This lesson uses the label, as the full angle.",
+      work: (m, s) => [`tan(${s.a}° / 2) = ${f2(m.need)}, against friction of ${f2(s.mu)}, so it ${m.holds ? "holds" : "slips"}`, `Squeeze = ${s.F} / 2(sin ${f1(s.a / 2)}° + ${f2(s.mu)} cos ${f1(s.a / 2)}°) = ${f1(m.N)} lb`, `The ${f3(s.t).replace(/0+$/, "").replace(/\.$/, "")}-inch board stops ${f1(m.stop)} in from the point of the V`],
+      plot: { title: "Why the book stops at 30°", x: "Angle of the V, degrees", y: "Force, lb", names: ["Holds the board", "Spreads the block"] },
+      cq: "A waxed board has friction of only 0.2. Which V will still hold it once you stop pushing?",
+      ca: [["30°", 0, "Half of 30° is 15°, and tan 15° is 0.27. That is more than 0.2, so it slips."], ["25°", 0, "Close, but tan 12.5° is 0.22, just over 0.2. It slips."], ["20°", 1, "Yes. tan 10° is 0.18, which is less than 0.2, so friction wins."]],
+      recap: "A V-block holds when friction beats the slope of its faces. Pushing harder can’t rescue a V that is too wide.",
+    },
+    winding: {
+      h: "Two sticks that magnify a twist", ref: "Chapter 2, winding sticks, page 43, figure 30", next: "with flat stock you can cut angles that fit",
+      problem: "Stand one straight stick across the near end of a board and another across the far end. Look over the top of the near one. If the far one looks tilted, the board is twisted. The book makes the pair about 18 inches long and paints the far one white. Here they stand on a board 8 inches wide with one far corner ⅛ inch high.",
+      q: "You swap the 18-⁠inch sticks for a pair as long as the board is wide, 8 inches. What do you see over the near stick?",
+      a: [["The same gap, because the twist is the same", 0], ["A bigger gap", 0], ["A smaller gap, just ⅛ inch", 1]],
+      why: "The sticks tilt by the same angle whatever their length. A longer stick carries that angle further out, so the gap at its ends is larger and easier to see.",
+      hint: "The thin blue line is level with the near stick. Thick marks show the gap at each end of the far one. Twist is drawn four times over.",
+      ctl: { L: "Length of the sticks", W: "Width of the board", g: "Height of the far corner" }, sym: { L: "L", W: "W", g: "g" },
+      out: { gap: "Gap you see, both ends added", times: "Magnified", plane: "Wood to plane off the corner" },
+      line: (m, s) => s.g === 0 ? "The two tops look parallel. The board is flat at these two places." : m.times < 1 ? "The sticks are shorter than the board is wide, so they hide some of the twist." : `A ${f3(s.g)}-inch twist shows up as ${f3(m.gap)} inch. The sticks magnify it ${f1(m.times)} times.`,
+      theory: "<p>The board’s twist and the tilt of the stick are the same angle. Over the width of the board that angle lifts one corner by <i>g</i>. Over the length of the stick it lifts one end by more, in proportion.</p>",
+      eq: "gap = <i>g</i> × <i>L</i> / <i>W</i>",
+      keys: [["g", "how far the far corner is out of flat"], ["L", "length of the sticks"], ["W", "width of the board"]],
+      add: "the board’s 8-⁠inch width and ⅛-⁠inch twist, and the formula. The book gives the length of the sticks and how to read them.",
+      work: (m, s) => [`Magnification = ${s.L} / ${f1(s.W)} = ${f2(m.times)}`, `Gap = ${f3(s.g)} × ${f2(m.times)} = ${f3(m.gap)} in`, s.g === 0 ? "Nothing to plane" : `You see ${f3(m.gap)} in, but you plane off only ${f3(s.g)} in at the high corner, less toward the middle`],
+      plot: { title: "Longer sticks show more", x: "Length of the sticks, in", y: "Gap, in", names: ["Gap you see", "Real twist"] },
+      cq: "On a board 6 inches wide, 18-⁠inch sticks show a gap of ³⁄₁₆ inch. How far out of flat is the corner?",
+      ca: [["³⁄₁₆ inch", 0, "That is the gap at the stick. It is magnified three times."], ["¹⁄₁₆ inch", 1, "Yes. The sticks are three times as long as the board is wide, so divide the gap by three."], ["⁹⁄₁₆ inch", 0, "That multiplies when it should divide. The stick shows more than the board has."]],
+      recap: "The longer the sticks, the smaller the twist you can see. Divide by the magnification before you plane.",
+    },
+    hopper: {
+      h: "The miter box for a box with sloping sides", ref: "Chapter 3, compound miter box, page 79, figure 69B", next: "a sawn miter usually needs trimming",
+      problem: "A picture frame needs a saw cut slanted across the board. A plain box needs one slanted down through it. A hopper or a knife box with sloping sides needs both at once, so the book suggests making a miter box with slots cut for that one job. Its drawing shows a slot at 60° across the top and 52° down the side.",
+      q: "You start with an upright box, slot square across the top and 45° down the side. As you lean the sides outward, how must the slots change?",
+      a: [["Only the slot down the side changes", 0], ["Both change: the top leaves square and the side stands up steeper", 1], ["Neither changes, because the corners are still square", 0]],
+      why: "Leaning a side turns the corner’s plane relative to the board. Some of the slant that ran down through the thickness now runs across the face, so one angle grows as the other shrinks.",
+      hint: "Blue lines are the saw slots. One side of the hopper is pulled out so you can see its cut end.",
+      ctl: { t: "Lean of the sides from upright", n: "Sides" }, sym: { t: "t", n: "n" }, nOpt: ["Four", "Six", "Eight"],
+      out: { top: "Slot across the top", side: "Slot down the side" },
+      line: (m, s) => s.t === 0 ? "Upright sides. The slot runs square across the top and all the slant goes down through the board." : s.t === 90 ? "The sides lie flat, so this is a frame. The slot runs straight down and all the slant is across the top." : Math.abs(s.t - 36.5) < 0.6 && s.n === 4 ? "Four sides at this lean need slots within a degree of the pair the book draws, 60° and 52°." : `To lean ${f1(s.t)}°, cut slots at ${f1(m.top)}° across the top and ${f1(m.side)}° down the side.`,
+      theory: "<p>Each corner is a flat plane halfway between two sides. A saw cut has to lie in that plane while the board lies flat in the box. The lean decides how the slant is shared between the face of the board and its thickness.</p>",
+      eq: "<span>tan(90° − top) = tan(180°/<i>n</i>) sin <i>t</i></span><span>tan(90° − side) = tan(180°/<i>n</i>) cos <i>t</i></span>",
+      keys: [["t", "lean of each side from upright"], ["n", "number of sides"], ["top", "angle of the slot to the length of the miter box, seen from above"], ["side", "angle of the slot to the bottom of the miter box, seen from the front"]],
+      add: "the formulas and the starting lean of 36½°. The book gives the two slot angles without saying what they are for. A four-sided hopper at 36½° comes closest, needing 59.3° and 51.2°.",
+      work: (m, s) => { const p = Math.tan(Math.PI / s.n), q = (s.t * Math.PI) / 180; return [`tan(180° / ${s.n}) = ${f3(p)}`, `Across: ${f3(p)} × sin ${f1(s.t)}° = ${f3(p * Math.sin(q))}, which is ${f1(m.across)}° off square, so the slot is at ${f1(m.top)}°`, `Down: ${f3(p)} × cos ${f1(s.t)}° = ${f3(p * Math.cos(q))}, which is ${f1(m.down)}° off upright, so the slot is at ${f1(m.side)}°`]; },
+      plot: { title: "How the slant is shared", x: "Lean from upright, degrees", y: "Slot angle, degrees", names: ["Across the top", "Down the side"] },
+      warn: "Cut a trial corner in scrap first. The slots must be right for boards lying flat on the floor of the box, and both sides of a corner must be cut with the same face down.",
+      cq: "A four-sided knife box leans just 15°. Which pair of slots does it need?",
+      ca: [["75.5° across the top, 46° down the side", 1, "Yes. A small lean stays close to an upright box, which needs 90° and 45°."], ["60° across the top, 52° down the side", 0, "That is the pair for a lean of about 36½°. This box is nearer upright."], ["45° across the top, 90° down the side", 0, "Those are the slots for a flat picture frame."]],
+      recap: "Lean the sides and the slant moves from the board’s thickness to its face. Two slot angles fit one lean only.",
+    },
+    miter: {
+      h: "One wrong angle, eight times over", ref: "Chapter 4, miter shooting board, page 95, figure 83", next: "drilling guides repeat their errors too",
+      problem: "A shooting board carries a plane on its side past the end of the work. For miters, the book sets a stop in the middle with two faces at 45°, one for each end of a piece. That way you can always plane uphill into the sharp point, so the wood doesn’t split. A frame has four corners and eight ends, and all of them are trimmed on this stop.",
+      q: "Both faces of the stop are 1° too steep. You trim all eight ends and add the errors up around the frame. How far out is it?",
+      a: [["1°", 0], ["4°", 0], ["8°", 1]],
+      why: "Every corner has two ends, so each joint is out by 2°. Four joints make 8°. Clamp three corners tight and all of it lands in the last one.",
+      hint: "Light blue is the piece being trimmed. Dark blue shows the gaps, with the frame held square. Angle errors are drawn five times over.",
+      ctl: { e: "Error of the stop", w: "Width of the molding", turned: "What is wrong with it" }, sym: { e: "e", w: "w", turned: "" }, turnOpt: ["Both faces off by e", "True stop, turned by e"],
+      out: { sum: "Two ends together", gap: "Gap at each corner", step: "Mismatch in joint length", total: "Error around the frame" },
+      line: (m, s) => s.e === 0 ? "Two true 45° ends make 90°, and every corner closes." : s.turned ? `The joints still close. One end is ${f2(m.s1)}° and its partner ${f2(m.s2)}°, which is 90° together. The price is one joint face ${f3(m.step)} inch longer than the other.` : `Each corner opens ${f3(m.gap)} inch on the ${s.e > 0 ? "outside" : "inside"}. Around the frame the error adds up to ${f1(m.total)}°.`,
+      theory: "<p>What closes a corner is the sum of its two ends. If both ends are wrong the same way, the errors add. If the stop’s two faces are square to each other, one end gains what the other loses. So make the stop’s point a true 90° first, then worry about setting it straight.</p>",
+      eq: "corner = <i>s</i>₁ + <i>s</i>₂, and it should be 90°",
+      keys: [["s₁, s₂", "angles of the two ends that meet, one from each face of the stop"], ["e", "how far the stop is out"]],
+      add: "the error calculations, the 3-⁠inch molding, and the comparison between the two kinds of fault.",
+      work: (m, s) => [`${f2(m.s1)}° + ${f2(m.s2)}° = ${f2(m.sum)}°`, `Joint length = ${f2(s.w)} / sin 45° = about ${f2(s.w * Math.SQRT2)} in`, m.off ? `Gap = ${f2(Math.abs(m.off))}° across that length = ${f3(m.gap)} in` : "No angle left over, so no gap", `Four corners × ${f2(Math.abs(m.off))}° = ${f1(m.total)}°`],
+      plot: { title: "Gap at each corner", x: "Error of the stop, degrees", y: "Gap, in", names: ["Both faces off", "True stop, turned"] },
+      warn: "The plane needs to be sharp, and the book says to plane uphill into the point of the miter every time. Planing the other way can split it off.",
+      cq: "Your corners all show a hairline gap on the inside. Where is the error?",
+      ca: [["Both faces of the stop are a little under 45°", 1, "Yes. Two ends that add up to less than 90° touch at the outer point and open toward the inside."], ["Both faces are a little over 45°", 0, "That opens the outside of the corner. The inner edges touch first."], ["The stop is true but turned on its board", 0, "Then the corners would close. You would see joint faces of different lengths."]],
+      recap: "Two ends make a corner, so an angle error doubles there and grows eightfold around a frame. A true 90° stop cancels it.",
+    },
+    boring: {
+      h: "Wrong by the same amount is good enough", ref: "Chapter 6, spaced hole guides, pages 124 and 125, figures 110 and 111", next: "square the cabinet before the glue sets",
+      problem: "Shelf pins need four rows of holes that match, or the shelf rocks. One of the book’s guides is a block with two holes. A dowel in the first drops into the hole you just bored, and the second guides the bit for the next. A fence keeps the row straight. Suppose your block’s holes are 2 inches apart but ¹⁄₆₄ inch too far.",
+      q: "You bore all four rows with this same block, starting level. How does a shelf on the ninth holes sit?",
+      a: [["It rocks, because the error has built up", 0], ["It sits flat, but a little higher than planned", 1], ["It sits flat at exactly the planned height", 0]],
+      why: "The error does build up, by ¹⁄₆₄ inch at each of eight moves. But it builds up the same way in all four rows, so the four pins stay level with each other.",
+      hint: "Blue marks on the rule show how far each hole has crept. Errors are drawn three times over there and six times over in the cabinet.",
+      ctl: { e: "Error of the guide, each move", h: "Hole the shelf sits on", two: "Guides used" }, sym: { e: "e", h: "", two: "" }, twoOpt: ["One for all four rows", "A perfect one for one row"],
+      out: { at: "Distance from the first hole", off: "Off the plan", rock: "Gap under one corner" },
+      line: (m, s) => s.e === 0 ? "A perfect block. Every hole is on the plan." : s.two ? `One row came from a perfect guide and the shelf rocks by ${f3(m.rock)} inch. The better guide made it worse.` : `The shelf is ${f3(m.off)} inch higher than planned, and it sits dead flat.`,
+      theory: "<p>Stepping from hole to hole adds the same error at every move, so it grows with the count. What stops a shelf rocking is that the rows agree with each other. One guide makes them agree, even when it is wrong.</p>",
+      eq: "off the plan = (<i>h</i> − 1) × <i>e</i>",
+      keys: [["h", "number of the hole, counting from 1"], ["e", "error of the guide at each move"]],
+      add: "the 2-⁠inch spacing, the ¹⁄₆₄-⁠inch error and the sums. The book says the rows must match and leaves the spacing to you.",
+      work: (m, s) => [`Moves to hole ${s.h} = ${s.h} − 1 = ${m.moves}`, `Off the plan = ${m.moves} × ${(s.e / 64).toFixed(4)} = ${f3(m.off)} in`, s.two ? `The perfect row is at ${(m.moves * 2).toFixed(3)} in, so one corner is ${f3(m.rock)} in low` : "All four rows are off by this much, so no corner is low"],
+      plot: { title: "Error grows with every move", x: "Hole number", y: "Off the plan, in", names: ["This guide", "Perfect guide"] },
+      cq: "You drop your guide after boring two of the rows and make a new one. What should you do?",
+      ca: [["Make the new one as accurate as you can and carry on", 0, "Then the last two rows would be right and the first two wrong, and the shelves would rock."], ["Copy the spacing from a row you already bored", 1, "Yes. Matching the first two rows matters more than hitting the plan."], ["Start each new row from the top instead of the bottom", 0, "The new spacing still differs from the first two rows, whichever end you start from."]],
+      recap: "A guide doesn’t have to be right. It has to be the same every time.",
+    },
+    rack: {
+      h: "Checking square without a square", ref: "Chapter 2, diagonal strips, page 42, and chapter 7, frame clamp, page 135", next: "every one of these cuts needs a sharp edge",
+      problem: "Clamps close the joints of a frame but can pull it out of square. The book’s answer is to wedge it against a square corner, then test it with two pointed strips. Slide them apart until the points sit in opposite corners and draw a line across both. If the line still matches on the other diagonal, the frame is square. This one is 36 by 24 inches, about the largest the book suggests for this, and it leans ¼ inch.",
+      q: "The far side of the frame has slipped sideways by ¼ inch. How much do the diagonals differ?",
+      a: [["About ⅛ inch", 0], ["Exactly ¼ inch", 0], ["More than ¼ inch", 1]],
+      why: "One diagonal gets longer while the other gets shorter, so you see both changes at once. On this frame ¼ inch of lean shows as about 0.42 inch.",
+      hint: "The same pair of strips is shown on both diagonals. The pencil line, in blue, was drawn on the lower one. The lean is drawn three times over.",
+      ctl: { d: "Lean of the frame", W: "Long side", H: "Short side" }, sym: { d: "d", W: "W", H: "H" },
+      out: { diff: "Difference between diagonals", corner: "Sharper corner angle", point: "Widest slope for the points" },
+      line: (m, s) => s.d === 0 ? "The pencil line meets on both diagonals, so all four corners are square." : `The line parts by ${f2(Math.abs(m.diff))} inch, ${f1(Math.abs(m.diff / s.d))} times the lean itself. Drive the wedges until it closes.`,
+      theory: "<p>A frame with equal opposite sides is square only when its diagonals are equal. Lean it, and one diagonal grows by about as much as the other shrinks. You don’t need to know either length, only whether they match.</p>",
+      eq: "difference ≈ 2<i>d</i> × <i>W</i> / diagonal",
+      keys: [["d", "how far one long side has slid past the other"], ["W", "length of that long side"]],
+      add: "the ¼-⁠inch lean and the formula. The test also relies on opposite sides being equal: a frame with one short side can have equal diagonals and still not be square.",
+      work: (m, s) => { const g = Math.hypot(s.W, s.H); return [`Long diagonal = ${f2(Math.max(m.long, m.short))} in, short = ${f2(Math.min(m.long, m.short))} in`, `Difference = ${f2(Math.abs(m.diff))} in`, `The short way: 2 × ${f3(Math.abs(s.d))} × ${s.W} / ${f1(g)} = ${f2((2 * Math.abs(s.d) * s.W) / g)} in`, `Points must slope less than ${f1(m.point)}° each side to reach the corners`]; },
+      plot: { title: "Diagonals show more than the lean", x: "Lean, in", y: "Difference, in", names: ["Diagonals", "Lean itself"] },
+      cq: "You cut the ends of your strips to 45° on each side. They won’t reach into the corners of a long, narrow frame. Why?",
+      ca: [["The strips are too wide", 0, "Width isn’t the trouble. The slope of the point is."], ["45° points only fit a square", 1, "Yes. In a long frame the strip lies closer to one side than the other, so the point has to be sharper than 45°."], ["The frame must be out of square", 0, "It may be, but 45° points would miss the corners of a perfect one too."]],
+      recap: "Equal diagonals mean square corners, as long as opposite sides match. The strips compare them without a single measurement.",
+    },
+    bevel: {
+      h: "Reading a sharpening angle with a ruler", ref: "Chapter 8, pages 152 to 155, figure 141", next: "",
+      problem: "The book likes bevels between 25° and 35° for wood. A longer bevel cuts more easily and wears out sooner. To keep the angle steady on the stone, you hold the chisel against a wooden block cut to that angle and move the two together. To check the angle, you compare the length of the bevel with the thickness of the blade.",
+      q: "You grind a chisel from 25° to 30°. What happens to the length of its bevel?",
+      a: [["It gets longer", 0], ["It gets shorter, to exactly twice the thickness", 1], ["It stays the same, because the blade is no thicker", 0]],
+      why: "A steeper bevel crosses the blade in a shorter distance. At 30° that distance is exactly twice the thickness, which is the book’s quick test.",
+      hint: "Light blue is the end of the blade inside the bevel. The blade is drawn four times too thick for its width.",
+      ctl: { b: "Bevel angle", T: "Blade thickness" }, sym: { b: "B", T: "T" },
+      out: { times: "Bevel length over thickness", len: "Bevel length", behind: "Steel ¹⁄₃₂ inch behind the edge" },
+      line: (m, s) => s.b < 25 ? "Very keen, and thin enough behind the edge to break down fast. The book would go steeper." : s.b === 30 ? "At 30° the bevel is exactly twice as long as the blade is thick." : s.b > 40 ? "Too blunt for a chisel. Scraper-plane blades use 45°, because they scrape instead of cutting." : s.b > 35 ? "A strong edge that takes more push. This is steeper than the book’s range for wood." : `Inside the book’s range. The bevel is ${f2(m.times)} times the thickness of the blade.`,
+      theory: "<p>The bevel is the long side of a right triangle, and the blade’s thickness is the side facing the angle. The ratio between them depends on the angle alone, so one ratio works for a thin chisel and a thick one.</p>",
+      eq: "bevel length = <i>T</i> / sin <i>B</i>",
+      keys: [["T", "thickness of the blade"], ["B", "bevel angle, set by the support block"]],
+      add: "the general formula, the ⅛-⁠inch blade, and the steel behind the edge, which is a rough guide to how sturdy it is. The book gives the 30° case.",
+      work: (m, s) => [`1 / sin ${s.b}° = ${f2(m.times)}`, `Bevel length = ${f2(m.times)} × ${s.T.toFixed(4).replace(/0+$/, "")} = ${f3(m.len)} in`, `Steel ¹⁄₃₂ inch back from the edge = 0.031 × tan ${s.b}° = ${f3(m.behind)} in`],
+      plot: { title: "One ratio for any blade", x: "Bevel angle, degrees", y: "Bevel length over thickness", names: ["Twice at 30°"] },
+      warn: "Hold the chisel at 45° to the length of the stone and press with a finger or two, no more. The book also warns against feeling the back for a wire edge, because it can break off and leave the tool blunt.",
+      cq: "A chisel is ³⁄₁₆ inch thick and its bevel measures ⁷⁄₁₆ inch. Roughly what angle is it?",
+      ca: [["25°", 1, "Yes. Seven sixteenths over three sixteenths is 2.33, close to the 2.37 of a 25° bevel."], ["30°", 0, "A 30° bevel would be twice the thickness, ⅜ inch. This one is longer, so it is a lower angle."], ["35°", 0, "At 35° the bevel is only 1.74 times the thickness, about ⁵⁄₁₆ inch."]],
+      recap: "Measure the bevel, divide by the thickness, and you know the angle. Twice means 30°.",
+    },
+  },
+  left: ["Hold-fasts, cradle jaws and clamps, chapter 1", "Curves, gauges and dovetail guides, chapter 2", "Saw stops, bench hooks and sawhorses, chapter 3", "Compound-angle and donkey’s ear shooting boards, chapter 4", "Joinery jigs, chapter 5", "Angled and corner boring guides, chapter 6", "Bending forms and sanding jigs, chapter 7", "Grinder support and stone flattener, chapter 8"],
+};
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const VULGAR = { "1/2": "½", "1/4": "¼", "3/4": "¾", "1/8": "⅛", "3/8": "⅜", "5/8": "⅝", "7/8": "⅞" }, digits = (n, set) => String(n).replace(/\d/g, (c) => [...set][c]);
+const inch = (v) => { let s = Math.round(v * 16), w = Math.floor(s / 16), n = s % 16, d = 16; while (n && n % 2 === 0) { n /= 2; d /= 2; } return (w || !n ? w : "") + (n ? VULGAR[n + "/" + d] || digits(n, "⁰¹²³⁴⁵⁶⁷⁸⁹") + "⁄" + digits(d, "₀₁₂₃₄₅₆₇₈₉") : "") + " in"; };
+const inch64 = (v) => { let n = Math.round(v * 64), d = 64; if (!n) return "none"; while (n % 2 === 0) { n /= 2; d /= 2; } return (VULGAR[n + "/" + d] || (n === d ? "1" : digits(n, "⁰¹²³⁴⁵⁶⁷⁸⁹") + "⁄" + digits(d, "₀₁₂₃₄₅₆₇₈₉"))) + " in"; };
+const thou = (v) => (v < 0.0005 ? "none" : v.toFixed(3) + " in"), deg = (v) => v.toFixed(1) + "°", lb = (v) => (v < 0.05 ? "none" : v.toFixed(v < 10 ? 1 : 0) + " lb");
+const SIDES = [4, 6, 8];
+const PROB = {
+  vblock: { fig: Figs.vFig, model: Model.vblock, book: { a: 25, t: 0.75, F: 30, mu: 0.35 }, ctl: [["a", 10, 45, 1, (v) => v + "°"], ["mu", 0.2, 0.5, 0.01, (v) => v.toFixed(2)], ["F", 10, 80, 5, (v) => v + " lb"], ["t", 0.5, 1, 0.0625, inch]],
+    out: { hold: lb, N: lb, split: lb },
+    plot: { x: [10, 45], y: [0, 40], f: [(a, s) => Model.vblock({ ...s, a }).hold, (a, s) => Model.vblock({ ...s, a }).split], at: (s) => [s.a, Model.vblock(s).hold], pick: () => 0, xt: [10, 15, 20, 25, 30, 35, 40, 45], yt: [0, 10, 20, 30, 40] } },
+  winding: { fig: Figs.windFig, model: Model.winding, book: { L: 18, W: 8, g: 0.125 }, ctl: [["L", 6, 30, 1, (v) => v + " in"], ["W", 5, 12, 0.5, (v) => v.toFixed(1) + " in"], ["g", 0, 0.25, 0.015625, inch64]],
+    out: { gap: thou, times: (v) => v.toFixed(2) + " times", plane: inch64 },
+    plot: { x: [6, 30], y: [0, 0.8], f: [(L, s) => Model.winding({ ...s, L }).gap, (L, s) => s.g], at: (s) => [s.L, Model.winding(s).gap], pick: () => 0, xt: [6, 12, 18, 24, 30], yt: [0, 0.2, 0.4, 0.6, 0.8] } },
+  hopper: { fig: Figs.hopFig, model: Model.hopper, book: { t: 36.5, n: 4 }, ctl: [["t", 0, 90, 0.5, (v) => v.toFixed(1) + "°"], ["n", "opt", SIDES, "nOpt"]],
+    out: { top: deg, side: deg },
+    plot: { x: [0, 90], y: [40, 90], f: [(t, s) => Model.hopper({ ...s, t }).top, (t, s) => Model.hopper({ ...s, t }).side], at: (s) => [s.t, Model.hopper(s).top], at2: (s) => [s.t, Model.hopper(s).side], pick: () => -1, xt: [0, 30, 60, 90], yt: [45, 60, 75, 90] } },
+  miter: { fig: Figs.shootFig, model: Model.miter, book: { e: 0, w: 3, turned: 0 }, ctl: [["e", -2, 2, 0.25, (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2) + "°"], ["w", 1, 4, 0.25, inch], ["turned", "opt", [0, 1], "turnOpt"]],
+    out: { sum: deg, gap: thou, step: thou, total: deg },
+    plot: { x: [-2, 2], y: [0, 0.4], f: [(e, s) => Model.miter({ ...s, e, turned: 0 }).gap, () => 0], at: (s) => [s.e, Model.miter(s).gap], pick: (s) => s.turned, xt: [-2, -1, 0, 1, 2], yt: [0, 0.1, 0.2, 0.3, 0.4] } },
+  boring: { fig: Figs.boreFig, model: Model.bore, book: { e: 1, h: 9, two: 0 }, ctl: [["e", 0, 2, 0.25, (v) => (v / 64).toFixed(3) + " in"], ["h", 2, 12, 1, (v) => String(v)], ["two", "opt", [0, 1], "twoOpt"]],
+    out: { at: (v) => v.toFixed(3) + " in", off: thou, rock: thou },
+    plot: { x: [1, 12], y: [0, 0.4], f: [(h, s) => Model.bore({ ...s, h }).off, () => 0], at: (s) => [s.h, Model.bore(s).off], pick: () => 0, xt: [1, 3, 5, 7, 9, 11], yt: [0, 0.1, 0.2, 0.3, 0.4] } },
+  rack: { fig: Figs.rackFig, model: Model.rack, book: { W: 36, H: 24, d: 0.25 }, ctl: [["d", -1, 1, 0.0625, (v) => (v < 0 ? "−" : "") + inch(Math.abs(v))], ["W", 24, 36, 1, (v) => v + " in"], ["H", 14, 24, 1, (v) => v + " in"]],
+    out: { diff: (v) => (Math.abs(v) < 0.0005 ? "none" : Math.abs(v).toFixed(2) + " in"), corner: deg, point: deg }, by: { diff: Math.abs },
+    plot: { x: [-1, 1], y: [0, 2], f: [(d, s) => Math.abs(Model.rack({ ...s, d }).diff), (d) => Math.abs(d)], at: (s) => [s.d, Math.abs(Model.rack(s).diff)], pick: () => 0, xt: [-1, -0.5, 0, 0.5, 1], yt: [0, 0.5, 1, 1.5, 2] } },
+  bevel: { fig: Figs.bevFig, model: Model.bevel, book: { b: 25, T: 0.125 }, ctl: [["b", 20, 45, 1, (v) => v + "°"], ["T", 0.0625, 0.25, 0.015625, inch64]],
+    out: { times: (v) => v.toFixed(2) + " times", len: (v) => v.toFixed(3) + " in", behind: (v) => v.toFixed(3) + " in" },
+    plot: { x: [20, 45], y: [0, 3], f: [(b) => Model.bevel({ b, T: 1 }).times], at: (s) => [s.b, Model.bevel(s).times], pick: () => 0, xt: [20, 25, 30, 35, 40, 45], yt: [0, 1, 2, 3] } },
+};
+const KEYS = Object.keys(PROB), state = {}, shown = {};
+const boot = (data) => {
+  for (const id of KEYS) { state[id] = { ...PROB[id].book, ...(data && data[id]) }; shown[id] = { ...state[id] }; }
+  $("#sections").innerHTML = KEYS.map(sectionHtml).join("");
+  $("#hero-fig").innerHTML = Figs.shootFig({ e: 0, w: 2.5, turned: 0 }, true);
+  $("#left").innerHTML = S.left.map((t) => `<li>${t}</li>`).join("");
+  for (const id of KEYS) wire(id);
+};
+function quiz(id, name, q, opts) { return `<fieldset class="quiz" data-quiz="${name}"><legend>${q}</legend><div class="opts">${opts.map((o, i) => `<button type="button" id="${id}-${name}-${i}" data-i="${i}" aria-pressed="false">${o[0]}</button>`).join("")}</div><p class="say" aria-live="polite"></p></fieldset>`; }
+function sectionHtml(id, i) {
+  const t = S.P[id], p = PROB[id], nx = KEYS[i + 1];
+  const ctl = p.ctl.map((c) => { const [key, a, b, st] = c, sy = t.sym[key] ? ` <i>${t.sym[key]}</i>` : "";
+    return a === "opt" ? `<div class="ctl"><span id="${id}-${key}-l">${t.ctl[key]}${sy}</span><div class="seg" role="group" aria-labelledby="${id}-${key}-l">${b.map((v, j) => `<button type="button" id="${id}-${key}-${v}" data-key="${key}" data-v="${v}">${t[st][j]}</button>`).join("")}</div></div>`
+      : `<div class="ctl"><label for="${id}-${key}">${t.ctl[key]}${sy}</label><output id="${id}-${key}-v" for="${id}-${key}"></output><input type="range" id="${id}-${key}" data-key="${key}" min="${a}" max="${b}" step="${st}"></div>`; }).join("");
+  return `<section id="${id}" class="prob"><div class="wrap">
+  <header><h2>${t.h}</h2><p class="ref">${t.ref}</p></header>
+  <div class="two"><p class="problem">${t.problem}</p><div><h3>${S.predict}</h3>${quiz(id, "p", t.q, t.a)}</div></div>
+  <div class="bench"><figure><div class="fig iso ${id}"></div><figcaption>${t.hint}</figcaption></figure>
+  <div class="panel"><h3>${S.controls}</h3>${ctl}
+  <table><thead><tr><th></th><th>${S.now}</th><th>${S.book}</th></tr></thead><tbody>${Object.keys(p.out).map((o) => `<tr data-out="${o}"><th scope="row">${t.out[o]}</th><td class="v"></td><td class="b"></td></tr>`).join("")}</tbody></table>
+  <button type="button" class="reset" id="${id}-reset">${S.reset}</button></div></div>
+  <div class="cause" aria-live="polite"><p class="verdict"></p><p class="delta"></p></div>
+  <div class="learn ${p.plot ? "" : "noplot"}"><div><h3>${S.theory}</h3>${t.theory}<p class="eq">${t.eq}</p><dl>${t.keys.map(([a, b]) => `<dt><i>${a}</i></dt><dd>${b}</dd>`).join("")}</dl></div>
+  <div><h3>${S.worked}</h3><ol class="work"></ol></div>${p.plot ? `<div><h3>${t.plot.title}</h3><div class="plot"></div></div>` : ""}</div>
+  <p class="small"><b>${S.added}</b> ${t.add}</p>${t.warn ? `<p class="warn">${t.warn}</p>` : ""}
+  <div class="two checkrow"><div><h3>${S.check}</h3>${quiz(id, "c", t.cq, t.ca)}</div><div class="recap"><p>${t.recap}</p>${nx ? `<a href="#${nx}">${S.next} ${t.next}</a>` : ""}</div></div>
+  </div></section>`;
+}
+function plotSvg(id, s) {
+  const p = PROB[id].plot, t = S.P[id].plot, W = 380, H = 262, l = 40, r = 10, top = 28, bot = 40;
+  const X = (v) => l + ((v - p.x[0]) / (p.x[1] - p.x[0])) * (W - l - r), Y = (v) => H - bot - ((Math.min(p.y[1], Math.max(p.y[0], v)) - p.y[0]) / (p.y[1] - p.y[0])) * (H - top - bot), sel = p.pick(s), at = p.at(s);
+  const lines = p.f.map((f, i) => { let d = "", pen = false, last = null; for (let q = 0; q <= 100; q++) { const x = p.x[0] + ((p.x[1] - p.x[0]) * q) / 100, y = f(x, s); if (y === null || y > p.y[1]) { pen = false; continue; } d += (pen ? "L" : "M") + X(x).toFixed(1) + " " + Y(y).toFixed(1); pen = true; last = [X(x), Y(y)]; } return { d, i, last }; });
+  const lab = PROB_LABEL[id](s, X, Y);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t.title}">${p.yt.map((v) => `<path class="grid" d="M${l} ${Y(v)}H${W - r}"/><text x="${l - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join("")}${p.xt.map((v) => `<text x="${X(v)}" y="${H - bot + 16}" text-anchor="middle">${String(v).replace("-", "−")}</text>`).join("")}<text x="${(l + W - r) / 2}" y="${H - 5}" text-anchor="middle">${t.x}</text>${lines.map((q) => `<path class="ln${q.i === sel || sel < 0 ? " on" : ""}" d="${q.d}"/>`).join("")}${lab.map((q, i) => `<text class="nm${i === sel || sel < 0 ? " on" : ""}" x="${q[0]}" y="${q[1]}" text-anchor="${q[2] || "start"}">${t.names[i]}</text>`).join("")}${at[1] === null ? "" : `<circle class="pt" cx="${X(at[0])}" cy="${Y(at[1])}" r="5"/>`}${p.at2 ? `<circle class="pt" cx="${X(p.at2(s)[0])}" cy="${Y(p.at2(s)[1])}" r="5"/>` : ""}<text x="2" y="12" class="yl">${t.y}</text></svg>`;
+}
+const PROB_LABEL = {
+  vblock: (s, X, Y) => [[X(10.5), Y(Math.max(3, Model.vblock({ ...s, a: 10.5 }).hold * 0.35))], [X(44), Math.max(14, Y(Math.min(40, Model.vblock({ ...s, a: 27 }).split)) - 7), "end"]],
+  winding: (s, X, Y) => [[X(24), Y(Math.min(0.74, Model.winding({ ...s, L: 24 }).gap)) - 8, "end"], [X(30), Y(s.g) + 17, "end"]],
+  hopper: (s, X, Y) => [[X(24), Y(Model.hopper({ ...s, t: 24 }).top) - 16], [X(2), Y(Model.hopper({ ...s, t: 4 }).side) + 17]],
+  miter: (s, X, Y) => [[X(-1.05), Y(Model.miter({ e: 1.3, w: s.w, turned: 0 }).gap) - 6], [X(0.62), Y(0) - 6]],
+  boring: (s, X, Y) => [[X(8.8), Y(Model.bore({ ...s, h: 9 }).off) - 10, "end"], [X(12), Y(0) - 7, "end"]],
+  rack: (s, X, Y) => [[X(0.5), Y(1) - 34, "end"], [X(1), Y(0.32), "end"]],
+  bevel: (s, X, Y) => [[X(31), Y(1.95) - 10]],
+};
+function wire(id) {
+  const el = $("#" + id), p = PROB[id];
+  $$("input[type=range]", el).forEach((i) => i.addEventListener("input", () => { state[id][i.dataset.key] = +i.value; go(id); }));
+  $$(".seg button", el).forEach((b) => b.addEventListener("click", () => { state[id][b.dataset.key] = +b.dataset.v; go(id); }));
+  $(".reset", el).addEventListener("click", () => { state[id] = { ...p.book }; go(id); });
+  $$(".quiz", el).forEach((q) => q.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const t = S.P[id], pre = q.dataset.quiz === "p", list = pre ? t.a : t.ca, o = list[+b.dataset.i];
+    $$("button", q).forEach((x) => { const on = x === b, right = list[+x.dataset.i][1]; x.setAttribute("aria-pressed", on); x.className = on ? (right ? "right" : "wrong") : pre && right ? "right" : ""; });
+    $(".say", q).textContent = pre ? (o[1] ? "Yes. " : "Not quite. ") + t.why : o[2]; if (pre) render(id); }));
+ 
+  render(id, true);
+}
+const same = (a, b) => a === b || (a !== null && b !== null && Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b)));
+function render(id, first) {
+  const el = $("#" + id), p = PROB[id], t = S.P[id], s = state[id], m = p.model(s), b = p.model(p.book);
+  p.ctl.forEach(([key, a, , , f]) => { if (a === "opt") $$(`[data-key="${key}"]`, el).forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.v === s[key]))); else { const i = $(`#${id}-${key}`); i.value = s[key]; const txt = f(s[key]); $(`#${id}-${key}-v`).textContent = txt; i.setAttribute("aria-valuetext", txt); const r = (100 * (s[key] - i.min)) / (i.max - i.min); i.style.setProperty("--p", r + "%"); } });
+  const up = [], down = [], eq = [];
+  for (const o in p.out) { const row = $(`[data-out="${o}"]`, el), g = (p.by && p.by[o]) || ((v) => v), eqv = same(g(m[o]), g(b[o])); $(".v", row).textContent = p.out[o](m[o]); $(".b", row).textContent = p.out[o](b[o]); const dir = eqv || m[o] === null || b[o] === null ? "" : g(m[o]) > g(b[o]) ? "up" : "down"; $(".v", row).dataset.dir = dir; (dir === "up" ? up : dir === "down" ? down : eqv ? eq : []).push(t.out[o].charAt(0).toLowerCase() + t.out[o].slice(1).split(",")[0]); }
+  const list = (a, w) => (a.length ? `${w}: ${a.join(", ")}.` : "");
+  const moved = Object.keys(p.book).some((q) => s[q] !== p.book[q]);
+  $(".delta", el).textContent = moved ? `${S.vs} ${[list(up, S.up), list(down, S.down), list(eq, S.same)].filter(Boolean).join(" ")}` : S.atBook;
+  $(".verdict", el).textContent = t.line(m, s, inch);
+  $(".work", el).innerHTML = t.work(m, s, inch).map((x) => `<li>${x}</li>`).join("");
+  if (p.plot) $(".plot", el).innerHTML = plotSvg(id, s);
+  if (first) paint(id);
+}
+const paint = (id) => { $(`#${id} .fig`).innerHTML = PROB[id].fig(shown[id]); };
+const running = {};
+function go(id) {
+  render(id);
+  const whole = new Set(PROB[id].ctl.filter((c) => c[1] === "opt").map((c) => c[0]).concat("h"));
+  if (still.matches) { shown[id] = { ...state[id] }; return paint(id); }
+  if (running[id]) return;
+  running[id] = true; let last = 0;
+  const tick = (now) => { const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now; let busy = false; const a = shown[id], b = state[id];
+    for (const q in b) { if (whole.has(q)) a[q] = b[q]; else { a[q] += (b[q] - a[q]) * (1 - Math.exp(-dt / 0.09)); if (Math.abs(b[q] - a[q]) < 0.004 * Math.max(1, Math.abs(b[q]))) a[q] = b[q]; else busy = true; } }
+    paint(id); if (busy) requestAnimationFrame(tick); else running[id] = false; };
+  requestAnimationFrame(tick);
+}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => state);
+if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
+
+</script></body></html>

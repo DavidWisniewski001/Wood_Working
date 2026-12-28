@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>{{title}}</title>
+<meta name="claude:search" content="Interactive lesson on hand tool woodworking jigs, worked from Graham Blackburn's Jigs and Fixtures for the Hand Tool Woodworker. Learners move sliders and watch isometric drawings of a V-block, winding sticks, a compound miter box, a miter shooting board, a boring guide, diagonal strips and a chisel bevel block respond. Chalk-line blue page with short quizzes and live worked steps.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,500&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191a);--ink:light-dark(#1b2326,#e9ecea);--soft:light-dark(#525d60,#a9b2b1);--field:light-dark(#1b56a0,#163f78);--mark:light-dark(#1b5fb8,#7db4f5);--grey:light-dark(#e6eae8,#20262a);--line:light-dark(#aab3b1,#4a5457);--deep:light-dark(#1b2326,#0a0d0e);--good:light-dark(#a34a00,#ffb066)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}h2{font-size:clamp(32px,4.4vw,46px);font-weight:700}h3{font-size:21px;font-weight:600;margin-bottom:10px}
+p{margin:0 0 12px;max-width:66ch}.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--good);outline-offset:2px}a{color:inherit;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/*ISO*/
+.iso{--anatomy-paper:var(--bg);--anatomy-face:light-dark(#fff,#262d30);--anatomy-top:light-dark(#fff,#323a3d);--anatomy-shade-0:light-dark(#d5dad8,#1a1f21);--anatomy-shade-1:light-dark(#e0e4e2,#1f2527);--anatomy-shade-2:light-dark(#eaedeb,#252b2e);--anatomy-shade-3:light-dark(#f4f6f5,#2b3235);--anatomy-hi:light-dark(#1b2326,#dfe4e2);--anatomy-mid:light-dark(#7d8887,#87918f);--anatomy-lo:light-dark(#a9b2b0,#5c6668);--anatomy-faint:light-dark(#d3d9d7,#3a4346);--anatomy-lit:var(--mark);--anatomy-lit-top:light-dark(#dbe8fa,#2f5f9c);--anatomy-lit-shade:light-dark(#a9c8ef,#23486f);--anatomy-halo:light-dark(#7f8a88,#050707);--anatomy-halo-opacity:light-dark(.3,.8);--anatomy-dot:light-dark(#1b2326,#e9ecea);--anatomy-weight:.75px;--anatomy-mono:Barlow,sans-serif}
+.iso-halo{opacity:.3}.iso-face-text{letter-spacing:0}
+.iso .force{fill:var(--mark)}.iso .ideal{fill:light-dark(#8db6e8,#2f5f9c)}.iso-line.mark{stroke:var(--mark);stroke-width:1.8}.iso-line.mark.wide{stroke-width:2.8}.iso-line.limit{stroke:var(--mark);stroke-width:1.1}.iso .void{fill:light-dark(#3b4346,#07090a)}
+</style></head><body>
+<style>
+.hero{background:var(--field);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:24px;padding-top:36px;padding-bottom:36px}
+h1{font-size:clamp(38px,5vw,60px);font-weight:700;margin-bottom:18px}.hero p{font-size:19px;max-width:38ch}
+.hero .go{display:inline-block;background:#fff;color:#163f78;font-weight:600;padding:11px 20px;text-decoration:none;margin-top:6px}
+.hero .iso{--anatomy-paper:var(--field);--anatomy-top:light-dark(#4a80c6,#2f61a3);--anatomy-shade-0:light-dark(#123f79,#0b2547);--anatomy-shade-1:light-dark(#164889,#0f2f59);--anatomy-shade-2:light-dark(#235fab,#1a4a89);--anatomy-shade-3:light-dark(#326fbb,#235598);--anatomy-hi:#fff;--anatomy-mid:#ffffff8c;--anatomy-lo:#ffffff5c;--anatomy-faint:#ffffff30;--anatomy-lit:#fff;--anatomy-lit-top:#fff;--anatomy-lit-shade:#c9dbf3;--anatomy-dot:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}nav .wrap{display:flex;gap:4px 22px;overflow-x:auto}nav a{flex:none;padding:12px 0;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:28px}nav .wrap{gap:18px}nav{font-size:16px}}
+</style>
+<div class="hero"><div class="wrap"><div><h1>{{h1}}</h1><p>{{intro}}</p><a class="go" href="#vblock">{{start}}</a></div><div id="hero-fig" class="iso"></div></div></div>
+<nav aria-label="Lesson parts"><div class="wrap"><a href="#vblock">{{nav.vblock}}</a><a href="#winding">{{nav.winding}}</a><a href="#hopper">{{nav.hopper}}</a><a href="#miter">{{nav.miter}}</a><a href="#boring">{{nav.boring}}</a><a href="#rack">{{nav.rack}}</a><a href="#bevel">{{nav.bevel}}</a></div></nav>
+<style>
+.prob{padding:64px 0 60px}.prob:nth-child(even){background:var(--grey)}.prob:nth-child(even) .iso{--anatomy-paper:var(--grey)}
+header{margin-bottom:22px}.ref{color:var(--soft);margin:8px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px}
+fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:12px;max-width:60ch}.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:44px;padding:9px 14px;border:1.5px solid var(--line);background:var(--bg)}.opts button:hover{border-color:var(--ink)}
+.opts .right{border-color:var(--good);box-shadow:inset 0 0 0 1.5px var(--good);font-weight:600}.opts .wrong{border-color:var(--line);text-decoration:line-through;color:var(--soft)}.say{margin:12px 0 0}.say:empty{display:none}
+.bench{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(290px,1fr);gap:12px 40px;align-items:center;margin-top:30px}
+figure{margin:0}figcaption{color:var(--soft);font-size:15px;max-width:70ch;margin-top:4px}.fig svg{max-height:600px}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:0 12px;margin-bottom:10px}.ctl output{font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{grid-column:1/-1;width:100%;height:36px;margin:0;background:none;appearance:none;-webkit-appearance:none}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:linear-gradient(90deg,var(--mark) var(--p),var(--line) var(--p))}input[type=range]::-moz-range-track{height:6px;background:linear-gradient(90deg,var(--mark) var(--p),var(--line) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:28px;margin-top:-11px;background:var(--ink);border:0;border-radius:2px}input[type=range]::-moz-range-thumb{width:16px;height:28px;background:var(--ink);border:0;border-radius:2px}
+.seg{grid-column:1/-1;display:flex;margin:6px 0 4px}.seg button{flex:1;min-height:44px;padding:6px 8px;border:1.5px solid var(--ink);background:none;margin-left:-1.5px;line-height:1.2}.seg button:first-child{margin-left:0}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:14px 0 14px}th{text-align:left;font-weight:400}thead th{color:var(--soft);font-size:15px}td,thead th:nth-child(n+2){text-align:right;padding-left:10px;white-space:nowrap}tbody tr{border-top:1px solid var(--line)}tbody th,td{padding-top:7px;padding-bottom:7px;line-height:1.25}
+.v{font-weight:600}.v[data-dir=up]::before{content:"↑ ";color:var(--mark)}.v[data-dir=down]::before{content:"↓ ";color:var(--mark)}.b{color:var(--soft)}
+.reset{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:none}.reset:hover{background:var(--ink);color:var(--bg)}
+.limit-note{font-size:15px;color:var(--soft)}
+.cause{margin:22px 0 34px}.verdict{font:600 clamp(20px,2.1vw,25px)/1.3 "Barlow Semi Condensed",Barlow,sans-serif;max-width:56ch;margin-bottom:6px;min-height:2.6em}.delta{color:var(--soft);max-width:none;min-height:1.6em}
+.learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 44px}.learn.noplot{grid-template-columns:1fr 1fr}.eq{font-size:22px;font-weight:500;margin:4px 0 14px}
+.eq span{display:block;font-size:18px;white-space:nowrap}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}dd{margin:0}.work{margin:0;padding-left:20px;font-variant-numeric:tabular-nums}.work li{margin-bottom:8px}
+.plot svg{display:block;width:100%;max-width:460px;overflow:visible}.plot text{font-size:14px;fill:var(--soft)}.plot .grid{stroke:var(--line);stroke-width:.8;opacity:.6}.ln{fill:none;stroke:var(--line);stroke-width:2}.ln.on{stroke:var(--mark);stroke-width:3}.plot .nm.on{fill:var(--ink);font-weight:600}.pt{fill:var(--mark);stroke:var(--bg);stroke-width:2}
+.small,.warn{font-size:16px;max-width:92ch}.small{margin-top:26px;color:var(--soft)}.small b{font-weight:600;color:var(--ink)}
+.checkrow{margin-top:34px;align-items:start}.recap{align-self:center}.recap p{font:600 24px/1.25 "Barlow Semi Condensed",Barlow,sans-serif}.recap a{display:inline-block;padding:10px 0}
+@media(max-width:960px){.learn,.learn.noplot{grid-template-columns:1fr 1fr}.bench{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){body{font-size:16px}.prob{padding:44px 0}.two,.learn,.learn.noplot{grid-template-columns:minmax(0,1fr)}.fig{margin:0 -12px}}
+</style>
+<main id="sections"></main>
+<style>.end{background:var(--deep);color:#fff;padding:48px 0}.end ul{columns:2 320px;padding-left:20px;margin:14px 0 24px}.end li{margin-bottom:6px}.end p{color:#c3cbc9}</style>
+<footer class="end"><div class="wrap"><h2>{{end}}</h2><ul id="left"></ul><p>{{note}}</p></div></footer>
+<script type="module">
+/*JS*/
+</script></body></html>
