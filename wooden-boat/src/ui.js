@@ -22,12 +22,13 @@ const PROB = {
 const KEYS = Object.keys(PROB), state = {}, shown = {};
 const boot = (data) => {
   for (const id of KEYS) { state[id] = { ...PROB[id].book, ...(data && data[id]) }; shown[id] = { ...state[id] }; }
-  state.boats = { id: "sloop", open: 0, ...(data && data.boats) }; if (!Figs.BOATS[state.boats.id]) state.boats.id = "sloop";
+  state.boats = { id: "sloop", open: 0, pull: 100, part: "backbone", ...(data && data.boats) }; if (!Figs.BOATS[state.boats.id]) state.boats.id = "sloop";
   $("#sections").innerHTML = boatsHtml() + KEYS.map(sectionHtml).join("");
   $("#hero-fig").innerHTML = Figs.hullFig({ n: 17, G: 75.5, th: 0.9375, x: 176 }, true);
-  $("#left").innerHTML = S.left.map((t) => `<li>${t}</li>`).join("");
+  $("#credits").innerHTML = creditsHtml();
   wireBoats();
   for (const id of KEYS) wire(id);
+  route(); addEventListener("hashchange", route);
 };
 function quiz(id, name, q, opts) { return `<fieldset class="quiz" data-quiz="${name}"><legend>${q}</legend><div class="opts">${opts.map((o, i) => `<button type="button" id="${id}-${name}-${i}" data-i="${i}" aria-pressed="false">${o[0]}</button>`).join("")}</div><p class="say" aria-live="polite"></p></fieldset>`; }
 function sectionHtml(id, i) {
@@ -36,7 +37,7 @@ function sectionHtml(id, i) {
     return a === "opt" ? `<div class="ctl"><span id="${id}-${key}-l">${t.ctl[key]}${sy}</span><div class="seg" role="group" aria-labelledby="${id}-${key}-l">${b.map((v, j) => `<button type="button" id="${id}-${key}-${v}" data-key="${key}" data-v="${v}">${t[st][j]}</button>`).join("")}</div></div>`
       : `<div class="ctl"><label for="${id}-${key}">${t.ctl[key]}${sy}</label><output id="${id}-${key}-v" for="${id}-${key}"></output><input type="range" id="${id}-${key}" data-key="${key}" min="${a}" max="${b}" step="${st}"></div>`; }).join("");
   return `<section id="${id}" class="prob"><div class="wrap">
-  <header><h2>${t.h}</h2><p class="ref">${t.ref}</p></header>
+  <header><h2>${t.h}</h2></header>
   <div class="two"><p class="problem">${t.problem}</p><div><h3>${S.predict}</h3>${quiz(id, "p", t.q, t.a)}</div></div>
   <div class="bench"><figure><div class="fig iso ${id}"></div><figcaption>${t.hint}</figcaption></figure>
   <div class="panel"><h3>${S.controls}</h3>${ctl}${t.limit ? `<p class="limit-note" hidden>${t.limit}</p>` : ""}
@@ -49,34 +50,70 @@ function sectionHtml(id, i) {
   <div class="two checkrow"><div><h3>${S.check}</h3>${quiz(id, "c", t.cq, t.ca)}</div><div class="recap"><p>${t.recap}</p>${nx ? `<a href="#${nx}">${S.next} ${t.next}</a>` : ""}</div></div>
   </div></section>`;
 }
+function creditsHtml() {
+  const t = S.credits;
+  return `<div class="wrap"><h2>${t.h}</h2><p>${t.book}</p><p class="cite">${t.cite}</p><p>${t.note}</p>
+  <h3>${t.whereh}</h3><table class="where"><thead><tr>${t.cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>${t.where.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join("")}</tbody></table>
+  <h3>${t.addh}</h3><ul>${t.add.map((x) => `<li>${x}</li>`).join("")}</ul><h3>${t.fixh}</h3><p>${t.fix}</p><h3>${t.kith}</h3><p>${t.kit}</p><p><a class="back" href="#boats">${t.back}</a></p></div>`;
+}
+/* The credits are a page of their own. */
+function route() {
+  const on = location.hash === "#credits";
+  $("#credits").hidden = !on;
+  $$("[data-lesson]").forEach((e) => (e.hidden = on));
+  if (on) scrollTo({ top: 0, behavior: "instant" });
+  else if (location.hash.length > 1) { const e = document.getElementById(location.hash.slice(1)); if (e) e.scrollIntoView({ behavior: "instant" }); }
+}
 function boatsHtml() {
   const t = S.boats;
   return `<section id="boats" class="prob"><div class="wrap">
-  <header><h2>${t.h}</h2><p class="ref">${t.ref}</p></header>
+  <header><h2>${t.h}</h2></header>
   <div class="two"><p class="problem">${t.problem}</p><div><h3>${S.predictBoats}</h3>${quiz("boats", "p", t.q, t.a)}</div></div>
-  <div class="bench"><figure><div class="fig iso"></div><figcaption>${t.hint}</figcaption></figure>
+  <div class="bench"><figure><div class="fig iso" id="boat-fig"></div><figcaption>${t.hint}</figcaption></figure>
   <div class="panel"><h3 id="boats-pl">${t.pick}</h3><div class="picks" role="group" aria-labelledby="boats-pl">${Object.entries(t.list).map(([k, b]) => `<button type="button" id="boats-${k}" data-boat="${k}">${b.n}</button>`).join("")}</div>
   <div class="ctl"><span id="boats-vl">${t.view}</span><div class="seg" role="group" aria-labelledby="boats-vl">${t.views.map((v, i) => `<button type="button" id="boats-view-${i}" data-open="${i}">${v}</button>`).join("")}</div></div></div></div>
-  <div class="cause" aria-live="polite"><p class="verdict"></p><p class="delta"></p></div>
-  <div class="learn noplot boatnotes"><div><h3>${t.says}</h3><ul class="says"></ul></div><div><h3>${t.carry}</h3><ul class="carry"></ul></div></div>
-  <p class="small">${t.also}</p><p class="small tight"><b>${S.added}</b> ${t.added}</p>
+  <div class="learn boatnotes"><div><h3 id="boat-name" aria-live="polite"></h3><table class="prin"><tbody></tbody></table></div><div><h3>${t.says}</h3><ul class="says"></ul></div><div><h3>${t.carry}</h3><ul class="carry"></ul></div></div>
+  <div class="sub"><div class="subhead"><h3 class="big">${t.exh}</h3><div class="ctl"><label for="boats-pull">${t.pull}</label><output id="boats-pull-v" for="boats-pull"></output><input type="range" id="boats-pull" min="0" max="100" step="1"></div></div>
+  <div class="scroll wide"><div class="iso" id="boat-ex"></div></div><p class="cap">${t.exhint}</p>
+  <div class="partrow"><div><h3>${t.parts}</h3><table class="bom"><thead><tr>${t.cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody></tbody></table></div>
+  <figure class="sheet"><h3 id="part-name" aria-live="polite"></h3><div class="iso" id="part-fig"></div><figcaption><span id="part-stock"></span>${t.partDims}.</figcaption></figure></div></div>
+  <div class="sub"><h3 class="big">${t.planh}</h3><p class="safe">${t.safe}</p><h3>${t.planAll}</h3><div class="scroll wide"><div class="plan" id="plan-a"></div></div>
+  <div class="two plans2"><div><h3>${t.planBody}</h3><div class="plan" id="plan-b"></div><p class="cap">${t.bodyHint}</p></div><div id="plan-cw"><h3>${t.planSail}</h3><div class="plan" id="plan-c"></div></div></div>
+  <h3>${t.offh}</h3><p class="cap" id="off-hint"></p><div class="scroll"><table class="off"></table></div></div>
   <div class="two checkrow"><div><h3>${S.check}</h3>${quiz("boats", "c", t.cq, t.ca)}</div><div class="recap"><p>${t.recap}</p><a href="#frames">${S.next} ${t.next}</a></div></div>
   </div></section>`;
 }
-function renderBoats() {
-  const el = $("#boats"), t = S.boats, s = state.boats, b = t.list[s.id];
-  $(".fig", el).innerHTML = Figs.boatFig(s);
-  $$("[data-boat]", el).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.boat === s.id)));
+function renderBoats(what) {
+  const el = $("#boats"), t = S.boats, s = state.boats, b = t.list[s.id], keys = Figs.partKeys(s.id);
+  if (!keys.includes(s.part)) s.part = keys[0];
+  const ex = () => { $("#boat-ex").innerHTML = Figs.explodeFig({ id: s.id, pull: s.pull, sel: s.part }); $("#boats-pull").value = s.pull; $("#boats-pull").style.setProperty("--p", s.pull + "%"); $("#boats-pull-v").textContent = s.pull + "%"; };
+  const part = () => { const [size, stuff] = b.parts[s.part]; $("#part-fig").innerHTML = Figs.partFig(s.id, s.part); $("#part-name").textContent = t.part[s.part]; $("#part-stock").textContent = `${t.stock}: ${size}. ${stuff}. `; $$(".bom button", el).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.part === s.part))); };
+  if (what === "pull") return ex();
+  if (what === "part") { ex(); return part(); }
+  $("#boat-fig").innerHTML = Figs.boatFig(s);
   $$("[data-open]", el).forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.open === s.open)));
-  $(".verdict", el).textContent = b.n + ": " + b.t.charAt(0).toLowerCase() + b.t.slice(1);
-  $(".delta", el).textContent = b.full ? t.full : t.some;
-  $(".says", el).innerHTML = b.says.map(([a, p]) => `<li>${a} <span>(${p})</span></li>`).join("");
+  if (what === "view") return;
+  $$("[data-boat]", el).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.boat === s.id)));
+  $("#boat-name").textContent = b.n;
+  const pr = Figs.principal(s.id), area = Figs.sailArea(s.id), lb = (v) => (Math.round(v / (v > 2000 ? 100 : 10)) * (v > 2000 ? 100 : 10)).toLocaleString("en-US") + " lb", rows = [["loa", Figs.feet(pr.loa)], ["lwl", Figs.feet(pr.lwl)], ["beam", Figs.feet(pr.beam)], ["draft", Figs.feet(pr.draft)], ["down", pr.down && Figs.feet(pr.down)], ["air", pr.air && Figs.feet(pr.air)], ["sail", area && Math.round(area) + " sq ft"], ["lb", lb(pr.lb)], ["ballast", pr.ballast && lb(pr.ballast)]];
+  $(".prin tbody", el).innerHTML = rows.filter((r) => r[1]).map(([k, v]) => `<tr><th scope="row">${t.prin[k]}</th><td>${v}</td></tr>`).join("");
+  $(".says", el).innerHTML = b.says.map((a) => `<li>${a}</li>`).join("");
   $(".carry", el).innerHTML = b.carry.map((c) => `<li><a href="#${c}">${S.P[c].h}</a></li>`).join("");
+  $(".bom tbody", el).innerHTML = keys.map((k, i) => `<tr><td class="no">${i + 1}</td><th scope="row"><button type="button" data-part="${k}" id="part-${k}">${t.part[k]}</button></th><td>${b.parts[k][0]}</td><td>${b.parts[k][1]}</td></tr>`).join("");
+  ex(); part();
+  { const w = $("#boat-ex").parentElement; w.scrollLeft = (w.scrollWidth - w.clientWidth) * 0.62; }
+  $("#plan-a").innerHTML = Figs.planFig(s.id, t.planT); $("#plan-b").innerHTML = Figs.bodyFig(s.id, t.planT);
+  const sail = Figs.sailFig(s.id, t.planT); $("#plan-c").innerHTML = sail; $("#plan-cw").hidden = !sail;
+  const o = Figs.offsets(s.id), row = (n, v) => `<tr><th scope="row" class="name">${n}</th>${v.map((x) => `<td>${x}</td>`).join("")}</tr>`, band = (n) => `<tr class="band"><th scope="colgroup" colspan="${o.stations.length + 1}">${n}</th></tr>`;
+  $("#off-hint").textContent = t.offhint(Figs.feet(o.spacing), o.inc);
+  $(".off", el).innerHTML = `<thead><tr><th class="name">${t.station}</th>${o.stations.map((_, i) => `<th>${i + 1}</th>`).join("")}</tr></thead><tbody>${band(t.offHeight)}${o.height.map(([k, v]) => row(t.offRow[k], v)).join("")}${band(t.offBreadth)}${o.breadth.map(([k, v]) => row(typeof k === "number" ? t.offWl(k, o.inc) : t.offRow[k], v)).join("")}</tbody>`;
 }
 function wireBoats() {
-  const el = $("#boats");
+  const el = $("#boats"), pick = (e) => { const g = e.target.closest("[data-part]"); if (g) { state.boats.part = g.dataset.part; renderBoats("part"); } };
   $$("[data-boat]", el).forEach((b) => b.addEventListener("click", () => { state.boats.id = b.dataset.boat; renderBoats(); }));
-  $$("[data-open]", el).forEach((b) => b.addEventListener("click", () => { state.boats.open = +b.dataset.open; renderBoats(); }));
+  $$("[data-open]", el).forEach((b) => b.addEventListener("click", () => { state.boats.open = +b.dataset.open; renderBoats("view"); }));
+  let due = false; $("#boats-pull").addEventListener("input", (e) => { state.boats.pull = +e.target.value; if (!due) { due = true; requestAnimationFrame(() => { due = false; renderBoats("pull"); }); } });
+  $("#boat-ex").addEventListener("click", pick); $(".bom", el).addEventListener("click", pick);
   wireQuiz(el, S.boats);
   renderBoats();
 }

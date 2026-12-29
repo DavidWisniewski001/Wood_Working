@@ -5,7 +5,7 @@ const ns=(name,file,pre="")=>{const src=(file.includes("\n")?file:R(file,"utf8")
 // keep only the figure styles the page uses
 const iso=ISO_CSS.slice(ISO_CSS.indexOf(".iso-svg{"),ISO_CSS.indexOf(".tb-body{"));
 const kit=R("vendor/anatomy/iso-kit.mjs","utf8"),noCss=kit.slice(0,kit.indexOf("export const ISO_CSS"));
-const js="/* Figure kit: Anatomy, MIT License.\n"+R("vendor/anatomy/LICENSE","utf8")+"*/\n"+ns("k",noCss)+ns("G","vendor/anatomy/lathe.mjs","const { cameraOf, iso, pathOf } = k;\n")+ns("Model","src/model.mjs")+ns("Figs","src/figs.mjs","const M = Model;\n")+R("src/strings.mjs","utf8").replace("export const S","const S")+R("src/ui.js","utf8");
+const js="/* Figure kit: Anatomy, MIT License.\n"+R("vendor/anatomy/LICENSE","utf8")+"*/\n"+ns("k",noCss)+ns("G","vendor/anatomy/lathe.mjs","const { cameraOf, iso, pathOf } = k;\n")+ns("Model","src/model.mjs")+ns("Hulls","src/hulls.mjs","const { curve } = Model;\n")+ns("Figs","src/figs.mjs","const M = Model, H = Hulls;\n")+R("src/strings.mjs","utf8").replace("export const S","const S")+R("src/ui.js","utf8");
 let h=R("src/page.html","utf8");
 h=h.replace("/*ISO*/",()=>iso).replace(/\{\{(\w+(?:\.\w+)*)\}\}/g,(_,p)=>p.split(".").reduce((o,q)=>o[q],S)).replace("/*JS*/",()=>js.replace(/<\/script/g,"<\\/script"));
 W("index.html",h);console.log(h.length);

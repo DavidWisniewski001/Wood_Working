@@ -2,6 +2,7 @@
 import * as k from "../vendor/anatomy/iso-kit.mjs";
 import * as G from "../vendor/anatomy/lathe.mjs";
 import * as M from "./model.mjs";
+import * as H from "./hulls.mjs";
 
 const S = k.solidSvg, L = k.lineSvg, D = k.dotsSvg;
 const n2 = (v) => v.toFixed(1);
@@ -321,88 +322,162 @@ export function tillerFig({ T: torque, L: len, two }) {
   return svg(760, 520, `A rudder stock turned by a tiller ${len.toFixed(0)} inches long. ${two ? "Two cords pull opposite ways, each with" : "One cord pulls it sideways with"} ${m.each.toFixed(1)} pounds.`, out);
 }
 
-/* 6. Other boats named in the book. Shapes are typical of each type and made up for this lesson. x runs aft, L = 300. */
-const BL = 300, U = [0, 0.15, 0.35, 0.55, 0.8, 1];
-export const BOATS = {
-  sloop: { b: [0, 21, 35, 39, 32, 19], k: [44, 24, 10, 6, 20, 47], f: 62, bow: 16, aft: 6, e: 1.75, rb: 42, rs: 34, n: 15, frames: "bent", deck: [[0.36, 0.62, 13, 11], [0.66, 0.86, 11]],
-    keel: [[[95, 14], [205, 9], [222, 14], [206, -34], [128, -28]], [[128, -28], [206, -34], [203, -46], [136, -42]]], rudder: [[222, 14], [240, 24], [232, -30], [206, -36]], masts: [[112, 390]], sails: [[[118, 92], [226, 88], [115, 384]], [[108, 330], [6, 86], [106, 92]]] },
-  friendship: { b: [0, 25, 40, 44, 36, 24], k: [40, 14, 6, 2, 8, 40], f: 56, bow: 26, aft: 8, e: 2.7, rb: 20, rs: 30, n: 13, frames: "bent", deck: [[0.34, 0.55, 14, 10], [0.6, 0.88, 14]],
-    keel: [[[60, 12], [244, 6], [240, -24], [120, -12]]], rudder: [[245, 8], [264, 20], [262, -20], [240, -24]], well: [246, 40], stones: [[100, 200, 9]], masts: [[84, 262]], sprit: [[0, 82], [-62, 98]], sails: [[[90, 86], [286, 88], [214, 330], [88, 236]], [[80, 236], [-34, 92], [74, 88]]], gaff: [[88, 238], [218, 334]], boom: [[88, 84], [290, 86]] },
-  catboat: { b: [0, 38, 55, 60, 54, 42], k: [22, 8, 2, 0, 6, 16], f: 46, bow: 22, aft: 5, e: 2.7, rb: 6, rs: 4, n: 12, frames: "bent", deck: [[0.2, 0.46, 24, 11], [0.5, 0.9, 26]],
-    keel: [[[40, 8], [270, 10], [276, -8], [60, -2]]], board: [[108, 6], [172, 6], [178, -34], [140, -40]], trunk: [100, 176, 32], rudder: [[300, 46], [318, 43], [334, 8], [330, -8], [292, -8]], masts: [[26, 300, 3.4]], sails: [[[32, 78], [330, 82], [250, 356], [30, 236]]], gaff: [[30, 238], [254, 360]], boom: [[30, 76], [334, 80]] },
-  ketch: { b: [0, 22, 37, 41, 35, 23], k: [44, 20, 9, 5, 16, 45], f: 60, bow: 18, aft: 8, e: 2.1, rb: 38, rs: 26, n: 15, frames: "bent", deck: [[0.32, 0.58, 13, 11], [0.64, 0.8, 12]],
-    keel: [[[70, 16], [228, 9], [222, -14], [110, -10]], [[110, -10], [222, -14], [219, -24], [120, -20]]], board: [[122, -16], [196, -19], [196, -58], [168, -66]], trunk: [116, 200, 58], rudder: [[230, 9], [250, 22], [246, -16], [222, -16]], masts: [[98, 358], [236, 250]], sails: [[[103, 90], [208, 88], [101, 352]], [[240, 92], [306, 92], [238, 246]], [[95, 300], [2, 86], [92, 90]]] },
-  power: { b: [0, 28, 40, 43, 42, 38], k: [26, 10, 4, 2, 7, 13], f: 48, bow: 30, aft: 2, e: 3, rb: 22, rs: 0, n: 13, frames: "bent", deck: [[0.26, 0.42, 22, 13], [0.46, 0.94, 30]], shelter: [96, 150],
-    keel: [[[50, 10], [262, 9], [262, -14], [90, -6]]], rudder: [[284, 12], [300, 12], [300, -14], [284, -14]], floors: [0.5, 0.62, 0.74, 0.86], engine: [136, 172], shaft: [[172, 14], [274, -3]] },
-  pinky: { b: [0, 30, 41, 43, 34, 0.5], k: [30, 8, 3, 1, 5, 26], f: 58, bow: 22, aft: 24, e: 2.3, rb: 24, rs: 20, n: 13, frames: "sawn", deck: [[0.6, 0.72, 12, 9], [0.76, 0.88, 11]],
-    keel: [[[40, 10], [276, 6], [276, -8], [56, -4]]], keelson: [52, 262], rudder: [[279, 28], [296, 34], [294, -6], [276, -8]], masts: [[70, 290], [168, 308]], sprit: [[0, 82], [-56, 98]], sails: [[[74, 84], [158, 84], [146, 262], [72, 232]], [[172, 84], [318, 92], [252, 322], [170, 246]], [[66, 236], [-34, 92], [60, 84]]], gaff: [[72, 234], [148, 265]], gaff2: [[170, 248], [254, 326]], boom: [[172, 82], [322, 90]] },
-  rowboat: { b: [0, 28, 41, 44, 35, 23], k: [14, 5, 1, 0, 4, 12], f: 34, bow: 20, aft: 9, e: 2.3, rb: 8, rs: 10, n: 8, frames: "bent", lap: true, thwarts: [0.24, 0.48, 0.72, 0.9], keel: [[[22, 5], [282, 9], [282, -3], [30, -3]]], oars: true },
-  dory: { b: [0, 26, 42, 46, 32, 9], k: [16, 7, 2, 0, 5, 16], f: 38, bow: 28, aft: 20, chine: 0.6, rb: 46, rs: 40, n: 4, frames: "knee", thwarts: [0.24, 0.5, 0.74], lap: true, stones: [[118, 182, 5]], board: [[92, 6], [142, 4], [146, -30], [110, -32]], trunk: [88, 146, 24], rudder: [[297, 54], [312, 50], [294, -6], [254, -4], [260, 16]], masts: [[78, 218, 2]], sails: [[[82, 66], [214, 66], [80, 212]]], boom: [[80, 64], [216, 64]] },
-  skiff: { b: [0, 28, 42, 46, 42, 34], k: [13, 6, 1, 0, 5, 11], f: 32, bow: 15, aft: 5, chine: 0.82, rb: 14, rs: 8, n: 3, frames: "knee", thwarts: [0.2, 0.5, 0.86], board: [[104, 6], [152, 4], [156, -32], [122, -34]], trunk: [100, 156, 24], rudder: [[300, 38], [315, 34], [320, -12], [290, -12]], masts: [[62, 212, 2]], sails: [[[66, 56], [206, 58], [176, 176], [64, 196]]], gaff: [[62, 92], [178, 178]] },
-};
-for (const q of Object.values(BOATS)) { const at = U.map((u) => u * BL); q.B = M.curve(at, q.b); q.K = M.curve(at, q.k); }
-export function boatFig({ id, open }) {
-  const Q = BOATS[id], out = [], sheer = (x) => { const t = x / BL; return Q.f + (t < 0.6 ? Q.bow * ((0.6 - t) / 0.6) ** 2 : Q.aft * ((t - 0.6) / 0.4) ** 2); };
-  const lowest = Math.min(...[...(Q.keel || []).flat(), ...(Q.board || []), ...(Q.rudder || [])].map((p) => p[1]), 0), Z0 = lowest - 8;
-  const pt = (x, v, sign = 1) => { const b = Q.B(x), zs = sheer(x), zk = Math.min(Q.K(x), zs - 2); let y, z;
-    if (Q.chine) { const yc = b * Q.chine, zc = zk + (zs - zk) * 0.07, w = 0.74; if (v < w) { y = mix(b, yc, v / w); z = mix(zs, zc, v / w); } else { y = mix(yc, 0, (v - w) / (1 - w)); z = mix(zc, zk, (v - w) / (1 - w)); } }
-    else { const a = (v * Math.PI) / 2, p = 2 / Q.e; y = b * Math.max(0, Math.cos(a)) ** p; z = zs - (zs - zk) * Math.max(0, Math.sin(a)) ** p; }
-    const d = (zs - z) / Math.max(1, zs - zk); return [x + Q.rb * d * (1 - smooth(x / 90)) - Q.rs * d * smooth((x - 200) / 100), sign * y, z]; };
-  const wide = Math.max(...Q.b) + 16, floor = { x: -14, y: -wide, w: BL + 32, d: wide * 2, r: 5 };
-  const fitPts = open ? [[-14, wide, Z0 - 13], [318, wide, Z0 - 13], [-14, -wide, Z0], [318, -wide, Z0], [0, 0, sheer(0)], [300, -Q.b[5], sheer(300)]] : [[-14, wide, Z0 - 13], [318, wide, Z0 - 13], [318, -wide, Z0], [0, 0, sheer(0) + 6], ...(Q.sails || []).flat().map(([x, z]) => [x, 0, z + 8]), ...(Q.sprit ? [[Q.sprit[1][0], 0, Q.sprit[1][1]]] : []), ...(Q.shelter ? [[96, 0, 124]] : [])];
-  const P = k.fitProjection(fitPts, 760, 540, { pad: 14, azimuth: open ? 58 : 66, elevation: open ? 27 : 19 }), V = G.viewOf(P);
-  const xs = range(41).map((i) => (BL * i) / 40), line = (v, s = 1) => poly(xs.map((x) => pt(x, v, s)), P, false);
-  const slab = (pts, h, o = {}) => { const a = pts.length, F = G.frameOf([0, 0, 0], [0, 1, 0], [0, 0, 1], [1, 0, 0]); let area = 0; for (let i = 0; i < a; i++) { const [p, q] = pts[i], [r, s] = pts[(i + 1) % a]; area += p * s - r * q; } const q = pts.map(([x, z]) => [z, x]); return S(G.prismOf(F, area > 0 ? q.reverse() : q, -h, h, P), { tone: "mid", ...o }); };
-  const skin = (sign, inside, v0, v1, n) => { const q = []; for (let i = 0; i < 40; i++) for (let j = 0; j < n; j++) { const a = mix(v0, v1, j / n), b = mix(v0, v1, (j + 1) / n), A = pt(xs[i], a, sign), B = pt(xs[i + 1], a, sign), Cc = pt(xs[i + 1], b, sign), Dd = pt(xs[i], b, sign); let nn = G.cross3(G.sub3(B, A), G.sub3(Dd, A)); if (G.len3(nn) < 1e-6) nn = G.cross3(G.sub3(Cc, B), G.sub3(Dd, B)); if (nn[1] * sign * (inside ? -1 : 1) < 0) nn = G.mul3(nn, -1); const l = G.len3(nn) || 1; q.push(shade(poly([A, B, Cc, Dd], P), Math.max(0, G.toneOf(G.mul3(nn, 1 / l), P) - (inside ? 1 : 0)))); } return q.join(""); };
-  const rib = (x, sign, w = 4) => { const f = range(15).map((i) => i / 14), a = f.map((v) => pt(x, v, sign)), b = f.map((v) => pt(x + w, v, sign)); return shade(poly([...a, ...b.reverse()], P), 3) + L(poly(f.map((v) => pt(x, v, sign)), P, false) + poly(f.map((v) => pt(x + w, v, sign)), P, false) + poly([pt(x, 0, sign), pt(x + w, 0, sign)], P, false), { tone: "hi" }); };
-  const step = Q.frames === "bent" ? 14 : Q.frames === "sawn" ? 24 : 46, ribX = range(Math.floor(262 / step)).map((i) => 20 + i * step);
-  const ribs = (sign) => ribX.map((x, i) => Q.frames === "sawn" ? group(rib(x, sign, 6) + rib(x + 6, sign, 6) + L([0.3, 0.72].map((v) => poly([pt(x, v, sign), pt(x + 6, v, sign)], P, false)).join("") + [0.5, 0.88].map((v) => poly([pt(x + 6, v, sign), pt(x + 12, v, sign)], P, false)).join(""), { tone: "hi" }), true) : group(rib(x, sign, Q.frames === "bent" ? 2.6 : 5))).join("");
-  /* stand */
-  out.push(plate(floor, Z0, P, 5), L(range(4).map((i) => k.lineOnTop([-9, -wide + ((i + 1) * wide * 2) / 5], [313, -wide + ((i + 1) * wide * 2) / 5], Z0, P)).join(""), { tone: "faint" }));
-  const under = (x) => { let z = Q.K(x); for (const kq of Q.keel || []) { const n = kq.length; for (let i = 0; i < n; i++) { const [a, b] = kq[i], [c, d] = kq[(i + 1) % n]; if (Math.min(a, c) <= x && x <= Math.max(a, c) && a !== c) z = Math.min(z, b + ((d - b) * (x - a)) / (c - a)); } } return z; };
-  for (const x of id === "sloop" || id === "ketch" ? [138, 206] : [84, 224]) { const h = under(x) - Z0; if (h > 1) out.push(box(x - 8, -13, Z0, 16, 26, h, P, { tone: "lo" })); }
-  const shore = (x, s) => { const p = pt(x, Q.chine ? 0.68 : 0.5, s); return S(k.cylinder(p[0], p[1] + s * 9, 4, Z0, 1.4, P, 18), { tone: "lo" }) + pin([p[0], p[1] + s * 9, Z0 + 1.4], [p[0], p[1] + s * 1.2, p[2]], 1.4, P, { tone: "mid" }); };
-  /* far side */
-  const deck = Q.deck && !open;
-  if (!deck) out.push(group(skin(-1, true, 0, 1, 6) + L(range(Math.min(Q.n, 8)).map((j) => line((j + 1) / Math.min(Q.n, 8), -1)).join(""), { tone: "faint" })), ribs(-1), L(line(0, -1), { tone: "hi" }));
-  if (Q.rudder) out.push(slab(Q.rudder, 1.6, { tone: "hi" }));
-  (Q.keel || []).forEach((p, i) => out.push(slab(p, i ? 4.2 : 3, { tone: "hi", lit: i > 0 })));
-  if (Q.board) out.push(slab(Q.board, 1.1, { tone: "hi", lit: true }));
-  /* inside */
-  if (!deck) {
-    if (Q.keelson) out.push(box(Q.keelson[0], -4, 9, Q.keelson[1] - Q.keelson[0], 8, 7, P, { tone: "hi", lit: true, r: 0.4 }));
-    for (const u of Q.floors || []) { const x = u * BL, zt = 27, b = (z) => { for (let v = 0; v < 1; v += 0.02) if (pt(x, v)[2] <= z) return pt(x, v)[1]; return 0; }, F = G.frameOf([x, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]); out.push(S(G.prismOf(F, [[-b(zt), zt], [-b(15), 15], [-4, 5], [4, 5], [b(15), 15], [b(zt), zt]], -2, 2, P), { tone: "hi", lit: true })); if (u === 0.5 && Q.engine) { const [a, c] = Q.engine; void a; void c; } }
-    if (Q.engine) { const [a, c] = Q.engine; out.push(box(a - 28, -9, 27, 34, 18, 13, P, { tone: "hi", r: 2, bevel: 1 }), box(a - 24, -6, 40, 26, 12, 4, P, { tone: "mid", r: 1 }), ...range(4).map((i) => S(k.cylinder(a - 20 + i * 6, 0, 1.8, 44, 3, P, 14), { tone: "hi" }))); }
-    if (Q.trunk) { const [a, c, h] = Q.trunk, z = Q.K((a + c) / 2) + 1; out.push(box(a, -3.2, z, c - a, 6.4, h, P, { tone: "hi", lit: true, r: 0.3 }), box(a - 2, -4.4, z + h, c - a + 4, 8.8, 2, P, { tone: "hi", r: 0.4 })); }
-    for (const [a, c, h] of Q.stones || []) range(Q.stones[0][2] > 6 ? 27 : 13).forEach((i) => { const r = 3.4 + ((i * 7) % 5) * 0.5, x = a + (((i * 37) % 100) / 100) * (c - a), y = (((i * 53) % 21) - 10) * 0.95; out.push(S(k.cylinder(x, Q.trunk ? (y < 0 ? y - 8 : y + 8) : y, r, Q.K(x) + 2 + (i % 3) * h * 0.3, r * 0.9, P, 9, 0.9), { tone: "hi", lit: true })); });
-    for (const u of Q.thwarts || []) { const x = u * BL, z = sheer(x) - 9, b = pt(x, 0.16)[1]; out.push(box(x - 6, -b, z, 12, b * 2, 2, P, { tone: "hi", r: 0.6 })); }
-    if (Q.oars) for (const s of [-1, 1]) out.push(pin([92, s * 9, sheer(92) - 4], [218, s * 13, sheer(218) - 3], 1, P, { tone: "hi" }), box(214, s * 13 - 3, sheer(218) - 3.6, 34, 6, 1.2, P, { tone: "hi", r: 1 }));
+/* 6. Nine study boats: assembled, opened, pulled apart, one part at a time ------------------------- */
+const BL = H.BL;
+const shift = (P, [x, y, z]) => { const a = k.iso([x, y, z], P), o = k.iso([0, 0, 0], P); return { ...P, origin: [P.origin[0] + a[0] - o[0], P.origin[1] + a[1] - o[1]] }; };
+const slabXZ = (pts, h, P, o = {}) => { let area = 0; pts.forEach(([p, q], i) => { const [r, s] = pts[(i + 1) % pts.length]; area += p * s - r * q; }); const q = pts.map(([x, z]) => [z, x]); return S(G.prismOf(G.frameOf([0, 0, 0], [0, 1, 0], [0, 0, 1], [1, 0, 0]), area > 0 ? q.reverse() : q, -h, h, P), { tone: "hi", ...o }); };
+const boxOf = (pts, half) => { const xs = pts.map((p) => p[0]), zs = pts.map((p) => p[1]); return [[Math.min(...xs), Math.max(...xs)], [-half, half], [Math.min(...zs), Math.max(...zs)]]; };
+/* Every part: key, box in drawing units, pin position, draw(P, lit). */
+export function boatParts(id) {
+  const Q = H.BOATS[id], list = [], pt = (x, v, s) => H.pointOf(Q, x, v, s), sheer = (x) => H.sheerOf(Q, x), xs = range(41).map((i) => (BL * i) / 40);
+  const line = (v, P, s = 1) => poly(xs.map((x) => pt(x, v, s)), P, false), low = Math.min(...xs.map((x) => pt(x, 1)[2])), wide = Math.max(...xs.map((x) => Q.B(x)));
+  const skin = (sign, inside, v0, v1, n, P) => { const V = G.viewOf(P); void V; const q = []; for (let i = 0; i < 40; i++) for (let j = 0; j < n; j++) { const a = mix(v0, v1, j / n), b = mix(v0, v1, (j + 1) / n), A = pt(xs[i], a, sign), B = pt(xs[i + 1], a, sign), C = pt(xs[i + 1], b, sign), E = pt(xs[i], b, sign); let nn = G.cross3(G.sub3(B, A), G.sub3(E, A)); if (G.len3(nn) < 1e-6) nn = G.cross3(G.sub3(C, B), G.sub3(E, B)); if (nn[1] * sign * (inside ? -1 : 1) < 0) nn = G.mul3(nn, -1); const l = G.len3(nn) || 1; q.push(shade(poly([A, B, C, E], P), Math.max(0, G.toneOf(G.mul3(nn, 1 / l), P) - (inside ? 1 : 0)))); } return q.join(""); };
+  const rib = (x, sign, w, P) => { const f = range(15).map((i) => i / 14), a = f.map((v) => pt(x, v, sign)), b = f.map((v) => pt(x + w, v, sign)); return shade(poly([...a, ...[...b].reverse()], P), 3) + L(poly(a, P, false) + poly(b, P, false) + poly([a[0], b[0]], P, false), { tone: "hi" }); };
+  const gap = Q.space / Q.s, step = gap * Math.max(1, Math.ceil((Q.frames === "bent" ? 11 : 18) / gap)), ribX = range(Math.floor(268 / step) + 1).map((i) => 14 + i * step).filter((x) => x < 288);
+  const ribs = (sign, P, lit) => ribX.map((x) => group(Q.frames === "sawn" ? rib(x, sign, 5, P) + rib(x + 5, sign, 5, P) + L([0.3, 0.72].map((v) => poly([pt(x, v, sign), pt(x + 5, v, sign)], P, false)).join("") + [0.5, 0.88].map((v) => poly([pt(x + 5, v, sign), pt(x + 10, v, sign)], P, false)).join(""), { tone: "hi" }) : rib(x, sign, Q.frames === "bent" ? 2.6 : 4.5, P), lit)).join("");
+  const add = (key, box3, draw, o = {}) => list.push({ key, box: box3, draw, ...o });
+  const hull = (z0, z1) => [[0, BL], [-wide, wide], [z0, z1]], hi = Math.max(sheer(0), sheer(BL)), wrap = (s, lit) => (lit ? s.replace(/<g class="iso-solid([^"]*)"((?: data-seamless)?)/g, '<g class="iso-solid$1"$2 data-lit=""') : s);
+  /* backbone: stem, keel and sternpost in one line, with deadwood below */
+  { const o = [...range(12).map((i) => pt(0, i / 12)), ...xs.map((x) => pt(x, 1))].map(([x, , z]) => [x, z]), c = o.map((p, i) => { const a = o[Math.max(0, i - 1)], b = o[Math.min(o.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [p[0] - ((b[1] - a[1]) / l) * 5, p[1] + ((b[0] - a[0]) / l) * 5]; });
+    add("backbone", boxOf([...o, ...(Q.dead || [])], 3), (P, lit) => (Q.dead ? slabXZ(Q.dead, 3, P, { lit }) : "") + wrap(strip(o, c, -2.4, 2.4, P), lit), { pin: [150, 3, (Q.dead ? (Math.min(...Q.dead.map((p) => p[1])) + low) / 2 : low + 2)] }); }
+  if (Q.ballast) add("ballast", boxOf(Q.ballast, Q.bw), (P, lit) => slabXZ(Q.ballast, Q.bw, P, { lit }), { pin: [165, Q.bw, Q.ballast[0][1] - 5] });
+  if (!Q.chine) { const deep = Q.floors ? 24 : 0, at = Q.floors ? Q.floors.map((u) => u * BL) : ribX.filter((x) => x > 40 && x < 262), poly2 = (x) => { const zb = pt(x, 1)[2], zt = deep || zb + 8, a = range(60).map((i) => pt(x, 1 - i / 60)).filter((p) => p[2] <= zt + 0.01); return [...a.map((p) => [-p[1], p[2]]).reverse(), ...a.slice(1).map((p) => [p[1], p[2]])]; };
+    const all = at.map(poly2).flat(); add("floors", [[at[0], at[at.length - 1] + 3], [Math.min(...all.map((p) => p[0])), Math.max(...all.map((p) => p[0]))], [Math.min(...all.map((p) => p[1])), Math.max(...all.map((p) => p[1]))]], (P, lit) => at.map((x) => { const q = poly2(x), n = Math.max(1, Math.floor(q.length / 12)), r = q.filter((_, i) => i % n === 0 || i === q.length - 1); return S(G.prismOf(G.frameOf([pt(x, 1)[0], 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]), r, -1.5, 1.5, P), { tone: "hi", lit }); }).join(""), { pin: [at[at.length >> 1], 4, low + 5] }); }
+  if (Q.keelson) add("keelson", [[Q.keelson[0], Q.keelson[1]], [-4, 4], [19, 26]], (P, lit) => box(Q.keelson[0], -4, 19, Q.keelson[1] - Q.keelson[0], 8, 7, P, { tone: "hi", lit, r: 0.4 }), { pin: [150, 4, 23] });
+  add("frames", [[ribX[0], ribX[ribX.length - 1] + 5], [-wide, wide], [low, hi]], (P, lit, side) => (side !== 1 ? ribs(-1, P, lit) : "") + (side !== -1 ? ribs(1, P, lit) : ""), { pin: [150, Q.B(150), sheer(150) - 9] });
+  const kz = (x) => pt(x, 1)[2];
+  if (Q.board) { const [a, c, h] = Q.trunk, z = kz((a + c) / 2) + 1; add("board", boxOf([...Q.board, [a - 2, z + h + 2], [c + 2, z]], 4.4), (P, lit, side) => (side !== 1 ? slabXZ(Q.board, 1.1, P, { lit }) : "") + (side !== -1 ? box(a, -3.2, z, c - a, 6.4, h, P, { tone: "hi", lit, r: 0.3 }) + box(a - 2, -4.4, z + h, c - a + 4, 8.8, 2, P, { tone: "hi", r: 0.4 }) : ""), { pin: [(a + c) / 2, 3.2, z + h / 2] }); }
+  if (Q.engine) { const [a] = Q.engine, z = 20, [p, q] = Q.shaft; add("engine", boxOf([[a - 28, z], [a + 6, z + 24], [q[0] + 2, q[1] - 11], [q[0], q[1] + 11]], 9), (P, lit) => pin([p[0] - 30, 0, z + 1], [q[0], 0, q[1]], 1.2, P, { tone: "hi", lit }) + range(3).map((i) => `<path class="prop" d="${poly(range(14).map((j) => { const t = 0.4 + i * 2.1, u = (j / 14) * 2 * Math.PI, r = 6 + 5 * Math.cos(u), w = 2.6 * Math.sin(u); return [q[0] + 1, r * Math.cos(t) - w * Math.sin(t), q[1] + r * Math.sin(t) + w * Math.cos(t)]; }), P)}"/>`).join("") + box(a - 28, -9, z, 34, 18, 13, P, { tone: "hi", lit, r: 2, bevel: 1 }) + box(a - 24, -6, z + 13, 26, 12, 4, P, { tone: "mid", r: 1 }) + range(4).map((i) => S(k.cylinder(a - 20 + i * 6, 0, 1.8, z + 17, 3, P, 14), { tone: "hi" })).join(""), { pin: [a - 11, 9, z + 6] }); }
+  if (Q.stones) { const [a, c, h] = Q.stones, big = h > 6; add("stones", [[a - 4, c + 4], [-16, 16], [low + 2, low + 2 + h + 4]], (P, lit) => range(big ? 27 : 13).map((i) => { const r = 3.4 + ((i * 7) % 5) * 0.5, x = a + (((i * 37) % 100) / 100) * (c - a), y = (((i * 53) % 21) - 10) * 0.95; return S(k.cylinder(x, Q.trunk ? (y < 0 ? y - 8 : y + 8) : y, r, kz(x) + 2 + (i % 3) * h * 0.3, r * 0.9, P, 9, 0.9), { tone: "hi", lit }); }).join(""), { pin: [(a + c) / 2, 10, low + 8] }); }
+  if (Q.thwarts) { const zs = Q.thwarts.map((u) => sheer(u * BL) - 9), bs = Q.thwarts.map((u) => pt(u * BL, 0.16)[1]); add("thwarts", [[Q.thwarts[0] * BL - 6, Q.thwarts[Q.thwarts.length - 1] * BL + 6], [-Math.max(...bs), Math.max(...bs)], [Math.min(...zs), Math.max(...zs) + 2]], (P, lit) => Q.thwarts.map((u, i) => box(u * BL - 6, -bs[i], zs[i], 12, bs[i] * 2, 2, P, { tone: "hi", lit, r: 0.6 })).join(""), { pin: [Q.thwarts[1] * BL, bs[1] * 0.4, zs[1] + 2] }); }
+  if (Q.oars) add("oars", [[92, 250], [-16, 16], [sheer(218) - 4, sheer(92) - 3]], (P, lit) => [-1, 1].map((s) => pin([92, s * 9, sheer(92) - 4], [218, s * 13, sheer(218) - 3], 1, P, { tone: "hi", lit }) + box(214, s * 13 - 3, sheer(218) - 3.6, 34, 6, 1.2, P, { tone: "hi", lit, r: 1 })).join(""), { pin: [160, 11, sheer(160) - 3] });
+  if (Q.deck) {
+    const cam = (x, y) => sheer(x) + Q.B(x) * 0.08 * (1 - (y / Math.max(1, Q.B(x))) ** 2), [h, c] = Q.deck, bx = range(18).map((i) => 16 + i * 15.6);
+    add("beams", hull(Math.min(...xs.map(sheer)) - 8, hi + 2), (P, lit) => { const cl = (s) => group(xs.slice(1, -1).map((x, i) => { const b = xs[i + 2], f = (q) => s * Math.max(0.4, Q.B(q) - 2.5), A = [x, f(x), sheer(x) - 3], B = [b, f(b), sheer(b) - 3]; return shade(poly([A, B, [B[0], B[1], B[2] - 5], [A[0], A[1], A[2] - 5]], P), s > 0 ? 2 : 1); }).join("") + L([-3, -8].map((d) => poly(xs.slice(1).map((x) => [x, s * Math.max(0.4, Q.B(x) - 2.5), sheer(x) + d]), P, false)).join(""), { tone: "hi" }), lit);
+      return cl(-1) + bx.map((x) => { const b = Math.max(1, Q.B(x) - 2.5); return S(G.prismOf(G.frameOf([x, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]), [[-b, sheer(x) - 3.5], [b, sheer(x) - 3.5], ...range(9).map((i) => { const y = mix(b, -b, i / 8); return [y, cam(x, y) - 0.6]; })], -1.1, 1.1, P), { tone: "hi", lit }); }).join("") + cl(1); }, { pin: [150, 6, sheer(150)] });
+    const x0 = c[0] * BL, x1 = c[1] * BL, cw = c[2], cz = sheer((x0 + x1) / 2) + 1, top = (sx, P) => poly([...xs.map((x) => [x, -Q.B(x), sheer(x)]), ...[...xs].reverse().map((x) => [x, Q.B(x), sheer(x)])], P);
+    add("deck", hull(Math.min(...xs.map(sheer)), hi + 5), (P, lit) => group(shade(top(0, P), 4) + L([-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75].map((f) => poly(xs.slice(1, 40).map((x) => [x, f * Q.B(x), sheer(x)]), P, false)).join(""), { tone: "faint" }) + L(top(0, P), { tone: "hi" }), lit) + `<path class="void2" d="${poly([[x0, -cw, cz], [x1, -cw * 0.9, cz], [x1, cw * 0.9, cz], [x0, cw, cz]], P)}"/><path class="void1" d="${poly([[x0, -cw, cz], [x1, -cw * 0.9, cz], [x1, -cw * 0.9, cz - 8], [x0, -cw, cz - 8]], P)}"/>` + [[x0 - 2, -cw - 2, x1 - x0 + 4, 2], [x1, -cw - 2, 2, 2 * cw + 4], [x0 - 2, cw, x1 - x0 + 4, 2]].map(([x, y, w, d]) => box(x, y, cz, w, d, 4, P, { tone: "mid", r: 0.3 })).join(""), { pin: [60, 6, sheer(60)] });
+    const a = h[0] * BL, b = h[1] * BL, w = h[2], z = Math.min(sheer(a), sheer(b)) + 0.5, T = h[3] + (Q.shelter ? 22 : 0);
+    add("house", [[a - 2, b + (Q.shelter ? 24 : 2)], [-w - 2, w + 2], [z, z + T + 1.8]], (P, lit) => { const nw = Math.max(2, Math.round((b - a) / 24)); return S(k.slabOf({ x: a, y: -w, w: b - a, d: 2 * w, r: 4 }, z, T, P, 5, 0.6), { tone: "hi", lit }) + S(k.slabOf({ x: a - 2, y: -w - 2, w: b - a + (Q.shelter ? 26 : 4), d: 2 * w + 4, r: 4 }, z + T, 1.8, P, 5, 0.5), { tone: "hi", lit }) + (Q.shelter ? group(range(2).map((i) => shade(poly([[a + 5 + i * 21, w + 0.05, z + 16], [a + 22 + i * 21, w + 0.05, z + 16], [a + 22 + i * 21, w + 0.05, z + 30], [a + 5 + i * 21, w + 0.05, z + 30]], P), 0)).join("")) : L(range(nw).map((i) => { const x = a + ((i + 0.5) * (b - a)) / nw; return poly(range(17).map((q) => [x + 4.2 * Math.cos((q * Math.PI) / 8), w + 0.05, z + T * 0.55 + 1.9 * Math.sin((q * Math.PI) / 8)]), P); }).join(""), { tone: "hi" })); }, { pin: [(a + b) / 2, w * 0.2, z + T + 1.8] });
   }
-  if (Q.shaft) { const [a, b] = Q.shaft, F = G.frameAlong([b[0], 0, b[1]], [1, 0, 0]); out.push(pin([a[0], 0, a[1]], [b[0], 0, b[1]], 1.2, P, { tone: "hi", lit: true })); for (const t of [0.4, 2.5, 4.6]) out.push(`<path class="prop" d="${poly(range(14).map((i) => { const q = (i / 14) * 2 * Math.PI, r = 6 + 5 * Math.cos(q), w = 2.6 * Math.sin(q); return [b[0] + 1, r * Math.cos(t) - w * Math.sin(t), b[1] + r * Math.sin(t) + w * Math.cos(t)]; }), P)}"/>`); void F; }
-  /* deck, house, cockpit */
-  if (deck) {
-    const dk = (x, s) => { const p = pt(x, 0, s); return p; }, cam = (x) => [x, 0, sheer(x) + Q.B(x) * 0.07];
-    out.push(group(shade(poly([...xs.map((x) => dk(x, -1)), ...xs.map((x) => dk(x, 1)).reverse()], P), 4) + L([-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75].map((f) => poly(xs.slice(1, 40).map((x) => [x, f * Q.B(x), sheer(x)]), P, false)).join(""), { tone: "faint" }) + L(line(0, -1), { tone: "hi" })));
-    const [h, c] = Q.deck, cz = (u) => sheer(u * BL);
-    { const x0 = c[0] * BL, x1 = c[1] * BL, w = c[2], z = sheer((x0 + x1) / 2), p = [[x0, -w, z], [x1, -w * 0.9, z], [x1, w * 0.9, z], [x0, w, z]]; out.push(`<path class="void2" d="${poly(p, P)}"/><path class="void1" d="${poly([p[0], p[1], [x1, -w * 0.9, z - 8], [x0, -w, z - 8]].map((q) => [q[0], q[1], q[2] + 0]), P)}"/>`, S(k.slabOf({ x: x0 - 2, y: -w - 2, w: x1 - x0 + 4, d: 2, r: 0.3 }, z, 4, P, 2), { tone: "mid" }), S(k.slabOf({ x: x1, y: -w - 2, w: 2, d: 2 * w + 4, r: 0.3 }, z, 4, P, 2), { tone: "mid" }), S(k.slabOf({ x: x0 - 2, y: w, w: x1 - x0 + 4, d: 2, r: 0.3 }, z, 4, P, 2), { tone: "mid" })); }
-    { const x0 = h[0] * BL, x1 = h[1] * BL, w = h[2], z = Math.min(cz(h[0]), cz(h[1])) - 1, H = h[3] + (Q.shelter ? 22 : 0); out.push(S(k.slabOf({ x: x0, y: -w, w: x1 - x0, d: 2 * w, r: 4 }, z, H, P, 5, 0.6), { tone: "hi" }), S(k.slabOf({ x: x0 - 2, y: -w - 2, w: x1 - x0 + (Q.shelter ? 26 : 4), d: 2 * w + 4, r: 4 }, z + H, 1.8, P, 5, 0.5), { tone: "hi" }));
-      const nw = Math.max(2, Math.round((x1 - x0) / 24)); if (Q.shelter) out.push(group(range(2).map((i) => shade(poly([[x0 + 5 + i * 21, w + 0.05, z + 16], [x0 + 22 + i * 21, w + 0.05, z + 16], [x0 + 22 + i * 21, w + 0.05, z + 30], [x0 + 5 + i * 21, w + 0.05, z + 30]], P), 0)).join(""))); else out.push(L(range(nw).map((i) => { const x = x0 + ((i + 0.5) * (x1 - x0)) / nw; return poly(range(17).map((q) => [x + 4.2 * Math.cos((q * Math.PI) / 8), w + 0.05, z + H * 0.55 + 1.9 * Math.sin((q * Math.PI) / 8)]), P); }).join(""), { tone: "hi" })); void cam; }
+  if (Q.masts) {
+    const foot = (x) => (Q.keelson ? 26 : kz(x) + 4), spar = (a, b, r, P, lit) => pin([a[0], 0, a[1]], [b[0], 0, b[1]], r, P, { tone: "hi", lit });
+    const jibs = Q.sails.filter((s) => s[1][0] < s[0][0]), mains = Q.sails.filter((s) => s[1][0] >= s[0][0]), marc = !Q.boom && !Q.gaff ? mains.map((s) => [[s[0][0] - 2, s[0][1] - 2], [s[1][0] + 3, s[1][1] - 2]]) : [];
+    add("mast", boxOf(Q.masts.flatMap(([x, t]) => [[x - 2.4, foot(x)], [x + 2.4, t]]), 2.4), (P, lit, m) => Q.masts.map(([x, t, r]) => pin([x, 0, m === "deck" ? sheer(x) : foot(x)], [x, 0, m === "stub" ? sheer(x) + 46 : t], r || 2.3, P, { tone: "hi", lit })).join(""), { pin: [Q.masts[0][0], 2, Q.masts[0][1] * 0.42] });
+    const ends = [Q.gaff, Q.gaff2, Q.boom, Q.sprit, ...marc].filter(Boolean); if (ends.length) add("spars", boxOf(ends.flat(), 1.5), (P, lit) => ends.map((g) => spar(g[0], g[1], g === Q.sprit ? 1.5 : 1.2, P, lit)).join(""), { pin: [(ends[0][0][0] * 0.35 + ends[0][1][0] * 0.65), 1, ends[0][0][1] * 0.35 + ends[0][1][1] * 0.65] });
+    add("sails", boxOf(Q.sails.flat(), 0.5), (P, lit) => [...mains, ...jibs].map((s) => { const d = poly(s.map(([x, z]) => [x, 0, z]), P), lo2 = Math.min(...s.map((p) => p[1])), hi2 = Math.max(...s.map((p) => p[1])), seams = range(5).map((i) => { const z = mix(lo2, hi2, (i + 1) / 6), hit = []; s.forEach(([a, b], j) => { const [c, e] = s[(j + 1) % s.length]; if ((b - z) * (e - z) < 0) hit.push([a + ((c - a) * (z - b)) / (e - b), 0, z]); }); return hit.length > 1 ? poly(hit.slice(0, 2), P, false) : ""; }).join(""); return `<path class="sail${lit ? " on" : ""}" d="${d}"/>` + L(seams, { tone: "faint" }) + `<path class="iso-line iso-edge" data-tone="hi" d="${d}"/>`; }).join(""), { pin: [(mains[0] || Q.sails[0]).reduce((t, p) => t + p[0], 0) / (mains[0] || Q.sails[0]).length, 0, (mains[0] || Q.sails[0]).reduce((t, p) => t + p[1], 0) / (mains[0] || Q.sails[0]).length] });
   }
-  /* rig */
-  if (Q.masts) { const spar = (a, b, r = 1.3) => pin([a[0], 0, a[1]], [b[0], 0, b[1]], r, P, { tone: "hi" });
-    for (const [x, top, r] of Q.masts) { const foot = deck ? sheer(x) : Q.K(x) + (Q.keelson ? 14 : 4); out.push(pin([x, 0, foot], [x, 0, open ? sheer(x) + 46 : top], r || 2.3, P, { tone: "hi", lit: id === "catboat" || id === "skiff" })); }
-    if (Q.sprit) out.push(spar(Q.sprit[0], Q.sprit[1], 1.5));
-    if (!open) { for (const s of Q.sails) { const d = poly(s.map(([x, z]) => [x, 0, z]), P), n = 5, seams = range(n).map((i) => { const z = mix(Math.min(...s.map((p) => p[1])), Math.max(...s.map((p) => p[1])), (i + 1) / (n + 1)), hit = []; s.forEach(([a, b], j) => { const [c, e] = s[(j + 1) % s.length]; if ((b - z) * (e - z) < 0) hit.push([a + ((c - a) * (z - b)) / (e - b), 0, z]); }); return hit.length > 1 ? poly(hit.slice(0, 2), P, false) : ""; }).join(""); out.push(`<path class="sail" d="${d}"/>`, L(seams, { tone: "faint" }), `<path class="iso-line iso-edge" data-tone="hi" d="${d}"/>`); }
-      for (const g of [Q.gaff, Q.gaff2, Q.boom]) if (g) out.push(spar(g[0], g[1], 1.2)); if (["sloop", "ketch"].includes(id)) for (const s of Q.sails) if (s[1][0] > s[0][0]) out.push(spar([s[0][0] - 2, s[0][1] - 2], [s[1][0] + 3, s[1][1] - 2], 1.2)); } }
-  if (Q.well && open) out.push(box(Q.well[0], -4, 26, 9, 8, 36, P, { tone: "hi", lit: true, r: 0.6 }));
-  /* near side */
-  if (open) { out.push(L([0.33, 0.66].map((v) => line(v)).join(""), { tone: "faint" }), ribs(1), group(skin(1, false, 0, Q.chine ? 0.12 : 0.1, 1) + L(line(0) + line(Q.chine ? 0.12 : 0.1), { tone: "hi" })), L(line(1), { tone: "hi" })); }
-  else { const lapd = (v) => poly(xs.map((x) => { const p = pt(x, v); return [p[0], p[1], p[2] - 1.5]; }), P, false), vs = range(Q.n - 1).map((j) => (Q.chine ? 0.74 : 1) * ((j + 1) / Q.n)).concat(Q.chine ? [0.74] : []);
-    out.push(group(skin(1, false, 0, 1, 14) + L(vs.map((v) => line(v)).join(""), { tone: Q.lap ? "hi" : "mid" }) + (Q.lap ? L(vs.map(lapd).join(""), { tone: "mid" }) : "") + (id === "rowboat" ? vs.map((v) => `<path class="iso-line mark" d="${line(v)}"/>`).join("") : "") + L(line(0) + line(1), { tone: "hi" }))); }
-  /* stem and stern */
-  out.push(L(poly(range(11).map((i) => pt(0, i / 10)), P, false), { tone: "hi" }));
-  if (Q.b[5] > 2) { const e = range(15).map((i) => pt(BL, i / 14)), ring = [...e, ...e.map(([a, b, c]) => [a, -b, c]).reverse()]; out.push(group(shade(poly(ring, P), 1) + `<path class="iso-line iso-edge" data-tone="hi" d="${poly(ring, P)}"/>`)); if (Q.rudder && id !== "sloop" && id !== "friendship" && id !== "ketch" && id !== "power") out.push(slab(Q.rudder, 1.6, { tone: "hi" })); }
-  else out.push(L(poly(range(11).map((i) => pt(BL, i / 10)), P, false), { tone: "hi" }));
-  for (const x of [96, 214]) out.push(shore(x, 1));
-  return svg(760, 540, `${id} hull, ${open ? "opened up to show the frames and inside parts" : "planked and rigged"}.`, out);
+  const vs = range(Q.n - 1).map((j) => (Q.chine ? 0.74 : 1) * ((j + 1) / Q.n)).concat(Q.chine ? [0.74] : []);
+  add("planking", [[0, BL], [0, wide], [low, hi]], (P, lit) => { const lapd = (v) => poly(xs.map((x) => { const p = pt(x, v); return [p[0], p[1], p[2] - 1.5]; }), P, false); return group(skin(1, false, 0, 1, 14, P) + L(vs.map((v) => line(v, P)).join(""), { tone: Q.lap ? "hi" : "mid" }) + (Q.lap ? L(vs.map(lapd).join(""), { tone: "mid" }) : "") + L(line(0, P) + line(1, P) + poly(range(11).map((i) => pt(0, i / 10)), P, false) + poly(range(11).map((i) => pt(BL, i / 10)), P, false), { tone: "hi" }), lit); }, { pin: [150, Q.B(150), sheer(150) - 12] });
+  if (Q.b[5] > 2) { const e = range(15).map((i) => pt(BL, i / 14)), ring = [...e, ...e.map(([a, b, c]) => [a, -b, c]).reverse()]; add("transom", [[Math.min(...e.map((p) => p[0])), BL + 1.5], [-Q.B(BL), Q.B(BL)], [e[14][2], e[0][2]]], (P, lit) => group(shade(poly(ring, P), 1) + `<path class="iso-line iso-edge" data-tone="hi" d="${poly(ring, P)}"/>`, lit), { pin: [BL - 2, 0, (e[14][2] + e[0][2]) / 2] }); }
+  if (Q.rudder) { const c = [0, 1].map((i) => Q.rudder.reduce((t, p) => t + p[i], 0) / Q.rudder.length); add("rudder", boxOf(Q.rudder, 1.6), (P, lit) => slabXZ(Q.rudder, 1.6, P, { lit }), { pin: [c[0], 1.6, c[1]] }); }
+  return { Q, list, pt, sheer, line, skin, xs, low, wide, kz, has: (key) => list.find((p) => p.key === key) };
 }
+export const ORDER = ["backbone", "ballast", "floors", "keelson", "frames", "planking", "transom", "board", "engine", "stones", "thwarts", "oars", "beams", "deck", "house", "mast", "spars", "sails", "rudder"];
+export const partKeys = (id) => { const have = boatParts(id).list.map((p) => p.key); return ORDER.filter((q) => have.includes(q)); };
+const FOCUS = { sloop: ["ballast"], friendship: ["stones", "floors"], catboat: ["mast", "board"], ketch: ["board"], power: ["floors", "engine"], pinky: ["frames", "keelson"], rowboat: ["planking"], dory: ["board", "stones"], skiff: ["board", "mast"] };
+export function boatFig({ id, open }) {
+  const B = boatParts(id), { Q } = B, out = [], on = FOCUS[id], fixedLow = Math.min(...B.list.map((p) => p.box[2][0])), Z0 = fixedLow - 8, w = B.wide + 16, get = B.has;
+  const floor = { x: -14, y: -w, w: BL + 38, d: w * 2, r: 5 }, base = [[-14, w, Z0 - 13], [324, w, Z0 - 13], [324, -w, Z0], [-14, -w, Z0], [0, 0, B.sheer(0) + 6], [300, -Q.b[5], B.sheer(300)]];
+  const top = open ? [] : [...(Q.sails || []).flat().map(([x, z]) => [x, 0, z + 8]), ...(Q.sprit ? [[Q.sprit[1][0], 0, Q.sprit[1][1]]] : []), ...(Q.masts || []).map((m) => [m[0], 0, m[1] + 4]), ...(Q.shelter ? [[96, 0, B.sheer(96) + 40]] : [])];
+  const P = k.fitProjection([...base, ...top], 760, 540, { pad: 14, azimuth: open ? 58 : 66, elevation: open ? 27 : 19 }), draw = (key, m) => { const p = get(key); if (p) out.push(p.draw(P, on.includes(key) && !(key === "planking"), m)); };
+  out.push(plate(floor, Z0, P, 5), L(range(4).map((i) => k.lineOnTop([-9, -w + ((i + 1) * w * 2) / 5], [319, -w + ((i + 1) * w * 2) / 5], Z0, P)).join(""), { tone: "faint" }));
+  const under = (x) => { let z = B.kz(x); for (const kq of [Q.dead, Q.ballast].filter(Boolean)) kq.forEach(([a, b], i) => { const [c, d] = kq[(i + 1) % kq.length]; if (Math.min(a, c) <= x && x <= Math.max(a, c) && a !== c) z = Math.min(z, b + ((d - b) * (x - a)) / (c - a)); }); return z; };
+  for (const x of Q.ballast ? [136, 204] : [84, 224]) { const h = under(x) - Z0; if (h > 1) out.push(box(x - 8, -13, Z0, 16, 26, h, P, { tone: "lo" })); }
+  const decked = Q.deck && !open;
+  if (!decked) { out.push(group(B.skin(-1, true, 0, 1, 6, P) + L(range(Math.min(Q.n, 8)).map((j) => B.line((j + 1) / Math.min(Q.n, 8), P, -1)).join(""), { tone: "faint" }) + L(B.line(0, P, -1), { tone: "hi" }))); draw("frames", -1); }
+  if (Q.b[5] < 40 && !Q.thwarts) draw("rudder");
+  draw("backbone"); draw("ballast"); if (Q.board) draw("board", -1);
+  if (!decked) { draw("floors"); draw("keelson"); draw("engine"); if (Q.board) draw("board", 1); draw("stones"); draw("thwarts"); draw("oars"); } else if (Q.engine) draw("engine");
+  if (decked) { draw("deck"); draw("house"); }
+  draw("mast", open ? "stub" : decked ? "deck" : ""); if (!open) { draw("sails"); draw("spars"); } else if (Q.sprit) out.push(pin([Q.sprit[0][0], 0, Q.sprit[0][1]], [Q.sprit[0][0] - 34, 0, Q.sprit[0][1] + 9], 1.5, P, { tone: "hi" }));
+  if (open) { out.push(L([0.33, 0.66].map((v) => B.line(v, P)).join(""), { tone: "faint" })); draw("frames", 1); out.push(group(B.skin(1, false, 0, 0.11, 1, P) + L(B.line(0, P) + B.line(0.11, P), { tone: "hi" })), L(B.line(1, P) + poly(range(11).map((i) => B.pt(0, i / 10)), P, false), { tone: "hi" })); }
+  else { draw("planking"); if (id === "rowboat") out.push(range(Q.n - 1).map((j) => `<path class="iso-line mark" d="${B.line((j + 1) / Q.n, P)}"/>`).join("")); }
+  draw("transom"); if (Q.b[5] >= 40 || Q.thwarts) draw("rudder");
+  for (const x of [96, 214]) { const p = B.pt(x, Q.chine ? 0.68 : 0.5); out.push(S(k.cylinder(p[0], p[1] + 9, 4, Z0, 1.4, P, 18), { tone: "lo" }), pin([p[0], p[1] + 9, Z0 + 1.4], [p[0], p[1] + 1.2, p[2]], 1.4, P, { tone: "mid" })); }
+  return svg(760, 540, `${id} ${open ? "opened up to show the frames and inside parts" : "planked and rigged"}.`, out);
+}
+const STACK = ["planking", "ballast", "backbone", "floors", "frames", "keelson", "board", "engine", "stones", "thwarts", "oars", "beams", "deck", "house"];
+export function explodeFig({ id, pull, sel }) {
+  const B = boatParts(id), t = pull / 100, keys = partKeys(id), off = {}, W = 1200, HH = 700; let z = 0;
+  const span = (p) => (p.box[1][1] - p.box[1][0]) * 0.2;
+  STACK.filter(B.has).forEach((key, i, a) => { const p = B.has(key), prev = i ? B.has(a[i - 1]) : null; if (prev) z = Math.max(z, prev.box[2][1] + off[a[i - 1]][2] + 9 + span(prev) * 0.5 + span(p) * 0.5 - p.box[2][0]); off[key] = [0, 0, i ? z : 0]; z = off[key][2]; });
+  const base = off.frames[2]; for (const q in off) off[q][2] -= base;
+  if (B.has("transom")) off.transom = [44, 0, 0]; if (B.has("rudder")) off.rudder = [B.Q.b[5] < 40 ? 100 : 84, 0, 0];
+  const rig = ["mast", "spars", "sails"].filter(B.has); if (rig.length) { const right = Math.max(...rig.map((q) => B.has(q).box[0][1])), dx = -(right + 46); rig.forEach((q) => (off[q] = [dx, 0, -base * 0.55 - 40])); }
+  const at = (key) => off[key].map((v) => v * t), corners = (p, o) => [0, 1].flatMap((a) => [0, 1].flatMap((b) => [0, 1].map((c) => [p.box[0][a] + o[0], p.box[1][b] + o[1], p.box[2][c] + o[2]])));
+  const P = k.fitProjection(B.list.flatMap((p) => corners(p, at(p.key))), W, HH, { pad: 24, azimuth: 64, elevation: 22 }), out = [], pins = [];
+  const put = (key, m) => { const p = B.has(key); if (!p) return; const q = shift(P, at(key)); out.push(`<g class="part" data-part="${key}">${p.draw(q, sel === key, m)}</g>`); };
+  if (t < 0.35) out.push(`<g style="opacity:${(1 - t / 0.35).toFixed(2)}">${group(B.skin(-1, true, 0, 1, 6, P) + L(B.line(0, P, -1), { tone: "hi" }))}</g>`);
+  if (B.Q.b[5] < 40 && !B.Q.thwarts) put("rudder");
+  put("backbone"); put("ballast"); put("floors");
+  if (t < 0.02) { put("board"); put("stones"); put("frames"); } else { put("frames"); put("board"); put("stones"); }
+  ["keelson", "engine", "thwarts", "oars", "beams", "deck", "house", "mast", "sails", "spars", "planking", "transom"].forEach((q) => put(q));
+  if (B.Q.b[5] >= 40 || B.Q.thwarts) put("rudder");
+  if (t > 0.4) for (const key of keys) { const p = B.has(key), o = at(key), c = k.iso([p.pin[0] + o[0], p.pin[1] + o[1], p.pin[2] + o[2]], P), tiny = (p.box[0][1] - p.box[0][0]) * P.scale < 34 && key !== "mast", x = c[0] + (tiny ? 32 : 0), y = c[1]; pins.push(`<g class="pin${sel === key ? " on" : ""}" data-part="${key}"><circle cx="${n2(x)}" cy="${n2(y)}" r="13"/><text x="${n2(x)}" y="${n2(y + 5.5)}" text-anchor="middle">${keys.indexOf(key) + 1}</text></g>`); }
+  return svg(W, HH, `${id} pulled apart into ${keys.length} numbered parts.`, [...out, ...pins]);
+}
+export const feet = (v) => { let e = Math.round(v * 8); const f = Math.floor(e / 96); e -= f * 96; const i = Math.floor(e / 8), r = e % 8, q = ["", "⅛", "¼", "⅜", "½", "⅝", "¾", "⅞"][r]; return (f ? f + "′-" + i : i || !q ? i : "") + q + "″"; };
+/* One part alone with its overall size. */
+export function partFig(id, key) {
+  const B = boatParts(id), p = B.has(key), s = B.Q.s, [[x0, x1], [y0, y1], [z0, z1]] = p.box, size = Math.max(x1 - x0, y1 - y0, z1 - z0), g = size * 0.09, W = 620, HH = 440, out = [];
+  const P = k.fitProjection([[x0, y1 + g * 1.7, z0], [x1, y1 + g * 1.7, z0], [x1 + g * 1.7, y1, z0], [x1 + g * 1.7, y0, z0], [x0 - g * 1.2, y1, z1], [x0 - g * 1.2, y1, z0], [x0, y0, z1], [x1, y0, z1]], W, HH, { pad: 46, azimuth: 58, elevation: 24 });
+  out.push(p.draw(P, false));
+  const dim = (a, b, ax, ta, tb, label, dx, dy, anchor) => { const tick = (q) => { const v = ax.map((c) => c * g * 0.14); return k.segment(G.sub3(q, v), G.add3(q, v), P); }, m = k.iso([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], P); out.push(`<path class="dim" d="${k.segment(a, b, P)}${tick(a)}${tick(b)}"/><path class="ext" d="${k.segment(ta, a, P)}${k.segment(tb, b, P)}"/><text class="dimt" x="${n2(m[0] + dx)}" y="${n2(m[1] + dy)}" text-anchor="${anchor}">${label}</text>`); };
+  dim([x0, y1 + g, z0], [x1, y1 + g, z0], [0, 1, 0], [x0, y1, z0], [x1, y1, z0], feet((x1 - x0) * s), -6, 24, "middle");
+  if (y1 - y0 > 7 && key !== "board") dim([x1 + g, y1, z0], [x1 + g, y0, z0], [1, 0, 0], [x1, y1, z0], [x1, y0, z0], feet((y1 - y0) * s), 10, 18, "start");
+  if (z1 - z0 > 7) dim([x0 - g * 0.7, y1, z0], [x0 - g * 0.7, y1, z1], [1, 0, 0], [x0, y1, z0], [x0, y1, z1], feet((z1 - z0) * s), -10, 5, "end");
+  return svg(W, HH, `${key} alone: ${feet((x1 - x0) * s)} long, ${feet((z1 - z0) * s)} high.`, out);
+}
+/* Flat plans ------------------------------------------------------------------- */
+const half = (Q, X, z, cacheQ) => { const c = cacheQ[z] || (cacheQ[z] = H.waterline(Q, z, 160)); if (!c.length || X < c[0][0] || X > c[c.length - 1][0]) return null; let i = 0; while (i < c.length - 2 && c[i + 1][0] < X) i++; const [a, b] = c[i], [d, e] = c[i + 1]; return b + ((e - b) * (X - a)) / Math.max(1e-6, d - a); };
+export function offsets(id) {
+  const Q = H.BOATS[id], s = Q.s, pr = H.principal(id), base = pr.bottom, st = range(9).map((i) => (i + 1) * 30), cacheQ = {}, prof = range(121).map((i) => H.pointOf(Q, (i * BL) / 120, 1)), bot = (X) => { let i = 0; while (i < 119 && prof[i + 1][0] < X) i++; const [a, , b] = prof[i], [c, , d] = prof[i + 1]; return X < prof[0][0] ? null : b + ((d - b) * (X - a)) / Math.max(1e-6, c - a); };
+  const inc = (Q.feet > 24 ? 12 : Q.feet > 18 ? 6 : 4), lv = [2, 1, 0, -1, -2].map((j) => ({ j, z: Q.w + (j * inc) / s })).filter(({ z }) => z < Q.f - 0.5 && z > Math.min(...prof.map((p) => p[2])) + 1);
+  const f8 = (v) => { if (v === null || v < 0) return "–"; const e = Math.round(v * s * 8); return `${Math.floor(e / 96)}-${Math.floor((e % 96) / 8)}-${e % 8}`; };
+  return { inc, bot, stations: st, spacing: 30 * s, height: [["sheer", st.map((X) => f8(H.sheerOf(Q, X) - base))], ["bottom", st.map((X) => { const b = bot(X); return f8(b === null ? null : b - base); })]], breadth: [["sheer", st.map((X) => f8(Q.B(X)))], ...lv.map(({ j, z }) => [j, st.map((X) => f8(half(Q, X, z, cacheQ)))])], levels: lv, base };
+}
+export function planFig(id, T) {
+  const Q = H.BOATS[id], s = Q.s, pr = H.principal(id), O = offsets(id), W = 1180, xmin = -36, rmax = Math.max(BL, ...(Q.rudder || []).map((p) => p[0])), xmax = rmax + 66, u = W / (xmax - xmin), X = (x) => (x - xmin) * u, topZ = H.sheerOf(Q, 0) + 26, down = Math.min(O.base, ...(Q.board || []).map((p) => p[1])), Z = (z) => 26 + (topZ - z) * u, xs = range(81).map((i) => (BL * i) / 80);
+  const yb = Z(down) + 92, Y = (y) => yb + y * u, HH = Y(Math.max(...xs.map((x) => Q.B(x)))) + 58, d = (p, close) => p.map(([a, b], i) => (i ? "L" : "M") + n2(a) + " " + n2(b)).join("") + (close ? "Z" : ""), out = [], pl = (dd, c) => out.push(`<path class="${c}" d="${dd}"/>`), tx = (x, y, t, c = "", an = "middle") => out.push(`<text class="${c}" x="${n2(x)}" y="${n2(y)}" text-anchor="${an}">${t}</text>`);
+  const hd = (x0, x1, y, t, from) => { pl(`M${n2(x0)} ${n2(y)}H${n2(x1)}M${n2(x0 - 4)} ${n2(y + 4)}l8 -8M${n2(x1 - 4)} ${n2(y + 4)}l8 -8`, "dim"); if (from) pl(`M${n2(x0)} ${n2(from[0])}V${n2(y + 5)}M${n2(x1)} ${n2(from[1])}V${n2(y + 5)}`, "ext"); tx((x0 + x1) / 2, y - 7, t, "dimt"); };
+  const vd = (x, y0, y1, t, side = 1, at = 0.5) => { pl(`M${n2(x)} ${n2(y0)}V${n2(y1)}M${n2(x - 4)} ${n2(y0 + 4)}l8 -8M${n2(x - 4)} ${n2(y1 + 4)}l8 -8`, "dim"); tx(x + 9 * side, y0 + (y1 - y0) * at + 5, t, "dimt", side > 0 ? "start" : "end"); };
+  /* profile */
+  const prof = [...range(13).map((i) => H.pointOf(Q, 0, i / 12)), ...xs.map((x) => H.pointOf(Q, x, 1)), ...range(13).map((i) => H.pointOf(Q, BL, 1 - i / 12))].map(([a, , b]) => [X(a), Z(b)]);
+  for (const x of O.stations) { pl(`M${n2(X(x))} ${n2(Z(topZ - 14))}V${n2(Z(down) + 6)}`, "st"); tx(X(x), Z(topZ - 14) - 5, String(x / 30), "stn"); }
+  if (Q.dead) pl(d(Q.dead.map(([a, b]) => [X(a), Z(b)]), true), "body"); if (Q.ballast) pl(d(Q.ballast.map(([a, b]) => [X(a), Z(b)]), true), "heavy"); if (Q.board) pl(d(Q.board.map(([a, b]) => [X(a), Z(b)]), true), "hid");
+  if (Q.rudder) pl(d(Q.rudder.map(([a, b]) => [X(a), Z(b)]), true), "body");
+  pl(d([...xs.map((x) => [X(x), Z(H.sheerOf(Q, x))]), ...prof.slice().reverse()], true), "body");
+  if (Q.trunk) { const [a, c, h] = Q.trunk, z = H.pointOf(Q, (a + c) / 2, 1)[2] + 1; pl(d([[X(a), Z(z)], [X(c), Z(z)], [X(c), Z(z + h)], [X(a), Z(z + h)]], true), "hidl"); }
+  if (Q.deck) { const [h] = Q.deck, a = h[0] * BL, b = h[1] * BL, z = Math.min(H.sheerOf(Q, a), H.sheerOf(Q, b)), t = h[3] + (Q.shelter ? 22 : 0); pl(d([[X(a), Z(z)], [X(a), Z(z + t)], [X(b + (Q.shelter ? 22 : 0)), Z(z + t)], [X(b), Z(z + t - 2)], [X(b), Z(z)]], true), "body"); pl(d(xs.map((x) => [X(x), Z(H.sheerOf(Q, x))])), "ln2"); }
+  const wl = H.waterline(Q, Q.w, 300), a0 = wl[0][0], a1 = wl[wl.length - 1][0]; pl(`M${n2(X(xmin + 6))} ${n2(Z(Q.w))}H${n2(X(rmax + 12))}`, "wl"); tx(X(xmin) + 6, Z(Q.w) + 18, T.wl, "stn", "start");
+  hd(X(a0), X(a1), Z(down) + 34, `${T.lwl} ${feet(pr.lwl)}`, [Z(Q.w), Z(Q.w)]); hd(X(0), X(BL), Z(down) + 62, `${T.loa} ${feet(pr.loa)}`);
+  vd(X(rmax) + 82, Z(Q.w), Z(O.base), `${T.draft} ${feet(pr.draft)}`); vd(X(0) - 16, Z(H.sheerOf(Q, 0)), Z(Q.w), feet(pr.bow), -1);
+  vd(X(rmax) + 16, Z(H.sheerOf(Q, BL)), Z(Q.w), feet(pr.stern)); { const x = X(BL * 0.6) + 8; vd(x, Z(Q.f), Z(Q.w), feet(pr.mid)); }
+  if (Q.board) { const bx = Math.max(...Q.board.map((p) => p[0])); vd(X(bx) + 18, Z(Q.w), Z(down), `${T.down} ${feet(pr.down)}`, 1, 0.86); }
+  /* half-breadth */
+  const deck2 = [...xs.map((x) => [X(x), Y(Q.B(x))]), [X(BL), Y(0)]]; pl(d([[X(0), Y(0)], ...deck2], true), "body");
+  for (const x of O.stations) pl(`M${n2(X(x))} ${n2(Y(0))}V${n2(Y(Q.B(x)))}`, "st");
+  O.levels.forEach(({ z, j }) => { const c = H.waterline(Q, z, 120); if (c.length > 2) pl(d([[X(c[0][0]), Y(0)], ...c.map(([a, b]) => [X(a), Y(b)])]), j === 0 ? "wl2" : "ln2"); });
+  if (Q.deck) for (const h of Q.deck) pl(d([[X(h[0] * BL), Y(0)], [X(h[0] * BL), Y(h[2])], [X(h[1] * BL), Y(h[2] * 0.95)], [X(h[1] * BL), Y(0)]]), "hidl"); if (Q.thwarts) for (const v of Q.thwarts) { const x = v * BL, b = Q.B(x) * 0.93; pl(d([[X(x - 6), Y(0)], [X(x - 6), Y(b)], [X(x + 6), Y(b)], [X(x + 6), Y(0)]]), "hidl"); }
+  pl(`M${n2(X(0) - 20)} ${n2(Y(0))}H${n2(X(BL) + 20)}`, "ctr"); let mx = 0; xs.forEach((x) => { if (Q.B(x) > Q.B(mx)) mx = x; }); vd(X(BL) + 40, Y(0), Y(Q.B(mx)), `${T.half} ${feet(pr.beam / 2)}`); pl(`M${n2(X(mx))} ${n2(Y(Q.B(mx)))}H${n2(X(BL) + 45)}`, "ext"); hd(X(120), X(150), Y(Q.B(mx)) + 34, `${T.space} ${feet(O.spacing)}`);
+  return `<svg viewBox="0 0 ${W} ${n2(HH)}" role="img" aria-label="${T.aria}">${out.join("")}</svg>`;
+}
+export function bodyFig(id, T) {
+  const Q = H.BOATS[id], pr = H.principal(id), O = offsets(id), W = 560, HH = 400, wide = Math.max(...range(61).map((i) => Q.B(i * 5))), hiZ = Math.max(H.sheerOf(Q, 0), H.sheerOf(Q, BL)), u = Math.min((W - 90) / (2 * wide), (HH - 96) / (hiZ - O.base)), Z = (z) => 26 + (hiZ - z) * u, c = W / 2, out = [], cc = {};
+  const pl = (p, cl) => out.push(`<path class="${cl}" d="${p.map(([a, b], i) => (i ? "L" : "M") + n2(a) + " " + n2(b)).join("")}"/>`);
+  O.levels.forEach(({ z, j }) => pl([[c - wide * u - 8, Z(z)], [c + wide * u + 8, Z(z)]], j === 0 ? "wl" : "st"));
+  O.stations.forEach((X, i) => { const sgn = X <= 150 ? 1 : -1, zs = H.sheerOf(Q, X), pts = []; for (let q = 0; q <= 46; q++) { const zb0 = O.bot(X) ?? O.base, z = mix(zb0 + 0.03, zs - 0.01, (q / 46) ** 2.2), h = half(Q, X, z, cc); if (h !== null) pts.push([c + sgn * h * u, Z(z)]); } if (pts.length) { const [, zb] = pts[0]; pl([[c, zb], ...pts, [c + sgn * Q.B(X) * u, Z(zs)]], X === 150 ? "ln on" : "ln"); out.push(`<text class="stn" x="${n2(c + sgn * (Q.B(X) * u + 4))}" y="${n2(Z(zs) - 5)}" text-anchor="middle">${i + 1}</text>`); } });
+  pl([[c, 10], [c, Z(O.base) + 10]], "ctr"); const y = Z(O.base) + 34, h = (pr.beam / 2 / Q.s) * u; pl([[c - h, y], [c + h, y]], "dim"); out.push(`<path class="dim" d="M${n2(c - h - 4)} ${n2(y + 4)}l8 -8M${n2(c + h - 4)} ${n2(y + 4)}l8 -8"/><text class="dimt" x="${c}" y="${n2(y + 20)}" text-anchor="middle">${T.beam} ${feet(pr.beam)}</text><text class="stn" x="${n2(c - h)}" y="${n2(y + 20)}">${T.aft}</text><text class="stn" x="${n2(c + h)}" y="${n2(y + 20)}" text-anchor="end">${T.fore}</text>`);
+  return `<svg viewBox="0 0 ${W} ${HH}" role="img" aria-label="${T.bodyAria}">${out.join("")}</svg>`;
+}
+export function sailFig(id, T) {
+  const Q = H.BOATS[id]; if (!Q.masts) return ""; const pr = H.principal(id), W = 560, HH = 400, pts = [...Q.sails.flat(), ...Q.masts.map((m) => [m[0], m[1]]), [0, pr.bottom], [BL, pr.bottom], ...(Q.sprit || [])], x0 = Math.min(...pts.map((p) => p[0])), x1 = Math.max(...pts.map((p) => p[0])), top = Math.max(...pts.map((p) => p[1])), u = Math.min((W - 150) / (x1 - x0), (HH - 40) / (top - pr.bottom)), X = (x) => 24 + (x - x0) * u, Z = (z) => 18 + (top - z) * u, out = [], d = (p) => p.map(([a, b], i) => (i ? "L" : "M") + n2(X(a)) + " " + n2(Z(b))).join("") + "Z", xs = range(41).map((i) => (BL * i) / 40);
+  Q.sails.forEach((q) => out.push(`<path class="body" d="${d(q)}"/>`)); [Q.gaff, Q.gaff2, Q.boom, Q.sprit].filter(Boolean).forEach((g) => out.push(`<path class="ln" d="M${n2(X(g[0][0]))} ${n2(Z(g[0][1]))}L${n2(X(g[1][0]))} ${n2(Z(g[1][1]))}"/>`)); Q.masts.forEach(([x, t]) => out.push(`<path class="ln on" d="M${n2(X(x))} ${n2(Z(H.sheerOf(Q, x)))}V${n2(Z(t))}"/>`));
+  [Q.dead, Q.ballast, Q.rudder].filter(Boolean).forEach((q) => out.push(`<path class="body" d="${d(q)}"/>`)); out.push(`<path class="body" d="${d([...xs.map((x) => [x, H.sheerOf(Q, x)]), ...[...xs].reverse().map((x) => { const p = H.pointOf(Q, x, 1); return [p[0], p[2]]; })])}"/><path class="wl" d="M${n2(X(x0))} ${n2(Z(Q.w))}H${n2(X(x1) + 60)}"/>`);
+  const x = X(x1) + 40, y0 = Z(Math.max(...Q.masts.map((m) => m[1]))), y1 = Z(Q.w); out.push(`<path class="dim" d="M${n2(x)} ${n2(y0)}V${n2(y1)}M${n2(x - 4)} ${n2(y0 + 4)}l8 -8M${n2(x - 4)} ${n2(y1 + 4)}l8 -8"/><text class="dimt" x="${n2(x + 9)}" y="${n2((y0 + y1) / 2 + 5)}">${feet(pr.air)}</text>`);
+  return `<svg viewBox="0 0 ${W} ${HH}" role="img" aria-label="${T.sailAria}">${out.join("")}</svg>`;
+}
+export const sailArea = (id) => { const Q = H.BOATS[id]; return Q.sails ? Q.sails.reduce((t, p) => t + Math.abs(p.reduce((q, [x, z], i) => { const [a, b] = p[(i + 1) % p.length]; return q + x * b - a * z; }, 0)) / 2, 0) * (Q.s / 12) ** 2 : null; };
+export const BOATS = H.BOATS;
+export const principal = H.principal;

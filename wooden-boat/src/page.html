@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{{title}}</title>
-<meta name="claude:search" content="Interactive lesson on wooden boat building sums, worked from Bud McIntosh's How to Build a Wooden Boat. Learners pick from nine boats the book mentions, then move sliders and watch isometric drawings of a steam-bent frame, a planked hull with its diminish board, deck beams, a hollow mast and a rudder tiller respond. Red-lead and white page with short quizzes and live worked steps.">
+<meta name="claude:search" content="Interactive lesson on wooden boat building sums, with nine study boats. Learners pick a boat, pull it apart into numbered parts, read dimensioned plans and a table of offsets, then move sliders and watch isometric drawings of a steam-bent frame, a planked hull with its diminish board, deck beams, a hollow mast and a rudder tiller respond. Red-lead and white page with short quizzes and live worked steps.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,500&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
 <style>
@@ -27,8 +27,8 @@ h1{font-size:clamp(38px,5vw,60px);font-weight:700;margin-bottom:18px}.hero p{fon
 nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}nav .wrap{display:flex;gap:4px 22px;overflow-x:auto}nav a{flex:none;padding:12px 0;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:28px}nav .wrap{gap:18px}nav{font-size:16px}}
 </style>
-<div class="hero"><div class="wrap"><div><h1>{{h1}}</h1><p>{{intro}}</p><a class="go" href="#boats">{{start}}</a></div><div id="hero-fig" class="iso"></div></div></div>
-<nav aria-label="Lesson parts"><div class="wrap"><a href="#boats">{{nav.boats}}</a><a href="#frames">{{nav.frames}}</a><a href="#planks">{{nav.planks}}</a><a href="#beams">{{nav.beams}}</a><a href="#spar">{{nav.spar}}</a><a href="#tiller">{{nav.tiller}}</a></div></nav>
+<div class="hero" data-lesson><div class="wrap"><div><h1>{{h1}}</h1><p>{{intro}}</p><a class="go" href="#boats">{{start}}</a></div><div id="hero-fig" class="iso"></div></div></div>
+<nav aria-label="Lesson parts"><div class="wrap"><a href="#boats">{{nav.boats}}</a><a href="#frames">{{nav.frames}}</a><a href="#planks">{{nav.planks}}</a><a href="#beams">{{nav.beams}}</a><a href="#spar">{{nav.spar}}</a><a href="#tiller">{{nav.tiller}}</a><a href="#credits">{{nav.credits}}</a></div></nav>
 <style>
 .prob{padding:64px 0 60px}.prob:nth-child(even){background:var(--grey)}.prob:nth-child(even) .iso{--anatomy-paper:var(--grey)}
 header{margin-bottom:22px}.ref{color:var(--soft);margin:8px 0 0}
@@ -53,13 +53,23 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}dd{margin:0
 .plot svg{display:block;width:100%;max-width:460px;overflow:visible}.plot text{font-size:14px;fill:var(--soft)}.plot .grid{stroke:var(--line);stroke-width:.8;opacity:.6}.ln{fill:none;stroke:var(--line);stroke-width:2}.ln.on{stroke:var(--red);stroke-width:3}.plot .nm.on{fill:var(--ink);font-weight:600}.pt{fill:var(--red);stroke:var(--bg);stroke-width:2}
 .small,.warn{font-size:16px;max-width:92ch}.small{margin-top:26px;color:var(--soft)}.small b{font-weight:600;color:var(--ink)}
 .checkrow{margin-top:34px;align-items:start}.recap{align-self:center}.recap p{font:600 24px/1.25 "Barlow Semi Condensed",Barlow,sans-serif}.recap a{display:inline-block;padding:10px 0}
-.picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}.picks button{min-height:44px;padding:6px 10px;border:1.5px solid var(--line);background:var(--bg);text-align:left;line-height:1.2}.picks button:hover{border-color:var(--ink)}.picks [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#boats .verdict{min-height:0}.says,.carry{margin:0;padding-left:20px}.says li,.carry li{margin-bottom:9px}.says span{color:var(--soft)}.tight{margin-top:0}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}.picks button{min-height:44px;padding:6px 10px;border:1.5px solid var(--line);background:var(--bg);text-align:left;line-height:1.2}.picks button:hover{border-color:var(--ink)}.picks [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}[hidden]{display:none!important}.scroll{overflow-x:auto}
+.boatnotes{margin-top:36px}.sub{margin-top:56px}.big{font-size:32px;font-weight:700;margin-bottom:14px}.subhead{display:grid;grid-template-columns:1fr minmax(240px,340px);gap:12px 40px;align-items:end}.cap{color:var(--soft);font-size:15px;margin:6px 0 20px;max-width:80ch}
+.part{cursor:pointer}.pin{cursor:pointer}.pin circle{fill:var(--bg);stroke:var(--ink);stroke-width:1.3}.pin text{font:600 16px Barlow,sans-serif;fill:var(--ink)}.pin.on circle{fill:var(--red);stroke:var(--red)}.pin.on text{fill:var(--bg)}.iso .sail.on{fill:var(--anatomy-lit-top)}
+.partrow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 48px;align-items:start;margin-top:14px}.sheet{position:sticky;top:70px}.bom td{text-align:left;white-space:normal}.bom thead th:nth-child(n+2){text-align:left}.bom td,.bom tbody th{padding:4px 12px 4px 0;font-size:16px}.bom .no{font-weight:600;width:2.2em}.bom button{background:none;border:0;padding:8px 0;min-height:40px;text-align:left;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line);line-height:1.2}.bom [aria-pressed=true]{color:var(--red);text-decoration-color:currentColor}
+.dim,.ext{fill:none;stroke:var(--red);stroke-width:1.1}.ext{stroke-width:.7;opacity:.6}.dimt{font:600 16px Barlow,sans-serif;fill:var(--red)}
+.plan svg{display:block;width:100%}.plan path{fill:none;stroke:var(--ink);stroke-width:1}.plan .body{fill:var(--bg);stroke-width:1.6}.plan .heavy,.plan .hid{fill:light-dark(#f2ab98,#7f3420)}.plan .st{stroke:var(--line);stroke-width:.8}.plan .hidl,.plan .ctr{stroke-dasharray:7 5;stroke:var(--soft)}.plan .ln2{stroke:var(--soft);stroke-width:.9}.plan .wl,.plan .wl2{stroke:var(--good);stroke-width:1.3}.plan .ln{stroke-width:1.2}.plan .ln.on{stroke-width:2.2}.plan .dim,.plan .ext{stroke:var(--red)}.plan .stn{font:500 15px Barlow,sans-serif;fill:var(--soft)}
+.safe{max-width:none;padding:14px 18px;background:var(--field);color:#fff;margin-bottom:24px}.plans2{margin:24px 0 28px}.prin{margin-top:0}.off td,.off th{padding:7px 10px 7px 0;font-size:16px}.off td,.off thead th{text-align:right}.off .name{text-align:left;padding-right:16px}.off .band th{font-weight:600;padding-top:16px}
+#credits{padding:52px 0 70px}#credits h2{margin-bottom:20px}#credits h3{margin:34px 0 10px}.cite{font-size:21px;font-weight:500}#credits ul{padding-left:20px;max-width:72ch}#credits li{margin-bottom:8px}.where td{text-align:left;white-space:normal;padding-left:24px}.where thead th{text-align:left}.where thead th+th{padding-left:24px;text-align:left}.where{max-width:940px}.back{display:inline-block;margin-top:22px;padding:11px 20px;background:var(--red);color:var(--bg);font-weight:600;text-decoration:none}
+@media(max-width:960px){.partrow{grid-template-columns:minmax(0,1fr)}.sheet{position:static;grid-row:1}}
+@media(max-width:700px){.wide>div{width:820px}.subhead{grid-template-columns:1fr}.sub{margin-top:44px}.bom td:last-child,.bom th:last-child{display:none}}.says,.carry{margin:0;padding-left:20px}.says li,.carry li{margin-bottom:9px}.says span{color:var(--soft)}.tight{margin-top:0}
 @media(max-width:960px){.learn,.learn.noplot{grid-template-columns:1fr 1fr}.bench{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){body{font-size:16px}.prob{padding:44px 0}.two,.learn,.learn.noplot{grid-template-columns:minmax(0,1fr)}.fig{margin:0 -12px}}
 </style>
-<main id="sections"></main>
-<style>.end{background:var(--deep);color:#fff;padding:48px 0}.end ul{columns:2 320px;padding-left:20px;margin:14px 0 24px}.end li{margin-bottom:6px}.end p{color:#c3cbc9}</style>
-<footer class="end"><div class="wrap"><h2>{{end}}</h2><ul id="left"></ul><p>{{note}}</p></div></footer>
+<main id="sections" data-lesson></main>
+<article id="credits" hidden></article>
+<style>.end{background:var(--deep);color:#fff;padding:32px 0}.end .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;align-items:center}.end p{margin:0;color:#c3cbc9}.end a{padding:10px 0}</style>
+<footer class="end" data-lesson><div class="wrap"><p>{{note}}</p><a href="#credits">{{creditsLink}}</a></div></footer>
 <script type="module">
 /*JS*/
 </script></body></html>
