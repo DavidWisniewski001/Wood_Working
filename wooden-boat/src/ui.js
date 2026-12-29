@@ -22,9 +22,11 @@ const PROB = {
 const KEYS = Object.keys(PROB), state = {}, shown = {};
 const boot = (data) => {
   for (const id of KEYS) { state[id] = { ...PROB[id].book, ...(data && data[id]) }; shown[id] = { ...state[id] }; }
-  $("#sections").innerHTML = KEYS.map(sectionHtml).join("");
+  state.boats = { id: "sloop", open: 0, ...(data && data.boats) }; if (!Figs.BOATS[state.boats.id]) state.boats.id = "sloop";
+  $("#sections").innerHTML = boatsHtml() + KEYS.map(sectionHtml).join("");
   $("#hero-fig").innerHTML = Figs.hullFig({ n: 17, G: 75.5, th: 0.9375, x: 176 }, true);
   $("#left").innerHTML = S.left.map((t) => `<li>${t}</li>`).join("");
+  wireBoats();
   for (const id of KEYS) wire(id);
 };
 function quiz(id, name, q, opts) { return `<fieldset class="quiz" data-quiz="${name}"><legend>${q}</legend><div class="opts">${opts.map((o, i) => `<button type="button" id="${id}-${name}-${i}" data-i="${i}" aria-pressed="false">${o[0]}</button>`).join("")}</div><p class="say" aria-live="polite"></p></fieldset>`; }
@@ -47,6 +49,37 @@ function sectionHtml(id, i) {
   <div class="two checkrow"><div><h3>${S.check}</h3>${quiz(id, "c", t.cq, t.ca)}</div><div class="recap"><p>${t.recap}</p>${nx ? `<a href="#${nx}">${S.next} ${t.next}</a>` : ""}</div></div>
   </div></section>`;
 }
+function boatsHtml() {
+  const t = S.boats;
+  return `<section id="boats" class="prob"><div class="wrap">
+  <header><h2>${t.h}</h2><p class="ref">${t.ref}</p></header>
+  <div class="two"><p class="problem">${t.problem}</p><div><h3>${S.predictBoats}</h3>${quiz("boats", "p", t.q, t.a)}</div></div>
+  <div class="bench"><figure><div class="fig iso"></div><figcaption>${t.hint}</figcaption></figure>
+  <div class="panel"><h3 id="boats-pl">${t.pick}</h3><div class="picks" role="group" aria-labelledby="boats-pl">${Object.entries(t.list).map(([k, b]) => `<button type="button" id="boats-${k}" data-boat="${k}">${b.n}</button>`).join("")}</div>
+  <div class="ctl"><span id="boats-vl">${t.view}</span><div class="seg" role="group" aria-labelledby="boats-vl">${t.views.map((v, i) => `<button type="button" id="boats-view-${i}" data-open="${i}">${v}</button>`).join("")}</div></div></div></div>
+  <div class="cause" aria-live="polite"><p class="verdict"></p><p class="delta"></p></div>
+  <div class="learn noplot boatnotes"><div><h3>${t.says}</h3><ul class="says"></ul></div><div><h3>${t.carry}</h3><ul class="carry"></ul></div></div>
+  <p class="small">${t.also}</p><p class="small tight"><b>${S.added}</b> ${t.added}</p>
+  <div class="two checkrow"><div><h3>${S.check}</h3>${quiz("boats", "c", t.cq, t.ca)}</div><div class="recap"><p>${t.recap}</p><a href="#frames">${S.next} ${t.next}</a></div></div>
+  </div></section>`;
+}
+function renderBoats() {
+  const el = $("#boats"), t = S.boats, s = state.boats, b = t.list[s.id];
+  $(".fig", el).innerHTML = Figs.boatFig(s);
+  $$("[data-boat]", el).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.boat === s.id)));
+  $$("[data-open]", el).forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.open === s.open)));
+  $(".verdict", el).textContent = b.n + ": " + b.t.charAt(0).toLowerCase() + b.t.slice(1);
+  $(".delta", el).textContent = b.full ? t.full : t.some;
+  $(".says", el).innerHTML = b.says.map(([a, p]) => `<li>${a} <span>(${p})</span></li>`).join("");
+  $(".carry", el).innerHTML = b.carry.map((c) => `<li><a href="#${c}">${S.P[c].h}</a></li>`).join("");
+}
+function wireBoats() {
+  const el = $("#boats");
+  $$("[data-boat]", el).forEach((b) => b.addEventListener("click", () => { state.boats.id = b.dataset.boat; renderBoats(); }));
+  $$("[data-open]", el).forEach((b) => b.addEventListener("click", () => { state.boats.open = +b.dataset.open; renderBoats(); }));
+  wireQuiz(el, S.boats);
+  renderBoats();
+}
 function plotSvg(id, s) {
   const p = PROB[id].plot, t = S.P[id].plot, W = 380, H = 262, l = 40, r = 10, top = 28, bot = 40;
   const X = (v) => l + ((v - p.x[0]) / (p.x[1] - p.x[0])) * (W - l - r), Y = (v) => H - bot - ((Math.min(p.y[1], Math.max(p.y[0], v)) - p.y[0]) / (p.y[1] - p.y[0])) * (H - top - bot), sel = p.pick(s), at = p.at(s);
@@ -60,14 +93,17 @@ const PROB_LABEL = {
   spar: (s, X, Y) => { const t = Math.max(0.19 * s.D, 1), m = Model.spar({ D: s.D, t }); return [[X(t) - 6, Y(m.kept) - 8, "end"], [X(t) + 12, Y(100 - m.saved) + 20]]; },
   tiller: (s, X, Y) => [[X(8) + 6, Y(s.T / 8) - 8], [X(60), Y(0) - 7]],
 };
+function wireQuiz(el, t, after) {
+  $$(".quiz", el).forEach((q) => q.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const pre = q.dataset.quiz === "p", list = pre ? t.a : t.ca, o = list[+b.dataset.i];
+    $$("button", q).forEach((x) => { const on = x === b, right = list[+x.dataset.i][1]; x.setAttribute("aria-pressed", on); x.className = on ? (right ? "right" : "wrong") : pre && right ? "right" : ""; });
+    $(".say", q).textContent = pre ? (o[1] ? "Yes. " : "Not quite. ") + t.why : o[2]; if (pre && after) after(); }));
+}
 function wire(id) {
   const el = $("#" + id), p = PROB[id];
   $$("input[type=range]", el).forEach((i) => i.addEventListener("input", () => { state[id][i.dataset.key] = +i.value; if (id === "tiller") cap(); go(id); }));
   $$(".seg button", el).forEach((b) => b.addEventListener("click", () => { state[id][b.dataset.key] = +b.dataset.v; if (id === "tiller") cap(); go(id); }));
   $(".reset", el).addEventListener("click", () => { state[id] = { ...p.book }; if (id === "tiller") cap(); go(id); });
-  $$(".quiz", el).forEach((q) => q.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const t = S.P[id], pre = q.dataset.quiz === "p", list = pre ? t.a : t.ca, o = list[+b.dataset.i];
-    $$("button", q).forEach((x) => { const on = x === b, right = list[+x.dataset.i][1]; x.setAttribute("aria-pressed", on); x.className = on ? (right ? "right" : "wrong") : pre && right ? "right" : ""; });
-    $(".say", q).textContent = pre ? (o[1] ? "Yes. " : "Not quite. ") + t.why : o[2]; if (pre) render(id); }));
+  wireQuiz(el, S.P[id], () => render(id));
   if (id === "tiller") cap();
   render(id, true);
 }

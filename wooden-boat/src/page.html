@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{{title}}</title>
-<meta name="claude:search" content="Interactive lesson on wooden boat building sums, worked from Bud McIntosh's How to Build a Wooden Boat. Learners move sliders and watch isometric drawings of a steam-bent frame, a planked hull with its diminish board, deck beams, a hollow mast and a rudder tiller respond. Red-lead and white page with short quizzes and live worked steps.">
+<meta name="claude:search" content="Interactive lesson on wooden boat building sums, worked from Bud McIntosh's How to Build a Wooden Boat. Learners pick from nine boats the book mentions, then move sliders and watch isometric drawings of a steam-bent frame, a planked hull with its diminish board, deck beams, a hollow mast and a rudder tiller respond. Red-lead and white page with short quizzes and live worked steps.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,500&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
 <style>
@@ -15,7 +15,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{out
 /*ISO*/
 .iso{--anatomy-paper:var(--bg);--anatomy-face:light-dark(#fff,#262d30);--anatomy-top:light-dark(#fff,#323a3d);--anatomy-shade-0:light-dark(#d5dad8,#1a1f21);--anatomy-shade-1:light-dark(#e0e4e2,#1f2527);--anatomy-shade-2:light-dark(#eaedeb,#252b2e);--anatomy-shade-3:light-dark(#f4f6f5,#2b3235);--anatomy-hi:light-dark(#1b2326,#dfe4e2);--anatomy-mid:light-dark(#7d8887,#87918f);--anatomy-lo:light-dark(#a9b2b0,#5c6668);--anatomy-faint:light-dark(#d3d9d7,#3a4346);--anatomy-lit:var(--red);--anatomy-lit-top:light-dark(#ffdcd2,#a84a32);--anatomy-lit-shade:light-dark(#f2ab98,#7f3420);--anatomy-halo:light-dark(#7f8a88,#050707);--anatomy-halo-opacity:light-dark(.3,.8);--anatomy-dot:light-dark(#1b2326,#e9ecea);--anatomy-weight:.75px;--anatomy-mono:Barlow,sans-serif}
 .iso-halo{opacity:.3}.iso-face-text{letter-spacing:0}
-.iso .stretch{fill:var(--red)}.iso .ideal{fill:light-dark(#e98d76,#9c432d)}.iso-line.mark{stroke:var(--red);stroke-width:1.8}.iso-line.mark.wide{stroke-width:2.8}.iso-line.limit{stroke:var(--red);stroke-width:1.1}.iso .void{fill:light-dark(#3b4346,#07090a)}.iso .void1{fill:light-dark(#566063,#0e1213)}.iso .void2{fill:light-dark(#7c8785,#171c1e)}.iso-line.cord{stroke-width:1.3}
+.iso .sail{fill:light-dark(#fbfcfb,#39434a)}.iso .prop{fill:var(--red)}.iso .stretch{fill:var(--red)}.iso .ideal{fill:light-dark(#e98d76,#9c432d)}.iso-line.mark{stroke:var(--red);stroke-width:1.8}.iso-line.mark.wide{stroke-width:2.8}.iso-line.limit{stroke:var(--red);stroke-width:1.1}.iso .void{fill:light-dark(#3b4346,#07090a)}.iso .void1{fill:light-dark(#566063,#0e1213)}.iso .void2{fill:light-dark(#7c8785,#171c1e)}.iso-line.cord{stroke-width:1.3}
 .iso.frames{--anatomy-lit:var(--anatomy-hi);--anatomy-lit-top:var(--anatomy-top);--anatomy-lit-shade:light-dark(#eef1ef,#2b3235)}
 </style></head><body>
 <style>
@@ -27,8 +27,8 @@ h1{font-size:clamp(38px,5vw,60px);font-weight:700;margin-bottom:18px}.hero p{fon
 nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}nav .wrap{display:flex;gap:4px 22px;overflow-x:auto}nav a{flex:none;padding:12px 0;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:28px}nav .wrap{gap:18px}nav{font-size:16px}}
 </style>
-<div class="hero"><div class="wrap"><div><h1>{{h1}}</h1><p>{{intro}}</p><a class="go" href="#frames">{{start}}</a></div><div id="hero-fig" class="iso"></div></div></div>
-<nav aria-label="Lesson parts"><div class="wrap"><a href="#frames">{{nav.frames}}</a><a href="#planks">{{nav.planks}}</a><a href="#beams">{{nav.beams}}</a><a href="#spar">{{nav.spar}}</a><a href="#tiller">{{nav.tiller}}</a></div></nav>
+<div class="hero"><div class="wrap"><div><h1>{{h1}}</h1><p>{{intro}}</p><a class="go" href="#boats">{{start}}</a></div><div id="hero-fig" class="iso"></div></div></div>
+<nav aria-label="Lesson parts"><div class="wrap"><a href="#boats">{{nav.boats}}</a><a href="#frames">{{nav.frames}}</a><a href="#planks">{{nav.planks}}</a><a href="#beams">{{nav.beams}}</a><a href="#spar">{{nav.spar}}</a><a href="#tiller">{{nav.tiller}}</a></div></nav>
 <style>
 .prob{padding:64px 0 60px}.prob:nth-child(even){background:var(--grey)}.prob:nth-child(even) .iso{--anatomy-paper:var(--grey)}
 header{margin-bottom:22px}.ref{color:var(--soft);margin:8px 0 0}
@@ -53,6 +53,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}dd{margin:0
 .plot svg{display:block;width:100%;max-width:460px;overflow:visible}.plot text{font-size:14px;fill:var(--soft)}.plot .grid{stroke:var(--line);stroke-width:.8;opacity:.6}.ln{fill:none;stroke:var(--line);stroke-width:2}.ln.on{stroke:var(--red);stroke-width:3}.plot .nm.on{fill:var(--ink);font-weight:600}.pt{fill:var(--red);stroke:var(--bg);stroke-width:2}
 .small,.warn{font-size:16px;max-width:92ch}.small{margin-top:26px;color:var(--soft)}.small b{font-weight:600;color:var(--ink)}
 .checkrow{margin-top:34px;align-items:start}.recap{align-self:center}.recap p{font:600 24px/1.25 "Barlow Semi Condensed",Barlow,sans-serif}.recap a{display:inline-block;padding:10px 0}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}.picks button{min-height:44px;padding:6px 10px;border:1.5px solid var(--line);background:var(--bg);text-align:left;line-height:1.2}.picks button:hover{border-color:var(--ink)}.picks [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#boats .verdict{min-height:0}.says,.carry{margin:0;padding-left:20px}.says li,.carry li{margin-bottom:9px}.says span{color:var(--soft)}.tight{margin-top:0}
 @media(max-width:960px){.learn,.learn.noplot{grid-template-columns:1fr 1fr}.bench{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){body{font-size:16px}.prob{padding:44px 0}.two,.learn,.learn.noplot{grid-template-columns:minmax(0,1fr)}.fig{margin:0 -12px}}
 </style>

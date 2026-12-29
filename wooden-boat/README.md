@@ -1,16 +1,17 @@
 # Wooden boat lesson
 
-Five calculations that shape a wooden boat, worked from Bud McIntosh, *How to Build a Wooden Boat*. Open `index.html` in a browser. It is one file; only the web fonts load from the internet.
+Nine boats and five calculations from Bud McIntosh, *How to Build a Wooden Boat*. Open `index.html` in a browser. It is one file; only the web fonts load from the internet.
 
 | Part | Book reference |
 |---|---|
+| Nine boats the book describes, and how each one differs | Foreword, chapters 3, 7, 8, 12, 18, 19, appendix C |
 | Why a frame is split before it is bent | Chapter 7, pages 70 to 72 |
 | Laying out planks with a diminish board | Chapter 9, pages 90 to 93 |
 | Every deck beam from one mold | Chapter 13, page 140 |
 | How hollow a mast can be | Chapter 18, pages 207 to 212 |
 | Tiller length and the push on the bearing | Chapter 19, page 221 |
 
-The lesson says where a formula or a value was added and is not from the book. It is for learning, not for sizing a real boat.
+The lesson says where a formula or a value was added and is not from the book. The boat shapes are typical ones drawn for the lesson, not plans. It is for learning, not for sizing a real boat.
 
 ## Changing it
 
